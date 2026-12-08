@@ -40,6 +40,10 @@ const QM_I18N_MS = {
 
   home: {
     tagline: "Terokai al-Quran, perkataan demi perkataan.",
+    intro: "Ketik mana-mana perkataan untuk melihat makna, lemma dan akar katanya.",
+    ctaStart: "Mula membaca",
+    ctaSearch: "Cari perkataan",
+    exploreTitle: "Terokai",
     sectionsLabel: "Terokai QURRA Mufradat",
     cardJuz: "Layari mengikut Juzuk",
     cardSurahs: "Semua 114 Surah",

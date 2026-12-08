@@ -221,6 +221,14 @@ const QMWordDetail = (function () {
 
     const posLabel = `${arSpan(ARABIC_TERMS.pos[token.pos])} · ${QMI18n.t("enum.pos." + token.pos)}`;
 
+    // At-a-glance lemma and root (the same record the "Lemma & root" section expands on); a root appears only
+    // when the display policy allows it, and keeps its provisional label.
+    const facts = lemma ? `
+      <dl class="qm-worddetail__facts">
+        <div class="qm-worddetail__fact"><dt>${QMI18n.t("lemma.eyebrow")}</dt><dd><a href="#/lemma/${lemma.id}" data-route-link class="qm-arabic" lang="ar">${lemma.form}</a></dd></div>
+        ${lemma.root ? `<div class="qm-worddetail__fact"><dt>${QMI18n.t("root.eyebrow")}</dt><dd><a href="#/root/${lemma.root.id}" data-route-link class="qm-arabic" lang="ar">${lemma.root.display}</a>${lemma.rootState === "show_with_badge" ? `<span class="qm-worddetail__fact-note">${QMI18n.t("rootState.provisionalBadge")}</span>` : ""}</dd></div>` : ""}
+      </dl>` : "";
+
     const html = `
       <div class="qm-worddetail__header">
         <div class="qm-worddetail__surface qm-arabic" id="qm-detail-title" lang="ar">${token.surfaceForm}</div>
@@ -235,8 +243,9 @@ const QMWordDetail = (function () {
           ${token.alternatives && token.alternatives.length ? lemmaHints(token.alternatives, QMI18n.t("detail.alternativesLabel")) : ""}</div>
         <div class="qm-worddetail__location">${locationText} — ${locationHtml}</div>
       </div>
+      ${facts}
 
-      ${expandSection("morph", QMI18n.t("detail.morphDetails"), `<dl class="qm-fieldlist">${morphologyRows}</dl>${conj}`, true)}
+      ${morphologyRows.trim() || conj.trim() ? expandSection("morph", QMI18n.t("detail.morphDetails"), `<dl class="qm-fieldlist">${morphologyRows}</dl>${conj}`, true) : ""}
 
       ${expandSection("breakdown", QMI18n.t("detail.breakdown"), breakdownBlock(token), false)}
 

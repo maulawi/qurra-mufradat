@@ -93,14 +93,25 @@ const QMNavigation = (function () {
     const toggle = document.getElementById("qm-mobile-search-toggle");
     const panel = document.getElementById("qm-mobile-search");
     if (!toggle || !panel) return;
-    toggle.addEventListener("click", () => {
-      const willShow = panel.hidden;
+    function setOpen(willShow) {
       panel.hidden = !willShow;
       toggle.setAttribute("aria-expanded", String(willShow));
       if (willShow) {
         const input = document.getElementById("qm-mobile-search-input");
         if (input) input.focus();
       }
+    }
+    toggle.addEventListener("click", () => setOpen(panel.hidden));
+    // In-page search entry points (the mobile homepage hero) open the same top-bar search.
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-open-search]")) return;
+      window.scrollTo(0, 0);
+      document.body.scrollTop = 0; // the body is the scroller on phones (html/body clip horizontal overflow)
+      setOpen(true);
+    });
+    // Choosing a result navigates away: fold the search row back into the top bar.
+    panel.addEventListener("click", (e) => {
+      if (e.target.closest("[data-search-nav]")) setOpen(false);
     });
   }
 

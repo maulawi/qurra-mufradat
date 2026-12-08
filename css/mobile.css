@@ -1,0 +1,544 @@
+/* ==========================================================================
+   QURRA Mufradat al-Qur'an — Mobile experience (< 768px)
+   A phone-first layout built on the desktop identity: forest green,
+   warm ivory, muted gold, serif headings, Amiri Arabic.
+   Every rule below is scoped to phones; desktop and tablet (>= 768px)
+   are untouched. Loaded last.
+
+   Mobile patterns:
+   - Header: compact brand, segmented EN/BM switch, search; 44px targets.
+   - Grouped lists: index pages (surahs, Juz, lemmas, explore) are one
+     hairline-framed list of rows instead of stacks of separate cards.
+   - Word panel: a bottom sheet with a sticky close button.
+   ========================================================================== */
+
+/* Elements rendered only for the phone layout. */
+@media (min-width: 768px) {
+  .qm-mobile-only { display: none !important; }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --qm-m-gutter: 16px;
+    --qm-m-radius: 14px;
+    --qm-m-row-line: rgba(180, 136, 58, 0.16);
+    --qm-m-row-press: rgba(243, 234, 214, 0.55);
+    --qm-bottomnav-height: 64px;
+  }
+
+  /* ======================= Header ======================= */
+  .qm-topbar {
+    gap: 4px;
+    padding-inline: 12px 6px;
+    box-shadow: inset 0 -1px 0 rgba(226, 200, 138, 0.2);
+  }
+  .qm-topbar__brand { gap: 10px; min-height: 44px; }
+  .qm-topbar__brand .qm-brand-mark { width: 34px; height: 34px; border-radius: 9px; font-size: 1.15rem; }
+  /* Brand set in two lines, like the desktop sidebar: never truncated, down to 320px. */
+  .qm-topbar__title {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: var(--qm-cream-50);
+  }
+  .qm-topbar__sub {
+    margin-top: 3px;
+    font-family: var(--qm-font-ui);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--qm-gold-300);
+  }
+
+  /* EN / BM as a segmented pill: 34px visual, 44px hit area. */
+  .qm-topbar .qm-lang-switch {
+    position: relative;
+    gap: 0;
+    padding: 0 3px;
+  }
+  .qm-topbar .qm-lang-switch::before {
+    content: "";
+    position: absolute;
+    inset: 5px 0;
+    border: 1px solid rgba(226, 200, 138, 0.32);
+    border-radius: 999px;
+    pointer-events: none;
+  }
+  .qm-topbar .qm-lang-switch__sep { display: none; }
+  .qm-topbar .qm-lang-switch__btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+    border-block: 8px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: rgba(250, 245, 234, 0.62);
+    text-decoration: none;
+  }
+  .qm-topbar .qm-lang-switch__btn.is-active {
+    background-color: rgba(226, 200, 138, 0.18);
+    color: var(--qm-gold-300);
+    text-decoration: none;
+  }
+  .qm-topbar__search-toggle { margin-inline-end: 0; border-radius: 12px; }
+  .qm-topbar__search-toggle[aria-expanded="true"] { background: rgba(255, 255, 255, 0.1); color: var(--qm-gold-300); }
+
+  /* Search row under the header */
+  .qm-mobile-search {
+    position: sticky;
+    top: calc(var(--qm-topbar-height) + env(safe-area-inset-top, 0px));
+    z-index: 39;
+    padding: 4px 12px 12px;
+    box-shadow: 0 10px 18px -14px rgba(8, 37, 28, 0.6);
+  }
+  .qm-mobile-search .qm-search-input {
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid rgba(226, 200, 138, 0.5);
+    border-radius: 12px;
+    font-size: 1rem; /* 16px: no zoom-on-focus in iOS Safari */
+    color: var(--qm-ink-900);
+  }
+  .qm-mobile-search .qm-search-input::placeholder { color: var(--qm-ink-500); }
+  .qm-mobile-search .qm-search-results {
+    left: 12px;
+    right: 12px;
+    top: calc(100% - 4px);
+    max-height: min(60vh, 420px);
+    border-color: var(--qm-gold-line);
+    border-radius: 12px;
+    padding: 6px;
+  }
+  .qm-search-result { min-height: 48px; padding: 6px 10px; border-radius: 8px; }
+  .qm-search-result__word { font-size: 1.35rem; line-height: 1.5; color: var(--qm-green-900); }
+
+  /* ======================= Bottom navigation ======================= */
+  .qm-bottomnav {
+    background: rgba(255, 253, 248, 0.96);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-top: 1px solid var(--qm-gold-line);
+    box-shadow: 0 -8px 24px -20px rgba(14, 42, 32, 0.45);
+  }
+  .qm-bottomnav__link { gap: 3px; min-height: 44px; font-size: 0.7rem; letter-spacing: 0.01em; color: var(--qm-ink-500); }
+  .qm-bottomnav__link .qm-nav-icon {
+    box-sizing: content-box;
+    width: 22px;
+    height: 22px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    transition: background var(--qm-duration-fast) var(--qm-ease), color var(--qm-duration-fast) var(--qm-ease);
+  }
+  .qm-bottomnav__link.is-active { color: var(--qm-green-900); font-weight: 600; }
+  .qm-bottomnav__link.is-active::before { content: none; }
+  .qm-bottomnav__link.is-active .qm-nav-icon { background: var(--qm-green-900); color: var(--qm-gold-300); }
+  .qm-bottomnav__link:focus-visible { outline: 2px solid var(--qm-gold-500); outline-offset: -4px; border-radius: 12px; }
+
+  /* ======================= Page frame ======================= */
+  .qm-main {
+    padding: 18px var(--qm-m-gutter) calc(var(--qm-bottomnav-height) + env(safe-area-inset-bottom, 0px) + 28px);
+  }
+  .qm-attribution { margin-top: 32px; padding-top: 14px; font-size: 0.7rem; line-height: 1.5; text-align: center; }
+
+  /* Page header: compact, the Arabic name beside the English one. */
+  .qm-page-header { margin-bottom: 20px; }
+  .qm-breadcrumbs { margin-bottom: 12px; font-size: 0.75rem; row-gap: 2px; }
+  .qm-breadcrumbs a { display: inline-flex; align-items: center; min-height: 28px; }
+  .qm-page-header__body { padding-bottom: 14px; }
+  .qm-page-header__eyebrow { margin-bottom: 4px; font-size: 0.66rem; }
+  .qm-page-header__title { font-size: 1.95rem; line-height: 1.1; }
+  /* Cormorant's old-style "1" reads as "ı" at this size: lining figures in mobile headings. */
+  .qm-page-header__title,
+  .qm-juz-card__title,
+  .qm-section-title { font-variant-numeric: lining-nums; }
+  .qm-page-header__meta { margin-top: 6px; font-size: 0.85rem; line-height: 1.45; }
+  .qm-page-header--named .qm-page-header__title {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 12px;
+  }
+  .qm-page-header__ar { order: 2; font-size: 1.6rem; line-height: 1.35; }
+
+  .qm-section-title { gap: 10px; margin: 30px 0 12px; font-size: 1.32rem; }
+  .qm-page-header + .qm-section-title { margin-top: 22px; }
+  .qm-section-caption { margin: -4px 0 12px; font-size: 0.8rem; }
+  .qm-info-note { margin-bottom: 14px; font-size: 0.8rem; line-height: 1.45; }
+
+  /* ======================= Grouped list (shared) =======================
+     One framed list, rows separated by hairlines: surahs, Juz ranges,
+     Juz index, lemmas, related lemmas, homepage destinations. */
+  .qm-card-list,
+  .qm-juz-grid,
+  .qm-tile-grid--lemmas,
+  .qm-home-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid var(--qm-gold-line);
+    border-radius: var(--qm-m-radius);
+    background: var(--qm-cream-50);
+    box-shadow: 0 1px 2px rgba(14, 42, 32, 0.04);
+  }
+  .qm-card-list > .qm-card,
+  .qm-juz-grid > .qm-card,
+  .qm-tile-grid--lemmas > .qm-card,
+  .qm-home-grid > .qm-home-card {
+    min-height: 64px;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid var(--qm-m-row-line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+  .qm-card-list > .qm-card:last-child,
+  .qm-juz-grid > .qm-card:last-child,
+  .qm-tile-grid--lemmas > .qm-card:last-child,
+  .qm-home-grid > .qm-home-card:last-child { border-bottom: 0; }
+  .qm-card-list > .qm-card:hover,
+  .qm-juz-grid > .qm-card:hover,
+  .qm-tile-grid--lemmas > .qm-card:hover,
+  .qm-home-grid > .qm-home-card:hover,
+  .qm-card-list > .qm-card:active,
+  .qm-juz-grid > .qm-card:active,
+  .qm-tile-grid--lemmas > .qm-card:active,
+  .qm-home-grid > .qm-home-card:active { background: var(--qm-m-row-press); box-shadow: none; transform: none; }
+  .qm-card-list > .qm-card:focus-visible,
+  .qm-juz-grid > .qm-card:focus-visible,
+  .qm-tile-grid--lemmas > .qm-card:focus-visible,
+  .qm-home-grid > .qm-home-card:focus-visible { outline: 2px solid var(--qm-gold-500); outline-offset: -3px; box-shadow: none; transform: none; }
+
+  .qm-star-num { width: 38px; height: 38px; font-size: 0.92rem; }
+
+  /* ======================= Homepage ======================= */
+  .qm-hero {
+    min-height: 0;
+    margin-bottom: 26px;
+    padding: 22px 20px 20px;
+    border-radius: 20px;
+    box-shadow: 0 14px 30px -24px rgba(8, 37, 28, 0.7);
+  }
+  .qm-hero__art { max-width: 46%; opacity: 0.22; inset-inline-end: -2rem; }
+  .qm-hero__content { max-width: none; width: 100%; }
+  .qm-hero__arabic { margin-bottom: 2px; font-size: 1.9rem; line-height: 1.45; }
+  .qm-hero__tagline { margin-bottom: 12px; font-size: 1.72rem; line-height: 1.12; }
+  .qm-hero__rule { width: 8.5rem; }
+  .qm-hero__intro { margin: 14px 0 0; max-width: 22rem; font-size: 0.88rem; line-height: 1.5; color: rgba(250, 245, 234, 0.78); }
+  .qm-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .qm-hero__cta {
+    flex: 1 1 auto;
+    min-height: 46px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    background: var(--qm-gold-300);
+    color: var(--qm-green-900);
+  }
+  .qm-hero__cta:hover { background: #ead6a2; }
+  .qm-hero__cta--search {
+    border: 1px solid rgba(226, 200, 138, 0.5);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--qm-cream-50);
+  }
+  .qm-hero__cta--search:hover { background: rgba(255, 255, 255, 0.1); }
+  .qm-hero__cta--search .qm-icon { width: 18px; height: 18px; color: var(--qm-gold-300); }
+  .qm-hero__cta:focus-visible { outline: 2px solid var(--qm-gold-300); outline-offset: 2px; }
+
+  .qm-home-explore {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    font-size: 1.32rem;
+  }
+  .qm-home-explore::before {
+    content: "";
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border: 1.2px solid var(--qm-gold-500);
+    transform: rotate(45deg);
+  }
+  .qm-home-explore::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(180, 136, 58, 0.5), transparent); }
+
+  .qm-home-grid { margin-bottom: 18px; grid-auto-rows: auto; }
+  .qm-home-grid > .qm-home-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    min-height: 72px;
+    padding: 12px 44px 12px 14px;
+  }
+  .qm-home-card__icon { width: 42px; height: 42px; background: var(--qm-cream-200); }
+  .qm-home-card__icon .qm-icon { width: 22px; height: 22px; }
+  .qm-home-card__title { font-size: 1.22rem; }
+  .qm-home-card__sub { font-size: 0.8rem; color: var(--qm-ink-500); }
+  .qm-home-card__chevron { inset-block-start: 50%; margin-top: -8px; inset-inline-end: 16px; width: 16px; height: 16px; }
+
+  /* Beta status: one quiet line, "Beta version — Verification in progress." */
+  .qm-beta-banner {
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--qm-ink-500);
+  }
+  .qm-beta-banner__icon { width: 16px; height: 16px; }
+  .qm-beta-banner__text { flex-direction: row; flex-wrap: wrap; gap: 0 5px; font-size: 0.8rem; }
+  .qm-beta-banner__text strong { font-size: inherit; font-weight: 600; color: var(--qm-demo-text); }
+  .qm-beta-banner__text strong::after { content: " —"; font-weight: 400; color: var(--qm-ink-500); }
+  .qm-beta-banner__text span { font-size: inherit; }
+
+  /* ======================= Juz ======================= */
+  .qm-juz-grid > .qm-juz-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "num text ar" "num badge badge";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 4px;
+    padding: 10px 16px 10px 12px;
+  }
+  .qm-juz-card__number.qm-star-num { grid-area: num; width: 38px; height: 38px; font-size: 0.92rem; }
+  .qm-juz-card__text { grid-area: text; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .qm-juz-card__title { font-family: var(--qm-font-heading); font-size: 1.15rem; font-weight: 700; line-height: 1.15; color: var(--qm-green-900); }
+  .qm-juz-card__meta { font-size: 0.75rem; line-height: 1.35; color: var(--qm-ink-500); }
+  .qm-juz-card__ar { grid-area: ar; align-self: center; font-size: 1.2rem; line-height: 1.5; color: var(--qm-gold-700); white-space: nowrap; }
+  .qm-juz-card .qm-badge { grid-area: badge; justify-self: start; }
+
+  .qm-juz-nav { grid-template-columns: 1fr auto 1fr; gap: 8px; margin-bottom: 10px; }
+  .qm-juz-nav .qm-btn { min-height: 44px; padding: 8px 12px; font-size: 0.82rem; }
+  .qm-juz-strip { gap: 4px; padding: 4px; border-radius: 14px; }
+  .qm-juz-strip__item { min-width: 44px; height: 44px; border-radius: 10px; font-size: 0.88rem; }
+
+  /* ======================= Surahs ======================= */
+  .qm-surah-card { gap: 14px; padding: 10px 16px 10px 12px; }
+  .qm-surah-card__names { min-width: 0; }
+  .qm-surah-card__en { font-size: 1.15rem; }
+  .qm-surah-card__meta { font-size: 0.75rem; color: var(--qm-ink-500); }
+  .qm-surah-card__ar { font-size: 1.4rem; }
+
+  /* Reading surface: the frame gives way to the text on a phone. */
+  .qm-filterbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+  .qm-chip { justify-content: center; min-height: 44px; padding: 6px 10px; font-size: 0.85rem; }
+  .qm-reading {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    border-top: 1px solid var(--qm-gold-line);
+  }
+  .qm-reading .qm-ayah { padding: 18px 0 14px; }
+  .qm-ayah__text { font-size: 1.75rem; line-height: 2.25; text-align: right; }
+  .qm-ayah__marker { width: 32px; height: 32px; font-size: 0.78rem; }
+  .qm-ayah__translation-toggle { margin-top: 4px; }
+  .qm-ayah__translation-toggle > summary { min-height: 44px; padding: 0; font-size: 0.8rem; }
+  .qm-ayah__translation { padding: 10px 14px; font-size: 0.9rem; }
+
+  /* Previous / next surah at the end of the reading. */
+  .qm-surah-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .qm-surah-pager__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    min-height: 72px;
+    padding: 10px 14px;
+    border: 1px solid var(--qm-gold-line);
+    border-radius: 12px;
+    background: var(--qm-cream-50);
+  }
+  .qm-surah-pager__link:active { background: var(--qm-m-row-press); }
+  .qm-surah-pager__link:focus-visible { outline: 2px solid var(--qm-gold-500); outline-offset: 2px; }
+  .qm-surah-pager__link--next { text-align: end; }
+  .qm-surah-pager__num { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; color: var(--qm-gold-700); }
+  .qm-surah-pager__link--prev .qm-surah-pager__num::before { content: "← "; }
+  .qm-surah-pager__link--next .qm-surah-pager__num::after { content: " →"; }
+  .qm-surah-pager__name { overflow: hidden; font-family: var(--qm-font-heading); font-size: 1.08rem; font-weight: 700; line-height: 1.2; color: var(--qm-green-900); text-overflow: ellipsis; white-space: nowrap; }
+  .qm-surah-pager__ar { font-size: 1.1rem; line-height: 1.5; color: var(--qm-gold-700); }
+
+  /* ======================= Roots index: compact tiles ======================= */
+  .qm-tile-grid { gap: 8px; }
+  .qm-tile-grid--roots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qm-root-tile { min-height: 88px; padding: 12px 6px 10px; border-radius: 12px; gap: 2px; }
+  .qm-root-tile .qm-rootlemma-card__ar { font-size: 1.4rem; line-height: 1.55; }
+  .qm-root-tile .qm-rootlemma-card__gloss { font-size: 0.74rem; -webkit-line-clamp: 2; }
+
+  /* ======================= Lemma rows (index and root pages) ======================= */
+  .qm-tile-grid--lemmas > .qm-lemma-tile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "pos ar" "gloss ar";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 4px;
+    min-height: 68px;
+    padding: 10px 16px;
+  }
+  .qm-lemma-tile__top { display: contents; }
+  .qm-lemma-tile__top .qm-badge { grid-area: pos; justify-self: start; }
+  .qm-lemma-tile .qm-rootlemma-card__ar { grid-area: ar; font-size: 1.7rem; line-height: 1.45; }
+  .qm-lemma-tile .qm-rootlemma-card__gloss { grid-area: gloss; font-size: 0.85rem; -webkit-line-clamp: 2; }
+
+  /* ======================= Root / lemma headword ======================= */
+  .qm-headword-panel {
+    gap: 6px;
+    padding: 18px 20px 20px;
+    border-radius: 18px;
+    text-align: center;
+  }
+  .qm-headword-panel__arabic { font-size: 3.1rem; line-height: 1.45; }
+  .qm-headword-panel .qm-page-header__eyebrow { justify-content: center; }
+  .qm-headword-panel .qm-page-header__eyebrow::after { content: ""; width: 18px; height: 1px; background: currentColor; opacity: 0.7; }
+  .qm-headword-panel__gloss { margin: 2px 0 12px; font-size: 1.45rem; }
+  .qm-headword-panel__tags { justify-content: center; }
+
+  /* Lemma facts: one framed list of label / value rows, not separate boxes. */
+  .qm-facts {
+    display: block;
+    margin-top: 14px;
+    overflow: hidden;
+    border: 1px solid var(--qm-gold-line);
+    border-radius: var(--qm-m-radius);
+    background: var(--qm-cream-50);
+  }
+  .qm-facts__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+    min-height: 52px;
+    padding: 8px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--qm-m-row-line);
+    border-radius: 0;
+    background: transparent;
+  }
+  .qm-facts__item:last-child { border-bottom: 0; }
+  .qm-facts__item dt { margin: 0; }
+  .qm-facts__item dd { justify-content: flex-end; text-align: end; }
+  .qm-facts__item--wide { display: block; padding-block: 12px; }
+  .qm-facts__item--wide dt { margin-bottom: 4px; }
+  .qm-facts__item--wide dd { justify-content: flex-start; text-align: start; font-weight: 400; line-height: 1.5; }
+
+  /* Occurrences */
+  .qm-occurrences { display: block; padding: 0 16px; }
+  .qm-occurrence-row { min-height: 52px; padding: 6px 0; }
+  .qm-occurrence-row__word { font-size: 1.45rem; }
+  .qm-occurrence-row__ref { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.78rem; }
+  .qm-source-note > summary { min-height: 44px; }
+
+  /* Empty / not-found state */
+  .qm-empty-state { padding: 28px 18px; border-radius: var(--qm-m-radius); }
+
+  /* ======================= Word panel: bottom sheet ======================= */
+  .qm-detail-overlay { align-items: flex-end; }
+  .qm-detail-panel {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px));
+    padding: 0 var(--qm-m-gutter) calc(28px + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px 22px 0 0;
+    overscroll-behavior: contain;
+    box-shadow: 0 -18px 40px -20px rgba(8, 37, 28, 0.5);
+  }
+  /* The close button stays in reach while the sheet scrolls. */
+  .qm-detail-panel__close {
+    position: sticky;
+    top: 12px;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    margin: 12px -4px 0 auto;
+    font-size: 1rem;
+  }
+  .qm-detail-content { margin-top: -56px; }
+  .qm-detail-content > .qm-empty-state { margin-top: 68px; }
+
+  .qm-worddetail__header {
+    position: relative;
+    margin: 0 calc(-1 * var(--qm-m-gutter)) 16px;
+    padding: 26px 20px 18px;
+    text-align: center;
+  }
+  /* Grab handle */
+  .qm-worddetail__header::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 38px;
+    height: 4px;
+    margin-left: -19px;
+    border-radius: 4px;
+    background: rgba(226, 200, 138, 0.45);
+  }
+  .qm-worddetail__surface { padding: 0 44px; font-size: 3.2rem; line-height: 1.6; text-align: center; }
+  .qm-worddetail__gloss { font-size: 1.45rem; }
+  .qm-worddetail__tags { justify-content: center; margin: 12px 0 8px; }
+  .qm-worddetail__status { line-height: 1.7; }
+  .qm-worddetail__status ul { align-items: center; }
+  .qm-worddetail__status .qm-arabic { font-size: 1.25rem; }
+  .qm-worddetail__location { font-size: 0.75rem; line-height: 1.6; }
+  .qm-worddetail__location a { display: inline-block; min-height: 24px; }
+
+  .qm-worddetail__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .qm-worddetail__fact { padding: 8px 12px 8px; }
+  .qm-worddetail__fact:only-child { grid-column: 1 / -1; }
+  .qm-worddetail__fact a { display: inline-block; min-height: 44px; font-size: 1.6rem; }
+
+  .qm-expand { margin-bottom: 10px; }
+  .qm-expand__trigger { min-height: 54px; padding: 12px 16px; font-size: 0.95rem; }
+  .qm-expand__body { padding: 0 16px 16px; }
+  /* Label / value rows with hairlines (overrides the single-column phone fallback). */
+  .qm-fieldlist { grid-template-columns: minmax(92px, 38%) minmax(0, 1fr); gap: 0; font-size: 0.9rem; }
+  .qm-fieldlist dd { padding-inline-start: 12px; }
+  .qm-fieldlist dt,
+  .qm-fieldlist dd { padding: 9px 0; border-bottom: 1px solid var(--qm-m-row-line); }
+  .qm-fieldlist dt { font-weight: 400; }
+  .qm-fieldlist dt:nth-last-of-type(1),
+  .qm-fieldlist dd:last-child { border-bottom: 0; }
+  .qm-conjugation { gap: 6px; }
+  .qm-conjugation__cell { padding: 8px 4px; }
+  .qm-conjugation__word { font-size: 1.3rem; }
+  .qm-breakdown { gap: 6px; }
+  .qm-worddetail__links { gap: 8px; }
+  .qm-worddetail__links .qm-btn { flex: 1 1 auto; min-height: 44px; }
+  .qm-expand__body .qm-stack li { line-height: 1.5; }
+}
+
+/* ======================= Small phones (<= 374px) ======================= */
+@media (max-width: 374px) {
+  :root { --qm-m-gutter: 14px; }
+  .qm-topbar { padding-inline: 10px 4px; }
+  .qm-topbar__brand { gap: 8px; }
+  .qm-hero { padding: 20px 16px 18px; }
+  .qm-hero__tagline { font-size: 1.55rem; }
+  .qm-hero__actions { gap: 8px; }
+  .qm-hero__cta { padding: 10px 12px; font-size: 0.84rem; }
+  .qm-page-header__title { font-size: 1.75rem; }
+  .qm-ayah__text { font-size: 1.6rem; line-height: 2.2; }
+  .qm-home-grid > .qm-home-card { gap: 12px; padding-inline-start: 12px; }
+  .qm-worddetail__surface { font-size: 2.8rem; }
+}
+@media (max-width: 359px) {
+  .qm-tile-grid--roots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qm-hero__cta { flex-basis: 100%; }
+}

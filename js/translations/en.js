@@ -40,6 +40,10 @@ const QM_I18N_EN = {
 
   home: {
     tagline: "Explore the Qur’an, word by word.",
+    intro: "Tap any word to see its meaning, lemma and root.",
+    ctaStart: "Start reading",
+    ctaSearch: "Search a word",
+    exploreTitle: "Explore",
     sectionsLabel: "Explore QURRA Mufradat",
     cardJuz: "Browse by Juz",
     cardSurahs: "All 114 Surahs",

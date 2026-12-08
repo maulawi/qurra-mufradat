@@ -39,14 +39,43 @@ const QMRender = (function () {
     return `<nav class="qm-breadcrumbs" aria-label="Breadcrumb">${parts.join('<span class="qm-breadcrumbs__sep" aria-hidden="true">/</span>')}</nav>`;
   }
 
-  function pageHeader({ eyebrow, title, titleAr, breadcrumbs, meta }) {
+  /**
+   * Editorial page header shared by every screen. `titleAr` is the page's own Arabic name (Juz/Surah) and
+   * stays inside the <h1>; `arDeco` is a purely decorative Arabic section label (aria-hidden).
+   */
+  function pageHeader({ eyebrow, title, titleAr, breadcrumbs, meta, arDeco }) {
     return `
-      <div class="qm-page-header">
+      <header class="qm-page-header${titleAr ? " qm-page-header--named" : ""}">
         ${breadcrumbs ? crumbs(breadcrumbs) : ""}
-        ${eyebrow ? `<div class="qm-page-header__eyebrow">${esc(eyebrow)}</div>` : ""}
-        <h1>${titleAr ? `<span class="qm-arabic">${titleAr}</span> — ` : ""}${esc(title)}</h1>
-        ${meta ? `<p class="qm-muted">${meta}</p>` : ""}
-      </div>`;
+        <div class="qm-page-header__body">
+          <div class="qm-page-header__text">
+            ${eyebrow ? `<div class="qm-page-header__eyebrow">${esc(eyebrow)}</div>` : ""}
+            <h1 class="qm-page-header__title">${titleAr ? `<span class="qm-page-header__ar qm-arabic" lang="ar">${titleAr}</span><span class="qm-page-header__dash"> — </span>` : ""}<span class="qm-page-header__en">${esc(title)}</span></h1>
+            ${meta ? `<p class="qm-page-header__meta">${meta}</p>` : ""}
+          </div>
+          ${arDeco ? `<div class="qm-page-header__deco qm-arabic" lang="ar" aria-hidden="true">${arDeco}</div>` : ""}
+        </div>
+      </header>`;
+  }
+
+  /** Decorative Arabic section labels for the index screens (never translated; aria-hidden). */
+  const AR_DECO = { juz: "أجزاء القرآن", surahs: "سور القرآن", roots: "الجذور", lemmas: "المداخل" };
+
+  /** Large-headword header for a root or lemma: the Arabic form is the page's <h1>. */
+  function headwordPanel({ breadcrumbs, eyebrow, arabic, gloss, tags, note }) {
+    return `
+      <header class="qm-page-header qm-page-header--headword">
+        ${crumbs(breadcrumbs)}
+        <div class="qm-headword-panel">
+          <div class="qm-headword-panel__text">
+            <div class="qm-page-header__eyebrow">${esc(eyebrow)}</div>
+            <p class="qm-headword-panel__gloss">${esc(gloss)}</p>
+            ${tags ? `<div class="qm-headword-panel__tags">${tags}</div>` : ""}
+            ${note ? `<p class="qm-headword-panel__note">${note}</p>` : ""}
+          </div>
+          <h1 class="qm-headword-panel__arabic qm-arabic" lang="ar">${arabic}</h1>
+        </div>
+      </header>`;
   }
 
   /** A quiet, neutral one-line note. Not an alert: used only where a short fact helps the reader. */
@@ -88,7 +117,8 @@ const QMRender = (function () {
   function juzCards(juzList) {
     return juzList.map(j => `
       <a href="#/juz/${j.number}" class="qm-card qm-card--interactive qm-juz-card" data-route-link>
-        <span class="qm-juz-card__number">${j.number}</span>
+        <span class="qm-juz-card__number qm-star-num">${j.number}</span>
+        <span class="qm-juz-card__text qm-mobile-only"><span class="qm-juz-card__title">${QMI18n.t("juz.titleTemplate", { n: j.number })}</span><span class="qm-juz-card__meta">${esc(juzMeta(j))}</span></span>
         <span class="qm-juz-card__ar qm-arabic">${j.nameAr}</span>
         ${j.analysedTokenCount === 0
           ? `<span class="qm-badge qm-muted">${QMI18n.t("juzCard.textOnly")}</span>`
@@ -153,9 +183,17 @@ const QMRender = (function () {
           <div class="qm-hero__arabic qm-arabic" lang="ar">مفردات القرآن</div>
           <h1 class="qm-hero__tagline">${QMI18n.t("home.tagline")}</h1>
           <div class="qm-hero__rule" aria-hidden="true"><span></span><i></i><span></span></div>
+          <p class="qm-hero__intro qm-mobile-only">${QMI18n.t("home.intro")}</p>
+          <div class="qm-hero__actions qm-mobile-only">
+            <a class="qm-btn qm-hero__cta" href="#/surah/1" data-route-link>${QMI18n.t("home.ctaStart")}</a>
+            <button type="button" class="qm-btn qm-hero__cta qm-hero__cta--search" data-open-search>
+              <svg class="qm-icon" aria-hidden="true"><use href="#qm-i-search"/></svg>${QMI18n.t("home.ctaSearch")}
+            </button>
+          </div>
         </div>
       </section>
 
+      <h2 class="qm-home-explore qm-mobile-only">${QMI18n.t("home.exploreTitle")}</h2>
       <nav class="qm-home-grid" aria-label="${esc(QMI18n.t("home.sectionsLabel"))}">${homeCards()}</nav>
 
       <div class="qm-beta-banner" role="note">
@@ -182,24 +220,30 @@ const QMRender = (function () {
       eyebrow: QMI18n.t("juz.eyebrow"),
       title: QMI18n.t("juz.indexTitle"),
       breadcrumbs: [{ label: QMI18n.t("nav.home"), href: "#/home" }, { label: QMI18n.t("nav.juz") }],
-      meta: QMI18n.t("juz.indexIntro")
+      meta: QMI18n.t("juz.indexIntro"),
+      arDeco: AR_DECO.juz
     });
-    return { html: `${header}<div class="qm-grid" data-juz-index>${juzCards(QMData.listJuz())}</div>` };
+    return { html: `${header}<div class="qm-grid qm-juz-grid" data-juz-index>${juzCards(QMData.listJuz())}</div>` };
   }
 
   /** Previous / next Juz links and a strip of all Juz, so any Juz is one click away. */
   function juzSwitcher(current) {
     const all = QMData.listJuz();
     const prev = all.find(j => j.number === current - 1), next = all.find(j => j.number === current + 1);
-    const nav = `<div class="qm-row" style="justify-content:space-between;gap:.5rem;margin:.75rem 0">
-        ${prev ? `<a class="qm-btn qm-btn--secondary" href="#/juz/${prev.number}" data-route-link data-juz-prev>${QMI18n.t("juz.prevJuz", { n: prev.number })}</a>` : "<span></span>"}
-        <a class="qm-btn qm-btn--secondary" href="#/juz" data-route-link>${QMI18n.t("juz.allJuz")}</a>
-        ${next ? `<a class="qm-btn qm-btn--secondary" href="#/juz/${next.number}" data-route-link data-juz-next>${QMI18n.t("juz.nextJuz", { n: next.number })}</a>` : "<span></span>"}
+    const nav = `<div class="qm-juz-nav">
+        ${prev ? `<a class="qm-btn qm-btn--secondary qm-juz-nav__prev" href="#/juz/${prev.number}" data-route-link data-juz-prev>${QMI18n.t("juz.prevJuz", { n: prev.number })}</a>` : `<span class="qm-juz-nav__spacer"></span>`}
+        <a class="qm-btn qm-btn--ghost qm-juz-nav__all" href="#/juz" data-route-link>${QMI18n.t("juz.allJuz")}</a>
+        ${next ? `<a class="qm-btn qm-btn--secondary qm-juz-nav__next" href="#/juz/${next.number}" data-route-link data-juz-next>${QMI18n.t("juz.nextJuz", { n: next.number })}</a>` : `<span class="qm-juz-nav__spacer"></span>`}
       </div>`;
-    const strip = `<nav class="qm-row" style="flex-wrap:wrap;gap:.35rem;margin-bottom:1rem" aria-label="${QMI18n.t("juz.allJuz")}" data-juz-strip>
-        ${all.map(j => `<a class="qm-btn qm-btn--secondary" style="padding:.15rem .55rem${j.number === current ? ";font-weight:700" : ""}" href="#/juz/${j.number}" data-route-link${j.number === current ? ' aria-current="page"' : ""}>${j.number}</a>`).join("")}
+    const strip = `<nav class="qm-juz-strip" aria-label="${QMI18n.t("juz.allJuz")}" data-juz-strip>
+        ${all.map(j => `<a class="qm-juz-strip__item${j.number === current ? " is-current" : ""}" href="#/juz/${j.number}" data-route-link${j.number === current ? ' aria-current="page"' : ""}>${j.number}</a>`).join("")}
       </nav>`;
     return nav + strip;
+  }
+
+  /** Section heading with the shared gold rule ornament. */
+  function sectionTitle(text, extraAttrs) {
+    return `<h2 class="qm-section-title"${extraAttrs || ""}>${text}</h2>`;
   }
 
   function renderJuz(juzNumber) {
@@ -225,10 +269,15 @@ const QMRender = (function () {
         </div>`
       );
     } else {
-      body = `<h2>${QMI18n.t("juz.surahsInJuz")}</h2><div class="qm-stack">${juz.ranges.map(r => rangeCard(r, juz.number)).join("")}</div>`;
+      body = `${sectionTitle(QMI18n.t("juz.surahsInJuz"))}<div class="qm-stack qm-card-list">${juz.ranges.map(r => rangeCard(r, juz.number)).join("")}</div>`;
     }
 
-    return { html: `${header}${juzSwitcher(juz.number)}${body}` };
+    // On phones the strip is one scrolling row: bring the current Juz into view (horizontal only; the page does not move).
+    function mount(viewEl) {
+      const strip = viewEl.querySelector("[data-juz-strip]"), cur = strip && strip.querySelector(".is-current");
+      if (cur && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2;
+    }
+    return { html: `${header}${juzSwitcher(juz.number)}${body}`, mount };
   }
 
   /** One surah's share of a Juz: "Al-Baqarah 1–141", linking to just that range. */
@@ -237,12 +286,12 @@ const QMRender = (function () {
     const label = r.from === r.to ? String(r.from) : r.from + "–" + r.to;
     return `
       <a href="#/juz/${juzNumber}/surah/${s.number}" class="qm-card qm-card--interactive qm-surah-card" data-route-link data-range="${s.number}:${r.from}-${r.to}">
-        <span class="qm-surah-card__num">${s.number}</span>
+        <span class="qm-surah-card__num qm-star-num">${s.number}</span>
         <span class="qm-surah-card__names">
-          <span class="qm-surah-card__ar qm-arabic">${s.nameAr}</span>
-          <span class="qm-surah-card__en">${esc(s.nameEn)} · ${QMI18n.t("juz.ayahRangeTemplate", { range: label })}</span>
+          <span class="qm-surah-card__en">${esc(s.nameEn)}</span>
+          <span class="qm-surah-card__meta">${QMI18n.t("juz.ayahRangeTemplate", { range: label })} · ${QMI18n.t(whole ? "juz.wholeSurahTemplate" : "juz.partOfSurahTemplate", { count: r.count, total: s.ayahCount })}</span>
         </span>
-        <span class="qm-surah-card__meta">${QMI18n.t(whole ? "juz.wholeSurahTemplate" : "juz.partOfSurahTemplate", { count: r.count, total: s.ayahCount })}</span>
+        <span class="qm-surah-card__ar qm-arabic" lang="ar">${s.nameAr}</span>
       </a>`;
   }
 
@@ -253,13 +302,24 @@ const QMRender = (function () {
     const href = juzNumber ? `#/juz/${juzNumber}/surah/${s.number}` : `#/surah/${s.number}`;
     return `
       <a href="${href}" class="qm-card qm-card--interactive qm-surah-card" data-route-link>
-        <span class="qm-surah-card__num">${s.number}</span>
+        <span class="qm-surah-card__num qm-star-num">${s.number}</span>
         <span class="qm-surah-card__names">
-          <span class="qm-surah-card__ar qm-arabic">${s.nameAr}</span>
-          <span class="qm-surah-card__en">${esc(s.nameEn)} · ${QMI18n.t("enum.revelation." + s.revelation)}</span>
+          <span class="qm-surah-card__en">${esc(s.nameEn)}</span>
+          <span class="qm-surah-card__meta">${QMI18n.t("enum.revelation." + s.revelation)} · ${s.analysedTokenCount && s.analysedTokenCount < s.tokenCount ? QMI18n.t("surahCard.ayahsAnalysedTemplate", { total: s.ayahCount, pct: pctOf(s.analysedTokenCount, s.tokenCount) }) : QMI18n.t("surahCard.ayahsTemplate", { total: s.ayahCount })}</span>
         </span>
-        <span class="qm-surah-card__meta">${s.analysedTokenCount && s.analysedTokenCount < s.tokenCount ? QMI18n.t("surahCard.ayahsAnalysedTemplate", { total: s.ayahCount, pct: pctOf(s.analysedTokenCount, s.tokenCount) }) : QMI18n.t("surahCard.ayahsTemplate", { total: s.ayahCount })}</span>
+        <span class="qm-surah-card__ar qm-arabic" lang="ar">${s.nameAr}</span>
       </a>`;
+  }
+
+  /** Previous / next surah at the end of a reading (phones only; desktop keeps its existing layout). */
+  function surahPager(n) {
+    const prev = QMData.getSurah(n - 1), next = QMData.getSurah(n + 1);
+    const link = (s, dir) => `<a class="qm-surah-pager__link qm-surah-pager__link--${dir}" href="#/surah/${s.number}" data-route-link>
+        <span class="qm-surah-pager__num">${s.number}</span><span class="qm-surah-pager__name">${esc(s.nameEn)}</span><span class="qm-surah-pager__ar qm-arabic" lang="ar">${s.nameAr}</span></a>`;
+    return `<nav class="qm-surah-pager qm-mobile-only" aria-label="${esc(QMI18n.t("surahs.title"))}">
+        ${prev ? link(prev, "prev") : "<span></span>"}
+        ${next ? link(next, "next") : "<span></span>"}
+      </nav>`;
   }
 
   function renderSurahs() {
@@ -267,9 +327,10 @@ const QMRender = (function () {
     const header = pageHeader({
       eyebrow: QMI18n.t("surahs.eyebrow"),
       title: QMI18n.t("surahs.title"),
-      breadcrumbs: [{ label: QMI18n.t("nav.home"), href: "#/home" }, { label: QMI18n.t("surahs.title") }]
+      breadcrumbs: [{ label: QMI18n.t("nav.home"), href: "#/home" }, { label: QMI18n.t("surahs.title") }],
+      arDeco: AR_DECO.surahs
     });
-    const list = `<div class="qm-stack">${surahs.map(s => surahCard(s)).join("")}</div>`;
+    const list = `<div class="qm-stack qm-card-list">${surahs.map(s => surahCard(s)).join("")}</div>`;
     return { html: `${header}${list}` };
   }
 
@@ -372,7 +433,8 @@ const QMRender = (function () {
       ${header}
       ${note}
       <div id="qm-filterbar" class="qm-filterbar" role="group" aria-label="${QMI18n.t("filters.groupLabel")}"></div>
-      <div id="qm-ayahs">${ayahs.map(a => ayahBlock(a)).join("")}</div>
+      <div id="qm-ayahs" class="qm-reading">${ayahs.map(a => ayahBlock(a)).join("")}</div>
+      ${juz ? "" : surahPager(surah.number)}
     `;
 
     function mount(viewEl) {
@@ -410,44 +472,44 @@ const QMRender = (function () {
     const header = pageHeader({
       eyebrow: QMI18n.t("roots.eyebrow"),
       title: QMI18n.t("roots.title"),
-      breadcrumbs: [{ label: QMI18n.t("nav.home"), href: "#/home" }, { label: QMI18n.t("roots.title") }]
+      breadcrumbs: [{ label: QMI18n.t("nav.home"), href: "#/home" }, { label: QMI18n.t("roots.title") }],
+      arDeco: AR_DECO.roots
     });
     const note = infoNote(QMI18n.t("roots.provisionalNote"));
     const rows = roots.map(r => `
-      <a href="#/root/${r.id}" class="qm-card qm-card--interactive qm-rootlemma-card" data-route-link>
-        <span class="qm-rootlemma-card__ar">${r.display}</span>
+      <a href="#/root/${r.id}" class="qm-card qm-card--interactive qm-rootlemma-card qm-root-tile" data-route-link>
+        <span class="qm-rootlemma-card__ar" lang="ar">${r.display}</span>
         <span class="qm-rootlemma-card__gloss">${esc(QMI18n.pick(r.coreField))}</span>
       </a>`).join("");
-    return { html: `${header}${note}<div class="qm-stack">${rows}</div>` };
+    return { html: `${header}${note}<div class="qm-tile-grid qm-tile-grid--roots">${rows}</div>` };
+  }
+
+  /** A lemma as a dictionary-entry card: Arabic headword, part of speech, gloss. Used by the lemma index and root pages. */
+  function lemmaCard(l) {
+    return `
+      <a href="#/lemma/${l.id}" class="qm-card qm-card--interactive qm-rootlemma-card qm-lemma-tile" data-route-link>
+        <span class="qm-lemma-tile__top">${posBadge(l.pos)}<span class="qm-rootlemma-card__ar" lang="ar">${l.form}</span></span>
+        <span class="qm-rootlemma-card__gloss">${esc(QMI18n.pick(l.gloss))}</span>
+      </a>`;
   }
 
   function renderRoot(rootId) {
     const root = QMData.getRoot(rootId);
     if (!root) return notFound("root");
 
-    const header = pageHeader({
-      eyebrow: QMI18n.t("root.eyebrow"),
-      title: root.display,
-      breadcrumbs: [{ label: QMI18n.t("nav.home"), href: "#/home" }, { label: QMI18n.t("roots.title"), href: "#/roots" }, { label: root.display }]
-    });
-
     const rootTypeAr = QMWordDetail.ARABIC_TERMS.rootType[root.rootType];
     const rootTypeLabel = `${QMI18n.t("enum.rootType." + root.rootType)}${rootTypeAr ? " · " + QMWordDetail.arSpan(rootTypeAr) : ""}`;
 
-    const headword = `
-      <div class="qm-headword qm-card">
-        <div class="qm-headword__arabic">${root.display}</div>
-        <div class="qm-headword__gloss">${esc(QMI18n.pick(root.coreField))}</div>
-        <div style="margin-top:var(--qm-space-3)"><span class="qm-badge">${rootTypeLabel}</span>${root.state === "show_with_badge" ? ` <span class="qm-badge qm-badge--provisional">${QMI18n.t("rootState.provisionalBadge")}</span>` : ""}</div>
-        ${root.state === "show_with_badge" ? `<p class="qm-muted" style="font-size:var(--qm-fs-xs);margin:var(--qm-space-2) 0 0">${QMI18n.t("rootState.provisionalNote")}</p>` : ""}
-      </div>`;
+    const header = headwordPanel({
+      breadcrumbs: [{ label: QMI18n.t("nav.home"), href: "#/home" }, { label: QMI18n.t("roots.title"), href: "#/roots" }, { label: root.display }],
+      eyebrow: QMI18n.t("root.eyebrow"),
+      arabic: root.display,
+      gloss: QMI18n.pick(root.coreField),
+      tags: `<span class="qm-badge">${rootTypeLabel}</span>${root.state === "show_with_badge" ? ` <span class="qm-badge qm-badge--provisional">${QMI18n.t("rootState.provisionalBadge")}</span>` : ""}`,
+      note: root.state === "show_with_badge" ? QMI18n.t("rootState.provisionalNote") : ""
+    });
 
-    const lemmaRows = root.lemmas.map(l => `
-      <a href="#/lemma/${l.id}" class="qm-rootlemma-card" data-route-link>
-        <span class="qm-rootlemma-card__ar">${l.form}</span>
-        <span class="qm-rootlemma-card__gloss">${esc(QMI18n.pick(l.gloss))}</span>
-        ${posBadge(l.pos)}
-      </a>`).join("");
+    const lemmaRows = root.lemmas.map(lemmaCard).join("");
 
     const occTotal = root.lemmas.reduce((n, l) => n + QMData.getOccurrenceCount(l.id), 0);
     const occurrences = root.lemmas.flatMap(l => QMData.getOccurrencesForLemma(l.id, 100)).slice(0, 200);
@@ -459,13 +521,12 @@ const QMRender = (function () {
 
     const html = `
       ${header}
-      ${headword}
-      <h2>${QMI18n.t("root.relatedLemmas")}</h2>
-      <div class="qm-stack">${lemmaRows || `<p class="qm-muted">${QMI18n.t("root.noLemmas")}</p>`}</div>
-      <h2 style="margin-top:var(--qm-space-6)">${QMI18n.t("root.occurrencesTitle")}</h2>
-      <p class="qm-muted">${occCaption(occTotal, occurrences.length)}</p>
-      <div class="qm-card">${occRows}</div>
-      ${sourceId ? `<details class="qm-muted" style="font-size:var(--qm-fs-xs);margin-top:var(--qm-space-4)" data-core-source><summary style="cursor:pointer">${QMI18n.t("root.coreFieldSourceTemplate", { name: QMI18n.t("source." + sourceId + ".name") })}</summary><p style="margin:var(--qm-space-1) 0 0">${QMI18n.t("source." + sourceId + ".status")}</p></details>` : ""}
+      ${sectionTitle(QMI18n.t("root.relatedLemmas"))}
+      ${lemmaRows ? `<div class="qm-tile-grid qm-tile-grid--lemmas">${lemmaRows}</div>` : `<p class="qm-muted">${QMI18n.t("root.noLemmas")}</p>`}
+      ${sectionTitle(QMI18n.t("root.occurrencesTitle"))}
+      <p class="qm-section-caption">${occCaption(occTotal, occurrences.length)}</p>
+      <div class="qm-card qm-occurrences">${occRows}</div>
+      ${sourceId ? `<details class="qm-source-note" data-core-source><summary>${QMI18n.t("root.coreFieldSourceTemplate", { name: QMI18n.t("source." + sourceId + ".name") })}</summary><p>${QMI18n.t("source." + sourceId + ".status")}</p></details>` : ""}
     `;
     return { html };
   }
@@ -477,23 +538,18 @@ const QMRender = (function () {
     const header = pageHeader({
       eyebrow: QMI18n.t("lemmas.eyebrow"),
       title: QMI18n.t("lemmas.title"),
-      breadcrumbs: [{ label: QMI18n.t("nav.home"), href: "#/home" }, { label: QMI18n.t("lemmas.title") }]
+      breadcrumbs: [{ label: QMI18n.t("nav.home"), href: "#/home" }, { label: QMI18n.t("lemmas.title") }],
+      arDeco: AR_DECO.lemmas
     });
-    const rows = lemmas.map(l => `
-      <a href="#/lemma/${l.id}" class="qm-card qm-card--interactive qm-rootlemma-card" data-route-link>
-        <span class="qm-rootlemma-card__ar">${l.form}</span>
-        <span class="qm-rootlemma-card__gloss">${esc(QMI18n.pick(l.gloss))}</span>
-        ${posBadge(l.pos)}
-      </a>`).join("");
-    return { html: `${header}<div class="qm-stack">${rows}</div>` };
+    return { html: `${header}<div class="qm-tile-grid qm-tile-grid--lemmas">${lemmas.map(lemmaCard).join("")}</div>` };
   }
 
   function occurrenceRow(t) {
     const surah = QMData.getSurah(t.surahId);
     return `
       <div class="qm-occurrence-row">
-        <a href="#/word/${t.id}" data-route-link class="qm-occurrence-row__word">${t.surfaceForm}</a>
-        <a href="#/word/${t.id}" data-route-link class="qm-occurrence-row__ref">${surah ? surah.nameEn : "Surah " + t.surahId} ${t.surahId}:${t.ayahId}</a>
+        <a href="#/word/${t.id}" data-route-link class="qm-occurrence-row__word" lang="ar">${t.surfaceForm}</a>
+        <a href="#/word/${t.id}" data-route-link class="qm-occurrence-row__ref">${surah ? surah.nameEn : "Surah " + t.surahId} <span class="qm-occurrence-row__num">${t.surahId}:${t.ayahId}</span></a>
       </div>`;
   }
 
@@ -501,34 +557,29 @@ const QMRender = (function () {
     const lemma = QMData.getLemma(lemmaId);
     if (!lemma) return notFound("lemma");
 
-    const header = pageHeader({
-      eyebrow: QMI18n.t("lemma.eyebrow"),
-      title: lemma.form,
-      breadcrumbs: [{ label: QMI18n.t("nav.home"), href: "#/home" }, { label: QMI18n.t("nav.lemmas"), href: "#/lemmas" }, { label: lemma.form }]
-    });
-
     const derivationAr = lemma.derivationType && QMWordDetail.ARABIC_TERMS.derivationType[lemma.derivationType];
     const derivationLabel = lemma.derivationType
       ? `${QMI18n.t("enum.derivationType." + lemma.derivationType)}${derivationAr ? " · " + QMWordDetail.arSpan(derivationAr) : ""}`
       : "";
 
-    const headword = `
-      <div class="qm-headword qm-card">
-        <div class="qm-headword__arabic">${lemma.form}</div>
-        <div class="qm-headword__gloss">${esc(QMI18n.pick(lemma.gloss))}</div>
-        <div style="margin-top:var(--qm-space-3)">${posBadge(lemma.pos)} ${derivationLabel ? `<span class="qm-badge">${derivationLabel}</span>` : ""}</div>
-      </div>`;
+    const header = headwordPanel({
+      breadcrumbs: [{ label: QMI18n.t("nav.home"), href: "#/home" }, { label: QMI18n.t("nav.lemmas"), href: "#/lemmas" }, { label: lemma.form }],
+      eyebrow: QMI18n.t("lemma.eyebrow"),
+      arabic: lemma.form,
+      gloss: QMI18n.pick(lemma.gloss),
+      tags: `${posBadge(lemma.pos)} ${derivationLabel ? `<span class="qm-badge">${derivationLabel}</span>` : ""}`
+    });
 
+    // Reference facts. Part of speech and derivation are in the header tags above, so they are not repeated here.
+    const fact = (label, value, cls) => `<div class="qm-facts__item${cls ? " " + cls : ""}"><dt>${label}</dt><dd>${value}</dd></div>`;
     let fields = "";
-    fields += `<dt>${QMI18n.t("lemma.fieldPos")}</dt><dd>${posBadge(lemma.pos)}</dd>`;
-    if (derivationLabel) fields += `<dt>${QMI18n.t("lemma.fieldDerivation")}</dt><dd>${derivationLabel}</dd>`;
-    if (lemma.verbForm) fields += `<dt>${QMI18n.t("lemma.fieldVerbForm")}</dt><dd>${esc(lemma.verbForm)}</dd>`;
+    if (lemma.verbForm) fields += fact(QMI18n.t("lemma.fieldVerbForm"), esc(lemma.verbForm));
     if (lemma.root) {
-      fields += `<dt>${QMI18n.t("lemma.fieldRoot")}</dt><dd><a href="#/root/${lemma.root.id}" data-route-link class="qm-arabic">${lemma.root.display}</a>${lemma.rootState === "show_with_badge" ? ` <span class="qm-badge qm-badge--provisional">${QMI18n.t("rootState.provisionalBadge")}</span>` : ""}</dd>`;
-    } else if (lemma.rootState === "under_review") fields += `<dt>${QMI18n.t("lemma.fieldRoot")}</dt><dd class="qm-muted">${QMI18n.t("rootState.underReview")}</dd>`;
-    else if (lemma.rootState === "not_applicable") fields += `<dt>${QMI18n.t("lemma.fieldRoot")}</dt><dd class="qm-muted">${QMI18n.t("rootState.notApplicable")}</dd>`;
-    else fields += `<dt>${QMI18n.t("lemma.fieldRoot")}</dt><dd class="qm-muted">${QMI18n.t("lemma.noRoot")}</dd>`;
-    if (lemma.learnerNote) fields += `<dt>${QMI18n.t("lemma.fieldLearnerNote")}</dt><dd>${esc(QMI18n.pick(lemma.learnerNote))}</dd>`;
+      fields += fact(QMI18n.t("lemma.fieldRoot"), `<a href="#/root/${lemma.root.id}" data-route-link class="qm-arabic qm-facts__ar" lang="ar">${lemma.root.display}</a>${lemma.rootState === "show_with_badge" ? ` <span class="qm-badge qm-badge--provisional">${QMI18n.t("rootState.provisionalBadge")}</span>` : ""}`);
+    } else if (lemma.rootState === "under_review") fields += fact(QMI18n.t("lemma.fieldRoot"), `<span class="qm-muted">${QMI18n.t("rootState.underReview")}</span>`);
+    else if (lemma.rootState === "not_applicable") fields += fact(QMI18n.t("lemma.fieldRoot"), `<span class="qm-muted">${QMI18n.t("rootState.notApplicable")}</span>`);
+    else fields += fact(QMI18n.t("lemma.fieldRoot"), `<span class="qm-muted">${QMI18n.t("lemma.noRoot")}</span>`);
+    if (lemma.learnerNote) fields += fact(QMI18n.t("lemma.fieldLearnerNote"), esc(QMI18n.pick(lemma.learnerNote)), "qm-facts__item--wide");
 
     const occTotal = QMData.getOccurrenceCount(lemma.id), occurrences = QMData.getOccurrencesForLemma(lemma.id, 200);
     const occHtml = occurrences.length
@@ -537,11 +588,10 @@ const QMRender = (function () {
 
     const html = `
       ${header}
-      ${headword}
-      <dl class="qm-fieldlist qm-card" style="margin-bottom:var(--qm-space-5)">${fields}</dl>
-      <h2>${QMI18n.t("lemma.occurrencesTitle")}</h2>
-      <p class="qm-muted">${occCaption(occTotal, occurrences.length)}</p>
-      <div class="qm-card">${occHtml}</div>
+      <dl class="qm-facts">${fields}</dl>
+      ${sectionTitle(QMI18n.t("lemma.occurrencesTitle"))}
+      <p class="qm-section-caption">${occCaption(occTotal, occurrences.length)}</p>
+      <div class="qm-card qm-occurrences">${occHtml}</div>
     `;
     return { html };
   }
