@@ -110,6 +110,21 @@ const QMRender = (function () {
       </g>
     </svg>`;
 
+  /** Desktop-only hero visual (hidden on mobile via CSS): a local, optimised photograph of an arch framing a
+      mosque at sunset. The <source> only matches desktop widths, so phones load the 1x1 placeholder, never the photo. */
+  const HERO_SCENE = `<picture class="qm-hero__scene" aria-hidden="true">
+      <source media="(min-width: 768px)" type="image/webp"
+        srcset="assets/images/hero-mosque-860.webp 860w, assets/images/hero-mosque-1330.webp 1330w"
+        sizes="(min-width: 1280px) 640px, 55vw" />
+      <img class="qm-hero__photo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1330" height="886" decoding="async" />
+    </picture>`;
+
+  /** Eight-point star medallion behind each homepage card icon (desktop only; mobile keeps the round icon). */
+  const CARD_MEDAL = `<svg class="qm-home-card__medal" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path class="qm-home-card__medal-fill" d="M32 3l8.5 8.5h12v12L61 32l-8.5 8.5v12h-12L32 61l-8.5-8.5h-12v-12L3 32l8.5-8.5v-12h12z"/>
+      <path class="qm-home-card__medal-rim" d="M32 7.4l7.2 7.2h10.2v10.2L56.6 32l-7.2 7.2v10.2H39.2L32 56.6l-7.2-7.2H14.6V39.2L7.4 32l7.2-7.2V14.6h10.2z"/>
+    </svg>`;
+
   const HOME_CARDS = [
     { nav: "juz", href: "#/juz", icon: "juz", title: "nav.juz", sub: "home.cardJuz" },
     { nav: "surahs", href: "#/surahs", icon: "surahs", title: "nav.surahs", sub: "home.cardSurahs" },
@@ -120,7 +135,7 @@ const QMRender = (function () {
   function homeCards() {
     return HOME_CARDS.map(c => `
       <a href="${c.href}" class="qm-home-card" data-route-link data-home-card="${c.nav}">
-        <span class="qm-home-card__icon" aria-hidden="true"><svg class="qm-icon"><use href="#qm-i-${c.icon}"/></svg></span>
+        <span class="qm-home-card__icon" aria-hidden="true">${CARD_MEDAL}<svg class="qm-icon"><use href="#qm-i-${c.icon}"/></svg></span>
         <span class="qm-home-card__text">
           <span class="qm-home-card__title">${QMI18n.t(c.title)}</span>
           <span class="qm-home-card__sub">${QMI18n.t(c.sub)}</span>
@@ -133,6 +148,7 @@ const QMRender = (function () {
     const html = `
       <section class="qm-hero">
         ${HERO_ART}
+        ${HERO_SCENE}
         <div class="qm-hero__content">
           <div class="qm-hero__arabic qm-arabic" lang="ar">مفردات القرآن</div>
           <h1 class="qm-hero__tagline">${QMI18n.t("home.tagline")}</h1>

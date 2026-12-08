@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/vocabulary.css" />
 <link rel="stylesheet" href="css/responsive.css" />
+<link rel="stylesheet" href="css/desktop.css" />
 </head>
 <body>
 
@@ -53,37 +54,44 @@
 
     <nav class="qm-sidebar__nav" aria-label="Sections">
       <a href="#/home" class="qm-nav-link" data-route-link data-nav="home">
-        <span class="qm-nav-icon" aria-hidden="true">⌂</span> <span data-i18n="nav.home">Home</span>
+        <svg class="qm-icon qm-nav-icon" aria-hidden="true"><use href="#qm-i-home"/></svg> <span data-i18n="nav.home">Home</span>
       </a>
       <a href="#/juz" class="qm-nav-link" data-route-link data-nav="juz">
-        <span class="qm-nav-icon" aria-hidden="true">◫</span> <span data-i18n="nav.juz">Juz</span>
+        <svg class="qm-icon qm-nav-icon" aria-hidden="true"><use href="#qm-i-juz"/></svg> <span data-i18n="nav.juz">Juz</span>
       </a>
       <a href="#/surahs" class="qm-nav-link" data-route-link data-nav="surahs">
-        <span class="qm-nav-icon" aria-hidden="true">﴾﴿</span> <span data-i18n="nav.surahs">Surahs</span>
+        <svg class="qm-icon qm-nav-icon" aria-hidden="true"><use href="#qm-i-surahs"/></svg> <span data-i18n="nav.surahs">Surahs</span>
       </a>
       <a href="#/roots" class="qm-nav-link" data-route-link data-nav="roots">
-        <span class="qm-nav-icon" aria-hidden="true">⟨⟩</span> <span data-i18n="nav.roots">Roots</span>
+        <svg class="qm-icon qm-nav-icon" aria-hidden="true"><use href="#qm-i-roots"/></svg> <span data-i18n="nav.roots">Roots</span>
       </a>
       <a href="#/lemmas" class="qm-nav-link" data-route-link data-nav="lemmas">
-        <span class="qm-nav-icon" aria-hidden="true">⌘</span> <span data-i18n="nav.lemmas">Lemmas</span>
+        <svg class="qm-icon qm-nav-icon" aria-hidden="true"><use href="#qm-i-lemmas"/></svg> <span data-i18n="nav.lemmas">Lemmas</span>
       </a>
     </nav>
 
-    <div class="qm-sidebar__search">
-      <label for="qm-search-input" class="qm-visually-hidden" data-i18n="common.searchVocabularyLabel">Search vocabulary</label>
-      <input type="search" id="qm-search-input" class="qm-search-input" data-i18n-placeholder="common.searchPlaceholder" placeholder="Search word, lemma, or root…" autocomplete="off" />
-      <div id="qm-search-results" class="qm-search-results" hidden></div>
-    </div>
-
     <div class="qm-sidebar__footer">
-      <div class="qm-lang-switch" role="group" data-i18n-aria-label="common.languageLabel" aria-label="Language">
-        <button type="button" class="qm-lang-switch__btn" data-lang-switch="en" data-i18n-aria-label="common.languageEn" aria-label="English">EN</button>
-        <span class="qm-lang-switch__sep" aria-hidden="true">|</span>
-        <button type="button" class="qm-lang-switch__btn" data-lang-switch="ms" data-i18n-aria-label="common.languageMs" aria-label="Bahasa Melayu">BM</button>
-      </div>
       <span class="qm-badge qm-badge--demo" data-i18n="badge.demo">Beta version</span>
+      <p class="qm-sidebar__status" data-i18n="home.betaBody">Verification in progress.</p>
     </div>
   </header>
+
+  <!-- ===================== Desktop / tablet header row: language + search (the sidebar's former controls) ===================== -->
+  <div class="qm-deskbar">
+    <div class="qm-deskbar__inner">
+      <div class="qm-lang-switch qm-lang-switch--desk" role="group" data-i18n-aria-label="common.languageLabel" aria-label="Language">
+        <button type="button" class="qm-lang-switch__btn" data-lang-switch="en" data-i18n-aria-label="common.languageEn" aria-label="English">EN</button>
+        <span class="qm-lang-switch__sep" aria-hidden="true">/</span>
+        <button type="button" class="qm-lang-switch__btn" data-lang-switch="ms" data-i18n-aria-label="common.languageMs" aria-label="Bahasa Melayu">BM</button>
+      </div>
+      <div class="qm-deskbar__search" role="search">
+        <svg class="qm-icon qm-deskbar__search-icon" aria-hidden="true"><use href="#qm-i-search"/></svg>
+        <label for="qm-search-input" class="qm-visually-hidden" data-i18n="common.searchVocabularyLabel">Search vocabulary</label>
+        <input type="search" id="qm-search-input" class="qm-search-input" data-i18n-placeholder="common.searchPlaceholder" placeholder="Search word, lemma, or root…" autocomplete="off" />
+        <div id="qm-search-results" class="qm-search-results" hidden></div>
+      </div>
+    </div>
+  </div>
 
   <!-- ===================== Mobile top bar ===================== -->
   <header class="qm-topbar" aria-label="Primary">

@@ -69,13 +69,6 @@
   z-index: 60;
   padding: var(--qm-space-2);
 }
-/* The sidebar search sits at the bottom of the sidebar, so its dropdown opens
-   upward and is capped to the viewport (scrolling inside if needed). */
-.qm-sidebar__search .qm-search-results {
-  top: auto;
-  bottom: calc(100% + 6px);
-  max-height: min(340px, 60vh);
-}
 .qm-search-result {
   display: flex;
   align-items: center;

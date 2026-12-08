@@ -87,8 +87,6 @@
   box-shadow: inset 2px 0 0 var(--qm-gold-500);
 }
 
-.qm-sidebar__search { margin: var(--qm-space-5) 0 var(--qm-space-3); position: relative; }
-
 .qm-sidebar__footer {
   margin-top: auto;
   padding-top: var(--qm-space-3);

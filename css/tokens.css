@@ -7,6 +7,8 @@
 
 :root {
   /* ---- Color: core palette ---- */
+  --qm-green-950: #08251c;   /* deepest green — desktop sidebar base, gradients */
+  --qm-green-920: #0b2d22;   /* forest green — desktop sidebar / hero gradients */
   --qm-green-900: #0e2a20;   /* deep forest green — primary surfaces, sidebar */
   --qm-green-700: #1c4634;   /* hover/active states on green surfaces */
   --qm-green-600: #24543f;

@@ -21,22 +21,15 @@
     padding: var(--qm-space-6) var(--qm-space-6) var(--qm-space-8);
   }
 
-  .qm-hero { padding: var(--qm-space-8) var(--qm-space-7); min-height: 18rem; }
-  .qm-hero__content { max-width: 32rem; }
-  .qm-hero__art { opacity: 0.4; max-width: 50%; inset-inline-end: var(--qm-space-6); }
-  .qm-hero__arabic { font-size: 3.2rem; }
-  .qm-hero__tagline { font-size: 2.9rem; }
+  /* Desktop hero, homepage cards, header row and sidebar styling: see desktop.css */
 
   .qm-detail-panel { width: 440px; }
 }
 
-/* ---- Homepage cards: horizontal rows when there is room, four across on wide screens ---- */
+/* ---- Homepage cards: horizontal rows when there is room (desktop layout: desktop.css) ---- */
 @media (min-width: 440px) {
   .qm-home-card { flex-direction: row; align-items: center; min-height: 6.25rem; padding-inline-end: var(--qm-space-6); }
   .qm-home-card__chevron { inset-block-start: 50%; margin-top: -9px; inset-inline-end: var(--qm-space-3); }
-}
-@media (min-width: 1500px) {
-  .qm-home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* ---- Desktop (>= 1280px): slightly roomier content column ---- */

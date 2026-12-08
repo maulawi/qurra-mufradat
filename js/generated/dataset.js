@@ -54,7 +54,7 @@ const QM_DATASET = {
   },
   "source_files_sha256_16": {
    "data/sources.json": "a449c3eaf2ff55d5",
-   "data/taxonomy.json": "ead1b51e3dd45387",
+   "data/taxonomy.json": "0cf79829c3b8bac3",
    "data/meta/surahs.json": "ce9c0d7fe3750c85",
    "data/meta/juz.json": "2ffc786f317ea1e1",
    "data/qurra/ayahs.json": "e74c39487b8ee464",
