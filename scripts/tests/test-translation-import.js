@@ -108,7 +108,7 @@ const PK_1_1 = "In the name of Allah, the Beneficent, the Merciful.";
   const w = world();
   const ms = surahHtml(w, "ms", 1), en = surahHtml(w, "en", 1);
   ok("English page: Pickthall text is shown with its credit and no language gap", en.includes(PK_1_1) && /data-translation-credit/.test(en) && /Marmaduke Pickthall/.test(en) && !/data-translation-gap/.test(en));
-  ok("Malay page: Pickthall is still labelled English (lang=en), never passed off as Malay", ms.includes(PK_1_1) && /lang="en"[^>]*>[\s\S]*?Inggeris/.test(ms) && !/data-translation="[^"]*"[^>]*lang="ms"[^>]*>[\s\S]{0,300}Beneficent/.test(ms));
+  ok("Malay page: no English fallback (Pickthall is not shown and no English-language block appears)", !ms.includes(PK_1_1) && !/data-translation="[^"]*"[^>]*lang="en"/.test(ms) && en.includes(PK_1_1));
   ok("Malay page: says honestly that no cleared Malay translation exists (language-level gap)", /data-translation-gap="language"/.test(ms) && /belum ada/.test(ms));
   ok("Malay page does not show the unpublished QURRA working rendering as a translation of record", !/Dengan nama Allah, Yang Maha Pemurah, Yang Maha Penyayang\./.test(ms) || /bukan terjemahan yang berautoriti/.test(ms));
   const a = w.QMData.getAyah(1, 1);
@@ -127,12 +127,12 @@ const PK_1_1 = "In the name of Allah, the Beneficent, the Merciful.";
   const w = world(inject);
   const ms = surahHtml(w, "ms", 1), en = surahHtml(w, "en", 1);
   const iMs = ms.indexOf("SYNTHETIC-MALAY-1-1"), iEn = ms.indexOf(PK_1_1);
-  ok("BM selected: the Malay edition is shown and listed before the English one", iMs > -1 && iEn > -1 && iMs < iEn);
+  ok("BM selected: the Malay edition is shown and the English one is not", iMs > -1 && iEn === -1);
   ok("BM selected: translator, edition credit and version of the Malay edition are shown", /Test Translator/.test(ms) && /Synthetic Malay \(tests only\), by Test Translator · 9\.9\.9/.test(ms));
   ok("BM selected: a Malay edition marked lang=ms carries only Malay text", /data-translation="ms-synthetic" lang="ms"[\s\S]{0,400}SYNTHETIC-MALAY-1-1/.test(ms));
   ok("BM selected: an ayah missing from the Malay edition (1:7) gets the ayah-level gap message naming the edition", /data-translation-gap="ayah"/.test(ms) && /Synthetic Malay/.test(ms.slice(ms.indexOf('data-translation-gap="ayah"'))));
   ok("BM selected: no language-level gap once a Malay edition is published", !/data-translation-gap="language"/.test(ms));
-  ok("EN selected with a Malay edition present: English is first and unchanged, no gap", en.indexOf(PK_1_1) > -1 && en.indexOf(PK_1_1) < en.indexOf("SYNTHETIC-MALAY-1-1") && !/data-translation-gap/.test(en));
+  ok("EN selected with a Malay edition present: English is shown, the Malay edition is not, and there is no gap", en.indexOf(PK_1_1) > -1 && en.indexOf("SYNTHETIC-MALAY-1-1") === -1 && !/data-translation-gap/.test(en));
 }
 
 console.log(`test-translation-import: ${passed} passed, ${failed} failed`);

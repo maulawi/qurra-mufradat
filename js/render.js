@@ -340,21 +340,22 @@ const QMRender = (function () {
     return `<a href="#/word/${t.id}" data-route-link class="qm-word qm-arabic" data-token="${t.id}" data-pos="${t.pos || ""}">${t.surfaceForm}</a>`;
   }
 
-  /** Every available translation of the ayah, each labelled with its translator and language; nothing is shown when there is none. */
+  /** The ayah's translations in the interface language, each labelled with its translator and language; nothing is shown when there is none. */
   function translationBlock(ayah) {
     if (!ayah.translations.length) return "";
     const lang = QMI18n.getLang();
-    // the reader's language first; an edition is never relabelled, so a Pickthall text always says "English"
-    const ordered = ayah.translations.slice().sort((x, y) => (y.language === lang) - (x.language === lang));
-    const items = ordered.map(t => `
+    // genuinely missing: the language has a published edition that lacks this ayah (say which) versus no published edition at all
+    const langEdition = QMData.listTranslationEditions().find(e => e.language === lang && e.published);
+    // only editions in the interface language: another language's edition never stands in for a missing one (no English on the
+    // Malay interface), and without a published edition in this language no working rendering is offered in its place either
+    const shown = langEdition ? ayah.translations.filter(t => t.language === lang) : [];
+    const items = shown.map(t => `
           <div class="qm-ayah__translation" data-translation="${esc(t.id)}" lang="${esc(t.language)}">
             <p class="qm-muted"><strong>${esc(t.translator)}${t.year ? " (" + t.year + ")" : ""} · ${esc(QMI18n.t("surah.langName." + t.language))}</strong></p>
             <p class="qm-muted">${esc(t.text)}</p>
             ${t.published ? `<p class="qm-muted" style="font-size:var(--qm-fs-xs)" data-translation-credit>${esc(t.attribution)}${t.version ? " · " + esc(t.version) : ""}</p>` : `<p class="qm-muted" style="font-size:var(--qm-fs-xs)">${QMI18n.t("surah.translationNote")}</p>`}
           </div>`).join("");
-    const hasLang = ayah.translations.some(t => t.language === lang && t.published);
-    // genuinely missing: the language has a published edition that lacks this ayah (say which) versus no published edition at all
-    const langEdition = QMData.listTranslationEditions().find(e => e.language === lang && e.published);
+    const hasLang = shown.some(t => t.published);
     const gap = hasLang ? "" : `<p class="qm-muted" style="font-size:var(--qm-fs-xs)" data-translation-gap="${langEdition ? "ayah" : "language"}">${langEdition ? QMI18n.t("surah.missingInEdition", { title: langEdition.title }) : QMI18n.t("surah.noTranslationInLang")}</p>`;
     return `<details class="qm-ayah__translation-toggle">
           <summary class="qm-muted" style="cursor:pointer">${QMI18n.t("surah.showTranslation")}</summary>${items}${gap}

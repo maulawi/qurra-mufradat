@@ -172,19 +172,65 @@ const rec = (name, ok, msg) => { if (ok) passed++; else { failed++; console.log(
   r = await sq("2:255"); rec("Search finds an ayah by reference", r.some(h => /surah\/2\/ayah\/255/.test(h)), JSON.stringify(r.slice(0, 8)));
   r = await sq("و س م"); rec("A disputed root candidate is not searchable as a root", !r.some(h => /root\//.test(h)), JSON.stringify(r.slice(0, 8)));
 
-  /* ---- EN/BM translation switching: Pickthall is never presented as Malay; the gap is stated ---- */
-  await go("#/surah/1");
-  for (const lang of ["ms", "en"]) {
-    await page.evaluate(l => QMI18n.setLang(l), lang); await page.waitForTimeout(200);
-    await page.evaluate(() => document.querySelectorAll("details.qm-ayah__translation-toggle").forEach(d => { d.open = true; }));
-    const info = await page.evaluate(() => ({
-      tr: Array.from(document.querySelectorAll("[data-translation]")).map(e => ({ id: e.getAttribute("data-translation"), lang: e.getAttribute("lang"), text: e.innerText })),
-      gap: document.querySelectorAll("[data-translation-gap]").length
-    }));
-    rec("Surah 1 in " + lang + ": every Pickthall block is lang=en and credited", info.tr.length > 0 && info.tr.filter(x => x.id === "en-pickthall-1930").every(x => x.lang === "en" && /Pickthall/.test(x.text)));
-    rec("Surah 1 in " + lang + ": " + (lang === "ms" ? "the missing Malay translation is stated" : "no gap note on the English page"), lang === "ms" ? info.gap > 0 : info.gap === 0);
+  /* ---- EN/BM translation switching: the ayah translation follows the interface language, with no English fallback on the
+     Malay interface. Switched with the real EN/BM buttons; checked on the rendered page. Surah 1 has QURRA working renderings
+     in both languages as well as Pickthall, so it also shows that no working rendering stands in for a missing translation. ---- */
+  {
+    const pk = JSON.parse(fs.readFileSync(path.join(ROOT, "data/translations/en-pickthall-1930.json"), "utf8")).records;
+    const pkText = new Map(pk.map(r => [r.ayah_id, r.text]));
+    const s1 = ayahs.filter(a => a.surah === 1);
+    const s1Words = s1.reduce((n, a) => n + a.text.split(/\s+/).filter(Boolean).length, 0);
+    const clickLang = async l => { await page.locator(`[data-lang-switch="${l}"]:visible`).first().click(); await page.waitForTimeout(250); };
+    const trView = () => page.evaluate(() => {
+      document.querySelectorAll("details.qm-ayah__translation-toggle").forEach(d => { d.open = true; });
+      return {
+        blocks: Array.from(document.querySelectorAll(".qm-ayah [data-translation]")).map(e => ({ id: e.getAttribute("data-translation"), lang: e.getAttribute("lang"), text: e.innerText })),
+        enInAyahs: document.querySelectorAll('.qm-ayah [lang="en"]').length,
+        gaps: Array.from(document.querySelectorAll(".qm-ayah [data-translation-gap]")).map(e => ({ kind: e.getAttribute("data-translation-gap"), text: e.innerText.trim() })),
+        ayahText: document.querySelector("#qm-view .qm-ayah").innerText,
+        page: document.getElementById("qm-view").innerText,
+        words: document.querySelectorAll(".qm-ayah__text .qm-word[data-token]").length,
+        ayahCount: document.querySelectorAll(".qm-ayah").length,
+        noticeMs: QMI18n.getLang() === "ms" ? QMI18n.t("surah.noTranslationInLang") : null
+      };
+    });
+    const hasPickthall = v => s1.some(a => pkText.has(a.ayah_id) && v.page.includes(pkText.get(a.ayah_id)));
+    const checkEn = (when, v) => {
+      rec(`${when} EN interface: Surah 1 shows Pickthall for every ayah, labelled English and credited`,
+        s1.every(a => v.blocks.some(b => b.id === "en-pickthall-1930" && b.lang === "en" && b.text.includes(pkText.get(a.ayah_id)) && /Marmaduke Pickthall/.test(b.text))), JSON.stringify(v.blocks.slice(0, 2)));
+      rec(`${when} EN interface: no Malay block and no missing-translation notice`, v.blocks.every(b => b.lang === "en") && v.gaps.length === 0, JSON.stringify(v.gaps.slice(0, 2)));
+    };
+    const checkMs = (when, v) => {
+      rec(`${when} BM interface: no Pickthall text anywhere on the page`, !hasPickthall(v) && !v.blocks.some(b => b.id === "en-pickthall-1930"), JSON.stringify(v.blocks.slice(0, 2)));
+      rec(`${when} BM interface: no English fallback (no English-language block in any ayah)`, v.enInAyahs === 0 && v.blocks.every(b => b.lang !== "en"), String(v.enInAyahs));
+      rec(`${when} BM interface: no working rendering offered in place of a Malay translation`, v.blocks.length === 0, JSON.stringify(v.blocks.map(b => b.id)));
+      rec(`${when} BM interface: each ayah shows the Malay notice that no Malay translation is available`,
+        v.gaps.length === s1.length && v.gaps.every(g => g.kind === "language" && g.text === v.noticeMs) && /belum ada/.test(v.noticeMs), JSON.stringify(v.gaps.slice(0, 2)));
+    };
+    const checkArabic = (when, v) => rec(`${when} Arabic text intact: ${s1.length} ayahs, every word linked to its analysis`,
+      v.ayahCount === s1.length && v.words === s1Words && v.ayahText.includes(s1[0].text.split(/\s+/)[0]), `${v.ayahCount} ayahs, ${v.words}/${s1Words} words`);
+
+    await go("#/surah/1", "en");
+    let v = await trView(); checkEn("[load]", v); checkArabic("[EN]", v);
+    await clickLang("ms");
+    v = await trView(); checkMs("[EN→BM]", v); checkArabic("[BM]", v);
+    rec("[BM] the Malay page is in Malay (interface switched, not just the translation)", /Tunjuk terjemahan/.test(v.page), v.page.slice(0, 120));
+    await page.click('.qm-word[data-token="1:2:1"]'); await page.waitForTimeout(250);
+    let d = await page.evaluate(() => document.getElementById("qm-detail-content").innerText);
+    rec("[BM] word analysis still opens from the ayah", d.trim().length > 40 && /[؀-ۿ]/.test(d), d.slice(0, 120).replace(/\n/g, " | "));
+    await page.keyboard.press("Escape");
+    await clickLang("en");
+    v = await trView(); checkEn("[BM→EN]", v); checkArabic("[EN again]", v);
+    await page.click('.qm-word[data-token="1:2:1"]'); await page.waitForTimeout(250);
+    d = await page.evaluate(() => document.getElementById("qm-detail-content").innerText);
+    rec("[EN] word analysis still opens from the ayah", d.trim().length > 40 && /[؀-ۿ]/.test(d), d.slice(0, 120).replace(/\n/g, " | "));
+    await page.keyboard.press("Escape");
+    await clickLang("ms");
+    checkMs("[BM, second switch]", await trView());
+    await go("#/surah/1", "ms");                                     // a fresh load straight into Malay behaves the same
+    checkMs("[BM load]", await trView());
+    await page.evaluate(() => QMI18n.setLang("en"));
   }
-  await page.evaluate(() => QMI18n.setLang("en"));
 
   /* ---- Regression: the long coverage-summary banner (div.qm-demo-note from demoNote()) must never come back ---- */
   const BANNER_TEXT = /Setiap satu daripada|rekod analisis perkataan|Semua analisis bersifat sementara|Mengikut bacaan|Every one of the [\d,]+ words|word-analysis record|By reading:|generated by rules|dijana oleh peraturan|belum disemak oleh sarjana|not reviewed by a scholar|complete coverage|liputan lengkap|analisis perkataan lengkap|word analysis complete/i;
