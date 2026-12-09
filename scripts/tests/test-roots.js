@@ -172,5 +172,31 @@ ok("a three-letter doubled root keeps its class (ز ل ل is mudaaf)", rootModel
   ok("the audit records that no root is assigned", a.B_lemmas_with_four_letter_root_candidates.every(x => x.root_id === null));
 }
 
+
+/* ---- hamza spellings cannot persist as separate root alternatives ---- */
+{
+  const tax = JSON.parse(fs.readFileSync(path.join(ROOT, "data/taxonomy.json"), "utf8"));
+  const letters = new Set(Object.keys(tax.root_letters.letters));
+  const HAMZA = /[أإؤئء]/g;                       // أ إ ؤ ئ ء
+  const canon = c => c.replace(HAMZA, "ء");
+  /** problems with a candidate list: a non-canonical letter, or two entries equal once every hamza carrier is written ء */
+  const candidateProblems = list => {
+    const out = [];
+    list.forEach(c => { if (c.split(" ").some(ch => !letters.has(ch))) out.push("non-canonical letter in " + c); });
+    if (new Set(list.map(canon)).size < list.length) out.push("equivalent hamza spellings listed as separate alternatives");
+    return out;
+  };
+  ok("the check itself flags the old ins-1 shape (ء ن س with أ ن س) and accepts the other cases", candidateProblems(["ء ن س", "أ ن س"]).length === 2 && candidateProblems(["ء ن س", "ن س ي"]).length === 0 && candidateProblems(["ء ن س"]).length === 0);
+  const lemmas = [...JSON.parse(fs.readFileSync(path.join(ROOT, "data/qurra/lemmas.json"), "utf8")).lemmas, ...JSON.parse(fs.readFileSync(path.join(ROOT, "data/qurra/generated/lemmas.json"), "utf8")).lemmas];
+  const bad = lemmas.filter(l => l.root && candidateProblems(l.root.candidates || []).length).map(l => l.lemma_id);
+  ok("no lemma lists non-canonical or hamza-equivalent root candidates", bad.length === 0, bad.join());
+  const ins = lemmas.find(l => l.lemma_id === "ins-1");
+  ok("ins-1 keeps exactly one candidate, ء ن س, still disputed, with no root assigned", JSON.stringify(ins.root.candidates) === JSON.stringify(["ء ن س"]) && ins.root.status === "disputed" && ins.root.root_id === null);
+  const lex = JSON.parse(fs.readFileSync(path.join(ROOT, "data/lexicon/07-nouns-c.json"), "utf8")).entries.find(e => e.lemma_id === "ins-1");
+  ok("the lexicon entry for ins-1 has no root_alt, so the generator cannot reintroduce the duplicate", lex.root_alt === undefined && lex.root === "ء ن س");
+  const insan = lemmas.find(l => l.lemma_id === "insan-1");
+  ok("insan-1 is untouched (it keeps ن س ي as its second candidate)", JSON.stringify(insan.root.candidates) === JSON.stringify(["ء ن س", "ن س ي"]));
+}
+
 console.log(`test-roots: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

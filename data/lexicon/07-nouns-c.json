@@ -71,7 +71,7 @@
     {"lemma_id":"hukm-1","lemma":"حُكْم","pos":"noun","dt":"masdar","root":"ح ك م","en":"judgement; rule","ms":"hukum; keputusan","n":["حُكْم"]},
     {"lemma_id":"makan-1","lemma":"مَكَان","pos":"noun","dt":"jamid","root":"ك و ن","root_en":"to be","root_ms":"ada","en":"place","ms":"tempat","n":["مَكَان"]},
     {"lemma_id":"hadith-1","lemma":"حَدِيث","pos":"noun","dt":"jamid","root":"ح د ث","root_en":"to happen; new; talk","root_ms":"berlaku; baharu; perbualan","en":"talk; narrative; report","ms":"perkataan; berita; kisah","n":["حَدِيث"]},
-    {"lemma_id":"ins-1","lemma":"إِنس","pos":"noun","dt":"jamid","root":"ء ن س","rs":"disputed","root_alt":["أ ن س"],"en":"humankind","ms":"manusia","n":["إِنس"]},
+    {"lemma_id":"ins-1","lemma":"إِنس","pos":"noun","dt":"jamid","root":"ء ن س","rs":"disputed","en":"humankind","ms":"manusia","n":["إِنس"]},
     {"lemma_id":"ghadab-1","lemma":"غَضَب","pos":"noun","dt":"masdar","root":"غ ض ب","root_en":"to be angry","root_ms":"marah","en":"anger; wrath","ms":"kemurkaan; kemarahan","n":["غَضَب"]},
     {"lemma_id":"sana-1","lemma":"سَنَة","pos":"noun","dt":"jamid","root":"س ن و","root_en":"year","root_ms":"tahun","en":"year","ms":"tahun","nt":["سَن"]},
     {"lemma_id":"sunna-1","lemma":"سُنَّة","pos":"noun","dt":"jamid","root":"س ن ن","root_en":"to set a way","root_ms":"menetapkan jalan","en":"way; established practice","ms":"sunnah; ketetapan","nt":["سُنّ"]},

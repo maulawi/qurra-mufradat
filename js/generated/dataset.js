@@ -747548,8 +747548,7 @@ const QM_DATASET = {
     "root_id": null,
     "status": "disputed",
     "candidates": [
-     "ء ن س",
-     "أ ن س"
+     "ء ن س"
     ],
     "rule_ids": [],
     "evidence": [],

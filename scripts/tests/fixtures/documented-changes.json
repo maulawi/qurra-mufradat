@@ -33,5 +33,15 @@
    "reason": "Baseline read the 1st person imperfect of dhahaba; the Qur'anic use (35:34) is the fourth-form perfect adhhaba.",
    "now": "s:adhhaba-1"
   }
+ },
+ "record_changes": {
+  "lemmas": {
+   "ins-1": {
+    "reason": "The lexicon entry listed a second root candidate written with a non-canonical hamza letter (أ ن س), which is the same radicals as the first candidate (ء ن س) under the project's rule that hamza is written ء only. The duplicate was removed. No root was assigned, the status stays disputed, and no other candidate was added. See docs/lexical-review-batch1-errata.md, A-01.",
+    "changed_field": "root.candidates"
+   }
+  },
+  "roots": {},
+  "glosses": {}
  }
 }

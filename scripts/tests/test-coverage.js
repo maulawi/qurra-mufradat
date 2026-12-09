@@ -71,7 +71,11 @@ ok("each documented correction really differs from the baseline (the list is not
 ok("at most 10 spellings were corrected", changed.length <= 10, String(changed.length));
 
 const rec = recordSnapshot(ds);
-ok("no existing lemma, root or gloss record was changed", ["lemmas", "roots", "glosses"].every(k => Object.keys(fixture.records[k]).every(id => rec[k][id] === fixture.records[k][id])));
+const recDoc = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/tests/fixtures/documented-changes.json"), "utf8")).record_changes || {};
+const recChanged = ["lemmas", "roots", "glosses"].flatMap(k => Object.keys(fixture.records[k]).filter(id => rec[k][id] !== fixture.records[k][id]).map(id => k + ":" + id));
+ok("no existing lemma, root or gloss record was changed except the documented ones", recChanged.every(x => { const [k, id] = x.split(":"); return recDoc[k] && recDoc[k][id] && recDoc[k][id].reason && recDoc[k][id].reason.length > 40; }), "undocumented: " + recChanged.join());
+ok("each documented record change really differs from the baseline (the list is not padded), and none was removed", Object.entries(recDoc).every(([k, byId]) => Object.keys(byId).every(id => rec[k][id] !== undefined && rec[k][id] !== fixture.records[k][id])));
+ok("only ins-1 (one duplicate root candidate removed) is documented", Object.entries(recDoc).flatMap(([k, byId]) => Object.keys(byId).map(id => k + ":" + id)).join() === "lemmas:ins-1");
 ok("the 285 roots of the baseline are all still there with the same letters and type", Object.keys(fixture.records.roots).length === 285 && Object.keys(fixture.records.roots).every(id => rec.roots[id] !== undefined));
 
 ok("the pilot is intact: 91 tokens, 15 conflicts", ds.effectiveTokenForms.length === 91 && ds.conflicts.length === 15);
