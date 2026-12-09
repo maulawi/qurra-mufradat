@@ -520,9 +520,14 @@ function validate(ds) {
       if (ed.clearance !== src.clearance) err(w, `edition clearance "${ed.clearance}" differs from its source's "${src.clearance}"`);
     }
     if (ed.published && (ed.clearance !== "CLEAR" || ed.status === "draft")) err(w, "a published edition must be CLEAR and not draft");
+    if (ed.published) {                              // a published edition must say who published it, under what terms, which release, and how it is kept current
+      ["publisher", "source_url", "licence", "release_date", "update_policy"].forEach(k => { if (typeof ed[k] !== "string" || !ed[k].trim()) err(w, `a published edition must record "${k}"`); });
+      if (typeof ed.release_date === "string" && !/^\d{4}-\d{2}-\d{2}$/.test(ed.release_date)) err(w, `release_date "${ed.release_date}" is not YYYY-MM-DD`);
+    }
     const file = (ds.translationTexts || {})[ed.translation_id];
     if (!file) return;                               // the loader already reported an unreadable file
     if (file.translation_id !== ed.translation_id) err(w, `file declares translation_id "${file.translation_id}"`);
+    if (ed.source_sha256 && file.source_sha256 !== ed.source_sha256) err(w, `file source_sha256 "${file.source_sha256}" differs from the registry's "${ed.source_sha256}"`);
     const seen = new Set();
     (file.records || []).forEach((t, j) => {
       const rw = `${ed.translation_id}.records[${j}]`;

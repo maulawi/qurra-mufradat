@@ -96,6 +96,7 @@ const QM_I18N_MS = {
     textOnlyNote: "Teks al-Quran sahaja; belum ada analisis perkataan.",
     showTranslation: "Tunjuk terjemahan",
     langName: { en: "Inggeris", ms: "Melayu" },
+    missingInEdition: "Ayat ini tiada teks dalam terjemahan terbitan \"{title}\".",
     noTranslationInLang: "Terjemahan dalam bahasa anda belum ada untuk ayat ini.",
     translationNote: "Terjemahan kerja; bukan terjemahan yang berautoriti.",
     ayahMissingTitle: "Ayat {ayah} tiada dalam surah ini",

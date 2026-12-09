@@ -16,7 +16,13 @@
    "file": "data/translations/en-pickthall-1930.json",
    "alignment_report": "data/translations/en-pickthall-1930.alignment.json",
    "attribution": "Marmaduke Pickthall (1930), public domain; transcription via gutenberg.org e-text #16955.",
-   "note": "Archaic English; a 1930 translation."
+   "note": "Archaic English; a 1930 translation.",
+   "publisher": "Project Gutenberg (e-text #16955; transcription by volunteers)",
+   "source_url": "https://www.gutenberg.org/ebooks/16955",
+   "licence": "Public domain: translator died 1936, first published 1930; catalogued as public domain in the USA",
+   "release_date": "2020-12-12",
+   "update_policy": "Static 1930 text; not versioned upstream. Replace only through scripts/import/import-pickthall.js, which checks the source SHA-256.",
+   "source_sha256": "3b96fa3ad318ab9d91db53b25100d5169fafe3a1ecb993e7c36ffff55bf9d8bc"
   },
   {
    "translation_id": "en-qurra-working",

@@ -344,14 +344,18 @@ const QMRender = (function () {
   function translationBlock(ayah) {
     if (!ayah.translations.length) return "";
     const lang = QMI18n.getLang();
-    const items = ayah.translations.map(t => `
+    // the reader's language first; an edition is never relabelled, so a Pickthall text always says "English"
+    const ordered = ayah.translations.slice().sort((x, y) => (y.language === lang) - (x.language === lang));
+    const items = ordered.map(t => `
           <div class="qm-ayah__translation" data-translation="${esc(t.id)}" lang="${esc(t.language)}">
             <p class="qm-muted"><strong>${esc(t.translator)}${t.year ? " (" + t.year + ")" : ""} · ${esc(QMI18n.t("surah.langName." + t.language))}</strong></p>
             <p class="qm-muted">${esc(t.text)}</p>
-            ${t.published ? "" : `<p class="qm-muted" style="font-size:var(--qm-fs-xs)">${QMI18n.t("surah.translationNote")}</p>`}
+            ${t.published ? `<p class="qm-muted" style="font-size:var(--qm-fs-xs)" data-translation-credit>${esc(t.attribution)}${t.version ? " · " + esc(t.version) : ""}</p>` : `<p class="qm-muted" style="font-size:var(--qm-fs-xs)">${QMI18n.t("surah.translationNote")}</p>`}
           </div>`).join("");
     const hasLang = ayah.translations.some(t => t.language === lang && t.published);
-    const gap = hasLang ? "" : `<p class="qm-muted" style="font-size:var(--qm-fs-xs)">${QMI18n.t("surah.noTranslationInLang")}</p>`;
+    // genuinely missing: the language has a published edition that lacks this ayah (say which) versus no published edition at all
+    const langEdition = QMData.listTranslationEditions().find(e => e.language === lang && e.published);
+    const gap = hasLang ? "" : `<p class="qm-muted" style="font-size:var(--qm-fs-xs)" data-translation-gap="${langEdition ? "ayah" : "language"}">${langEdition ? QMI18n.t("surah.missingInEdition", { title: langEdition.title }) : QMI18n.t("surah.noTranslationInLang")}</p>`;
     return `<details class="qm-ayah__translation-toggle">
           <summary class="qm-muted" style="cursor:pointer">${QMI18n.t("surah.showTranslation")}</summary>${items}${gap}
         </details>`;

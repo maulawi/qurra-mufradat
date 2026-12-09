@@ -235,7 +235,8 @@ const QMData = (function () {
       const st = (T.working_status[ed.translation_id] || {})[ayahId] || ed.status;
       if (!["show", "show_with_badge"].includes(POLICY.translation[st])) return;           // the display policy decides
       out.push({ id: ed.translation_id, language: ed.language, title: ed.title, translator: ed.translator, year: ed.year || null,
-        published: ed.published, status: st, attribution: ed.attribution, note: ed.note || null, text });
+        published: ed.published, status: st, attribution: ed.attribution, note: ed.note || null,
+        publisher: ed.publisher || null, version: ed.version || null, sourceUrl: ed.source_url || null, text });
     });
     return out.sort((x, y) => (y.published - x.published) || x.id.localeCompare(y.id));
   }

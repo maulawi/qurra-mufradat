@@ -96,6 +96,7 @@ const QM_I18N_EN = {
     textOnlyNote: "Qur'anic text only; no word analysis yet.",
     showTranslation: "Show translation",
     langName: { en: "English", ms: "Malay" },
+    missingInEdition: "This ayah has no text in the published translation \"{title}\".",
     noTranslationInLang: "No translation in your language is available for this ayah yet.",
     translationNote: "Working rendering; not an authoritative translation.",
     ayahMissingTitle: "Ayah {ayah} doesn't exist in this surah",

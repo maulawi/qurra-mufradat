@@ -65,7 +65,7 @@ const QM_DATASET = {
    "data/qurra/lemmas.json": "cda0266a98ecc888",
    "data/qurra/roots.json": "6da55dcd4d157a9f",
    "data/qurra/glosses.json": "2e7bee0af19744a2",
-   "data/translations/editions.json": "83dc148397ed982c"
+   "data/translations/editions.json": "fd91cb42f1a7db63"
   }
  },
  "taxonomy": {
@@ -897584,6 +897584,12 @@ const QM_DATASET = {
    "published": true,
    "attribution": "Marmaduke Pickthall (1930), public domain; transcription via gutenberg.org e-text #16955.",
    "note": "Archaic English; a 1930 translation.",
+   "publisher": "Project Gutenberg (e-text #16955; transcription by volunteers)",
+   "source_url": "https://www.gutenberg.org/ebooks/16955",
+   "licence": "Public domain: translator died 1936, first published 1930; catalogued as public domain in the USA",
+   "release_date": "2020-12-12",
+   "update_policy": "Static 1930 text; not versioned upstream. Replace only through scripts/import/import-pickthall.js, which checks the source SHA-256.",
+   "source_sha256": "3b96fa3ad318ab9d91db53b25100d5169fafe3a1ecb993e7c36ffff55bf9d8bc",
    "ayah_count": 6228,
    "unresolved_ayahs": [
     "17:32",
