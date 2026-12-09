@@ -56,8 +56,9 @@ A source that is CONDITIONAL, UNCLEAR, NOT_CLEARED, PENDING_CLARIFICATION or unr
   - writes the edition file and its alignment report in the formats above.
 - **Staging.** A raw source file is kept outside git in `staging/`, which is ignored, and is identified only by its hash.
 - **Display:**
-  - The reader's language is listed first.
-  - Every edition keeps its own language label, so an English edition is always labelled English, also on the Malay interface, and is never presented as Malay.
+  - Only editions in the interface language are shown. The English interface shows the English Pickthall edition.
+  - The Malay interface shows only a Malay translation edition, and only when one is available and cleared for use. When none is, it shows the Malay-language notice that no Malay translation is available.
+  - There is no automatic cross-language fallback: an edition in one language is never shown in place of a missing translation in another.
   - A published edition shows its credit line and version.
   - If no edition is published in the reader's language, the page says so. If the reader's edition lacks a particular ayah, the page names the edition and says the ayah has no text there.
 - **Tests.** `scripts/tests/test-translation-import.js` covers the importer, the licensing gate, the registry and the language handling in the UI. It uses invented fixture text only, never a real translation. The browser check in `scripts/tests/browser/browser-juz-analysis.js` covers switching between the English and Malay interfaces.
