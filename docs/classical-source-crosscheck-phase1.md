@@ -155,3 +155,20 @@ The default analysis for these words is **supported only as a coarse default**; 
 | Context-dependent items | 5 | 7 | 12 |
 
 \* The three revised Pass 1 findings changed type (see C) and the wording correction on the four-radical words changed some types, so the Pass 1 and Pass 2 columns do not add exactly to the totals; the total column is the current state of the JSON.
+
+## Addendum: reconciliation 1 (2026-10-10)
+
+After this audit the two scans became available and the passages behind several findings were read directly. The findings above are **not edited**: they record what was concluded when they were written. Where the direct reading corrects, qualifies or supersedes part of a finding, an addendum is recorded instead, in the new optional `addenda` array of `classical-crosscheck.json` (and as an `addenda` list of ids on the finding). The full record, with the page, PDF page, entry, a paraphrase, and the extent of the check for every passage read, is in [classical-source-reconciliation.md](classical-source-reconciliation.md) and `data/qurra/review/classical-source-reconciliation.json`.
+
+| Addendum | Finding | Type | In one line |
+|---|---|---|---|
+| cc1-add-001 | cc1-138 | correction | the Maqayis entry صرط does say what the word is (the road); the gloss finding is restated as AGREES |
+| cc1-add-002 | cc1-137 | supersession in part | the sin entries are located: Maqayis p. 491 and Mufradat pp. 407 and 483 discuss الصراط under سرط |
+| cc1-add-003 | cc1-088 | qualification | Maqayis p. 137 also attributes the derivation of the name ('they said') |
+| cc1-add-004 | cc1-092 | qualification | the waw-origin remark concerns القَيْل, not the verb |
+| cc1-add-005 | cc1-104 | confirmation with a limit | the category 'lightened أنّ' exists in Mufradat; it is not evidence for any token |
+| cc1-add-006 | cc1-100 | qualification | Maqayis p. 899 mentions لا as the supposed origin of لم; no headed entry on pp. 899, 900, 909 |
+| cc1-add-007 | cc1-105 | qualification | the cited pages are not where أنّ/إنّ/أنْ would be filed |
+| cc1-add-008 | cc1-030 to cc1-033 | correction | Mufradat p. 776 records a view that the angel word is from المُلك, contrary to the shared assessment |
+
+Edition of the scans: the Maqayis scan is the Dar Ihya' al-Turath al-'Arabi (Beirut) edition, edited by Muhammad 'Awad Mur'ib and Fatima Muhammad Aslan, first printing 1422 AH / 2001, and the printed page numbers cited here belong to it (PDF page = printed page + 33). The Mufradat scan has no title page or imprint, so its edition is not established (PDF page = printed page). Nothing here assigns a root or marks anything reviewed or verified.

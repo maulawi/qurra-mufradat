@@ -1,0 +1,1773 @@
+{
+ "schema": "qurra-lexical-review-batch2-plan-input/1",
+ "note": "Hand-written research judgements for the Batch 2 plan. Everything here is research preparation: no production record, gloss, translation or text is changed, and nothing is marked reviewed or verified. 'inherited' means taken from the existing cross-check and the Batch 1 records without being re-inspected in this task. 'checked in this task' means a page image of the original scan was read by Claude during this task. Claude is not a scholar: a checked page confirms a location and a visible statement, it is not a scholarly judgement.",
+ "source_availability": {
+  "checked_on": "2026-10-10",
+  "scans_accessible": true,
+  "files": [
+   {
+    "book": "Mufradat",
+    "path": "C:/Users/user/Downloads/مفردات ألفاظ القرآن  2.pdf",
+    "pages": 1008,
+    "text_layer": "none (image-only scan)",
+    "page_offset": "PDF page = printed page (confirmed on 32 pages)"
+   },
+   {
+    "book": "Maqayis",
+    "path": "C:/Users/user/Downloads/Maqayees.pdf",
+    "pages": 1139,
+    "text_layer": "present but unusable (garbled OCR); page images were read instead",
+    "page_offset": "PDF page = printed page + 33 (confirmed on 28 pages)"
+   }
+  ],
+  "inside_repository": false,
+  "repository_note": "research/classical in the repository is empty and git-ignored. The scans sit in the user's Downloads folder, outside the project. They are research-only sources; nothing from them is copied into the repository beyond short headings and paraphrase.",
+  "method": "Pages were rendered to images and read directly. A location counts as confirmed when the printed page number and the cited entry heading are on the page. A statement is marked consistent only when the visible text on that page supports the recorded finding.",
+  "not_checked": "Negative findings ('no entry found') beyond the pages named, findings recorded without a location, and the pages listed in scan_not_viewed. They remain inherited."
+ },
+ "scan_checks": [
+  {
+   "id": "SC-M069",
+   "source": "Maqayis",
+   "print_page": 69,
+   "review_ids": [
+    "cc1-001",
+    "cc1-111"
+   ],
+   "heading": "أله",
+   "statement": "consistent",
+   "note": "Entry أله on this page: one root meaning devotion; the derivation from وله is said not to belong to it. The same page also holds the entries ألوي and ألب."
+  },
+  {
+   "id": "SC-M071",
+   "source": "Maqayis",
+   "print_page": 71,
+   "review_ids": [
+    "cc1-033"
+   ],
+   "heading": "ألك",
+   "statement": "consistent",
+   "note": "Entry ألك is on this page (after ألق); it concerns carrying a message and the page shows no link to the angel word."
+  },
+  {
+   "id": "SC-M047",
+   "source": "Maqayis",
+   "print_page": 47,
+   "review_ids": [
+    "cc1-008"
+   ],
+   "heading": "أحد",
+   "statement": "consistent",
+   "note": "States the entry is filed under hamza while the origin is the waw, and refers to the waw section."
+  },
+  {
+   "id": "SC-M049",
+   "source": "Maqayis",
+   "print_page": 49,
+   "review_ids": [
+    "cc1-022"
+   ],
+   "heading": "أدم",
+   "statement": "consistent",
+   "note": "Entry أدم (agreement, harmony); explains the name Adam by the earth's surface (أدمة). No root is fixed for a name."
+  },
+  {
+   "id": "SC-M076",
+   "source": "Maqayis",
+   "print_page": 76,
+   "review_ids": [
+    "cc1-038",
+    "cc1-035"
+   ],
+   "heading": "أنس",
+   "statement": "consistent",
+   "note": "Entry أنس: visibility; الإنس opposite the jinn. The page does not discuss الناس."
+  },
+  {
+   "id": "SC-M085",
+   "source": "Maqayis",
+   "print_page": 85,
+   "review_ids": [
+    "cc1-043"
+   ],
+   "heading": "أيي",
+   "statement": "consistent",
+   "note": "Last entry of the Hamza book (the page ends 'end of the Hamza book'); reports Sibawayh that the middle letter of آية is waw."
+  },
+  {
+   "id": "SC-M137",
+   "source": "Maqayis",
+   "print_page": 137,
+   "review_ids": [
+    "cc1-088"
+   ],
+   "heading": "بلس",
+   "statement": "partly",
+   "note": "Entry بلس gives despair as the basis and derives the name Iblis from it, but introduces the derivation with an attribution ('they said'), which cc1-088 does not record."
+  },
+  {
+   "id": "SC-M138",
+   "source": "Maqayis",
+   "print_page": 138,
+   "review_ids": [
+    "cc1-011"
+   ],
+   "heading": "بني / بنو",
+   "statement": "consistent",
+   "note": "Two separate entries: بني (building) and بنو (offspring, with ابن and the origin of بنت stated under the second)."
+  },
+  {
+   "id": "SC-M469",
+   "source": "Maqayis",
+   "print_page": 469,
+   "review_ids": [
+    "cc1-005"
+   ],
+   "heading": "سمو",
+   "statement": "consistent",
+   "note": "Under سمو (height); says it is said that the origin of اسم is سمو."
+  },
+  {
+   "id": "SC-M503",
+   "source": "Maqayis",
+   "print_page": 503,
+   "review_ids": [
+    "cc1-041"
+   ],
+   "heading": "شطن",
+   "statement": "consistent",
+   "note": "Entry شطن (distance); discusses الشيطان, the nun as original, and the view that the nun is extra from شاط."
+  },
+  {
+   "id": "SC-M569",
+   "source": "Maqayis",
+   "print_page": 569,
+   "review_ids": [
+    "cc1-137"
+   ],
+   "heading": "صرط",
+   "statement": "consistent",
+   "note": "Short entry: a case of substitution (إبدال), 'mentioned under the sin'."
+  },
+  {
+   "id": "SC-M569g",
+   "source": "Maqayis",
+   "print_page": 569,
+   "review_ids": [
+    "cc1-138"
+   ],
+   "heading": "صرط",
+   "statement": "differs",
+   "note": "The same short entry also says what the word is (the road, الطريق) and cites a verse line. cc1-138 records that the gloss is not discussed; the page contradicts that."
+  },
+  {
+   "id": "SC-M839",
+   "source": "Maqayis",
+   "print_page": 839,
+   "review_ids": [
+    "cc1-093"
+   ],
+   "heading": "قول",
+   "statement": "consistent",
+   "note": "One sound root: speech."
+  },
+  {
+   "id": "SC-M880",
+   "source": "Maqayis",
+   "print_page": 880,
+   "review_ids": [
+    "cc1-094"
+   ],
+   "heading": "كون",
+   "statement": "consistent",
+   "note": "One root: reporting the occurrence of something, in past or present; المكان is said to derive from كان يكون."
+  },
+  {
+   "id": "SC-M899",
+   "source": "Maqayis",
+   "print_page": 899,
+   "review_ids": [
+    "cc1-100",
+    "cc1-105"
+   ],
+   "heading": "لن / لو / لأ / لب (first page of the Lam book)",
+   "statement": "partly",
+   "note": "The page shows entries for لمّ, لن, له, لو, لأ, لب and no entry for لا. At the end of the لمّ entry the author says it is said that the origin of لم is لا and that such particles have no regular derivation (read at high zoom in reconciliation 1; cc1-100 records no such mention). Absence of a full entry for لا is established for pp. 899, 900 and 909 only."
+  },
+  {
+   "id": "SC-M934",
+   "source": "Maqayis",
+   "print_page": 934,
+   "review_ids": [
+    "cc1-045"
+   ],
+   "heading": "موه",
+   "statement": "consistent",
+   "note": "One sound root; الماء from it; the diminutive is given as evidence that the hamza in الماء substitutes for a ha."
+  },
+  {
+   "id": "SC-M960",
+   "source": "Maqayis",
+   "print_page": 960,
+   "review_ids": [
+    "cc1-030"
+   ],
+   "heading": "ملك",
+   "statement": "consistent",
+   "note": "Sound root meaning strength; ownership derived from it. The page does not mention the angel word. It is the last page of the Mim book."
+  },
+  {
+   "id": "SC-M967",
+   "source": "Maqayis",
+   "print_page": 967,
+   "review_ids": [
+    "cc1-035"
+   ],
+   "heading": "نوس",
+   "statement": "consistent",
+   "note": "Entry نوس: agitation and swaying. The page does not discuss الناس."
+  },
+  {
+   "id": "SC-M987",
+   "source": "Maqayis",
+   "print_page": 987,
+   "review_ids": [
+    "cc1-056"
+   ],
+   "heading": "نسي (and neighbouring entries)",
+   "statement": "partly",
+   "note": "Page 987 holds entries نسل, نسم, نسي and others. No entry on this page deals with النساء as the plural of امرأة. Page 988 was viewed in reconciliation 1 (SC-M988)."
+  },
+  {
+   "id": "SC-M491",
+   "source": "Maqayis",
+   "print_page": 491,
+   "review_ids": [
+    "cc1-137"
+   ],
+   "heading": "سرط",
+   "statement": "new_location",
+   "note": "NEW LOCATION. The first entry of the Sin-Ra chapter is سرط: swallowing; some scholars say السراط derives from it because the traveller disappears like swallowed food. This is the sin entry that p. 569 refers to. cc1-137 recorded it as not located."
+  },
+  {
+   "id": "SC-S082",
+   "source": "Mufradat",
+   "print_page": 82,
+   "review_ids": [
+    "cc1-032",
+    "cc1-002",
+    "cc1-003"
+   ],
+   "heading": "ألك / أله",
+   "statement": "consistent",
+   "note": "Entry ألك: الملائكة; ملك said to be originally مَأْلَك or a transposition of مَلأك; the message sense. Entry أله begins on this page."
+  },
+  {
+   "id": "SC-S083",
+   "source": "Mufradat",
+   "print_page": 83,
+   "review_ids": [
+    "cc1-002",
+    "cc1-110"
+   ],
+   "heading": "أله (continued)",
+   "statement": "consistent",
+   "note": "Gives derivations from وله and from لاه as 'it is said'; the page is a continuation of the entry."
+  },
+  {
+   "id": "SC-S066",
+   "source": "Mufradat",
+   "print_page": 66,
+   "review_ids": [
+    "cc1-009",
+    "cc1-010"
+   ],
+   "heading": "أحد",
+   "statement": "consistent",
+   "note": "Entry أحد begins: uses in negation and in affirmation."
+  },
+  {
+   "id": "SC-S067",
+   "source": "Mufradat",
+   "print_page": 67,
+   "review_ids": [
+    "cc1-009",
+    "cc1-010"
+   ],
+   "heading": "أحد (continued)",
+   "statement": "consistent",
+   "note": "Third use is the absolute attribute (Ikhlas) and its origin is given as وَحَد."
+  },
+  {
+   "id": "SC-S070",
+   "source": "Mufradat",
+   "print_page": 70,
+   "review_ids": [
+    "cc1-023"
+   ],
+   "heading": "آدم",
+   "statement": "consistent",
+   "note": "Several reasons for the name are listed; no root is fixed."
+  },
+  {
+   "id": "SC-S092",
+   "source": "Mufradat",
+   "print_page": 92,
+   "review_ids": [
+    "cc1-104"
+   ],
+   "heading": "أن / إن",
+   "statement": "consistent",
+   "note": "أنْ has four uses, including the lightened form of the heavy أنّ and the one that confirms after لمّا. This confirms the category exists in the source; it says nothing about any particular token."
+  },
+  {
+   "id": "SC-S094",
+   "source": "Mufradat",
+   "print_page": 94,
+   "review_ids": [
+    "cc1-037"
+   ],
+   "heading": "أنس",
+   "statement": "consistent",
+   "note": "الإنس opposite the jinn; الإنسان explained from أنس; the نسي derivation (from إنسيان) is recorded for الإنسان, not for الإنس."
+  },
+  {
+   "id": "SC-S101",
+   "source": "Mufradat",
+   "print_page": 101,
+   "review_ids": [
+    "cc1-042",
+    "cc1-044"
+   ],
+   "heading": "أي / آية",
+   "statement": "consistent",
+   "note": "الآية the evident sign; derivation from أيّ or from أوى إليه; the sound view is from التأيّي."
+  },
+  {
+   "id": "SC-S102",
+   "source": "Mufradat",
+   "print_page": 102,
+   "review_ids": [
+    "cc1-042",
+    "cc1-044"
+   ],
+   "heading": "آية (continued)",
+   "statement": "consistent",
+   "note": "Continues the derivation and the uses (sign; unit of a sura)."
+  },
+  {
+   "id": "SC-S143",
+   "source": "Mufradat",
+   "print_page": 143,
+   "review_ids": [
+    "cc1-087"
+   ],
+   "heading": "بلس",
+   "statement": "consistent",
+   "note": "الإبلاس grief from despair; 'from it Iblis was derived, as it is said'."
+  },
+  {
+   "id": "SC-S147",
+   "source": "Mufradat",
+   "print_page": 147,
+   "review_ids": [
+    "cc1-012"
+   ],
+   "heading": "بنى (with ابن)",
+   "statement": "consistent",
+   "note": "States that ابن originates in بَنَو and cites the plural and the diminutive; the discussion sits under the heading بنى."
+  },
+  {
+   "id": "SC-S428",
+   "source": "Mufradat",
+   "print_page": 428,
+   "review_ids": [
+    "cc1-004",
+    "cc1-007"
+   ],
+   "heading": "سما",
+   "statement": "consistent",
+   "note": "The discussion of الاسم, which states the origin سِمْو, forms the last part of the entry سما and runs from the top of p. 428 to the end of the entry, so the recorded locator 'end of entry' is acceptable. The earlier plan note that it sat 'near the top' is withdrawn. The start of the entry is on p. 427, not viewed."
+  },
+  {
+   "id": "SC-S454",
+   "source": "Mufradat",
+   "print_page": 454,
+   "review_ids": [
+    "cc1-040"
+   ],
+   "heading": "شطن",
+   "statement": "consistent",
+   "note": "The nun of الشيطان is original (from شطن, to be distant); a view that the nun is extra, from شاط, is also reported."
+  },
+  {
+   "id": "SC-S689",
+   "source": "Mufradat",
+   "print_page": 689,
+   "review_ids": [
+    "cc1-092"
+   ],
+   "heading": "قول",
+   "statement": "partly",
+   "note": "Entry قول; the statement that the form is of waw origin on this page is made about القيل (the Himyarite king) and its plural أقوال. It is indirect support for ق و ل, not a statement about the verb."
+  },
+  {
+   "id": "SC-S730",
+   "source": "Mufradat",
+   "print_page": 730,
+   "review_ids": [
+    "cc1-095"
+   ],
+   "heading": "كان",
+   "statement": "consistent",
+   "note": "كان is an expression for what has passed of time; used of God it points to the eternal."
+  },
+  {
+   "id": "SC-S753",
+   "source": "Mufradat",
+   "print_page": 753,
+   "review_ids": [
+    "cc1-099"
+   ],
+   "heading": "لا",
+   "statement": "consistent",
+   "note": "Uses of لا including pure negation, negation of the past, a rejection (لا أقسم)."
+  },
+  {
+   "id": "SC-S774",
+   "source": "Mufradat",
+   "print_page": 774,
+   "review_ids": [
+    "cc1-031"
+   ],
+   "heading": "ملك",
+   "statement": "consistent",
+   "note": "الملك as control by command and prohibition; kingship; the two kinds of ملك. Pages 775-776 were viewed in reconciliation 1 (SC-S775, SC-S776)."
+  },
+  {
+   "id": "SC-S784",
+   "source": "Mufradat",
+   "print_page": 784,
+   "review_ids": [
+    "cc1-097",
+    "cc1-046"
+   ],
+   "heading": "ماء / ما",
+   "statement": "consistent",
+   "note": "Entry ماء: origin موه, shown by the plural أمواه/مياه and the diminutive مويه. Entry ما begins: ten uses, five nouns and five particles. The list continues on pp. 785-786, read in reconciliation 1 (SC-S785, SC-S786)."
+  },
+  {
+   "id": "SC-S804",
+   "source": "Mufradat",
+   "print_page": 804,
+   "review_ids": [
+    "cc1-055"
+   ],
+   "heading": "نسا (before نسأ)",
+   "statement": "consistent",
+   "note": "النساء, النسوة and النسوان are plurals of المرأة formed from another word, like القوم for المرء, in the entry just before نسأ."
+  },
+  {
+   "id": "SC-S828",
+   "source": "Mufradat",
+   "print_page": 828,
+   "review_ids": [
+    "cc1-034",
+    "cc1-036"
+   ],
+   "heading": "نوس (section الناس)",
+   "statement": "consistent",
+   "note": "Three views on الناس: from أناس (أنس), a transposition of نسي, and from ناس ينوس. None is preferred."
+  },
+  {
+   "id": "SC-S407",
+   "source": "Mufradat",
+   "print_page": 407,
+   "review_ids": [
+    "cc1-137"
+   ],
+   "heading": "سرط",
+   "statement": "new_location",
+   "note": "NEW LOCATION. Entry سرط: السراط, the easy road, derived from swallowing food (سرطتُ الطعام); the road is called that because it swallows its traveller or the traveller swallows it. Stated as the author's own account."
+  },
+  {
+   "id": "SC-S483",
+   "source": "Mufradat",
+   "print_page": 483,
+   "review_ids": [
+    "cc1-137",
+    "cc1-138"
+   ],
+   "heading": "صرط",
+   "statement": "new_location",
+   "note": "NEW LOCATION. Entry صرط: الصراط, the straight road, 'also called سراط, as already mentioned'. This is a cross-reference to the sin entry on p. 407. No Mufradat finding was recorded for this word."
+  },
+  {
+   "id": "SC-S690",
+   "source": "Mufradat",
+   "print_page": 690,
+   "review_ids": [
+    "cc1-092"
+   ],
+   "heading": "قول (end), قيل, قوم",
+   "statement": "consistent",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). The entry قول ends at the top of the page; the separate entry قيل (the midday rest) follows."
+  },
+  {
+   "id": "SC-S731",
+   "source": "Mufradat",
+   "print_page": 731,
+   "review_ids": [
+    "cc1-095",
+    "cc1-096"
+   ],
+   "heading": "كان (continued)",
+   "statement": "consistent",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). Continues the uses of كان; says المكان is said to derive from كان يكون. The headword is كان, not كون."
+  },
+  {
+   "id": "SC-S754",
+   "source": "Mufradat",
+   "print_page": 754,
+   "review_ids": [
+    "cc1-099"
+   ],
+   "heading": "لا (end), لام",
+   "statement": "consistent",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). Prohibition and the negation of a class; the entry ends and لام begins."
+  },
+  {
+   "id": "SC-S775",
+   "source": "Mufradat",
+   "print_page": 775,
+   "review_ids": [
+    "cc1-031"
+   ],
+   "heading": "ملك (middle)",
+   "statement": "consistent",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). الملكوت, المملكة, المملوك, ملاك الأمر and related senses; no statement about the angel word on this page."
+  },
+  {
+   "id": "SC-S776",
+   "source": "Mufradat",
+   "print_page": 776,
+   "review_ids": [
+    "cc1-031",
+    "cc1-032"
+   ],
+   "heading": "ملك (end), ملأ",
+   "statement": "differs",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). NEW EVIDENCE. The end of the entry treats the angel word: the grammarians derive it from الملائكة with an extra mim, and some of the verifiers say it is from المُلك. This contradicts the recorded assessment that no source supports م ل ك for the angel."
+  },
+  {
+   "id": "SC-S785",
+   "source": "Mufradat",
+   "print_page": 785,
+   "review_ids": [
+    "cc1-097"
+   ],
+   "heading": "ما (nouns and first particle uses)",
+   "statement": "consistent",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). The five noun uses (relative, indefinite, interrogative, conditional, exclamatory) and the first two particle uses (verbal-noun forming, negation)."
+  },
+  {
+   "id": "SC-S786",
+   "source": "Mufradat",
+   "print_page": 786,
+   "review_ids": [
+    "cc1-097"
+   ],
+   "heading": "ما (remaining particle uses)",
+   "statement": "consistent",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). The preventive, the one that lets a word govern, and the extra emphasiser; the page ends the Mim book. The whole list of ten uses has now been read."
+  },
+  {
+   "id": "SC-S093",
+   "source": "Mufradat",
+   "print_page": 93,
+   "review_ids": [
+    "cc1-104"
+   ],
+   "heading": "إنْ (four uses)",
+   "statement": "consistent",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). إنْ has four uses including the lightened form of the heavy; completes pp. 92-93."
+  },
+  {
+   "id": "SC-M084",
+   "source": "Maqayis",
+   "print_page": 84,
+   "review_ids": [
+    "cc1-105"
+   ],
+   "heading": "أيك … أيي",
+   "statement": "partly",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). Entries of the hamza-ya chapter; no entry for أنّ, إنّ or أنْ, and not where such entries would be filed."
+  },
+  {
+   "id": "SC-M077",
+   "source": "Maqayis",
+   "print_page": 77,
+   "review_ids": [
+    "cc1-105"
+   ],
+   "heading": "أنف, أنق, أنك",
+   "statement": "partly",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). With p. 76, no entry headed أنّ, إنّ or أنْ in the hamza-nun chapter pages read; p. 78 not read."
+  },
+  {
+   "id": "SC-M900",
+   "source": "Maqayis",
+   "print_page": 900,
+   "review_ids": [
+    "cc1-100"
+   ],
+   "heading": "لب, لث, لج",
+   "statement": "partly",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). No entry headed لا on this page."
+  },
+  {
+   "id": "SC-M909",
+   "source": "Maqayis",
+   "print_page": 909,
+   "review_ids": [
+    "cc1-100"
+   ],
+   "heading": "لوص … لون, ليأ, ليت",
+   "statement": "consistent",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). The entry ليت is here; no entry headed لا on this page."
+  },
+  {
+   "id": "SC-M988",
+   "source": "Maqayis",
+   "print_page": 988,
+   "review_ids": [
+    "cc1-056"
+   ],
+   "heading": "نسي (continued), نسب, نسج",
+   "statement": "consistent",
+   "note": "Read in reconciliation 1 (docs/classical-source-reconciliation.md). Among the extras of نسي is النَّسا (a sinew) with the plural أنساء, a different word from النساء (women). No entry on the women's plural."
+  }
+ ],
+ "scan_not_viewed": [
+  {
+   "source": "both",
+   "print_pages": [],
+   "review_ids": [
+    "cc1-098",
+    "cc1-105"
+   ],
+   "reason": "negative findings ('no entry for X found'): absence is established only for the pages named in reconciliation 1, not for the whole book"
+  },
+  {
+   "source": "both",
+   "print_pages": [],
+   "review_ids": [
+    "cc1-006",
+    "cc1-013",
+    "cc1-039"
+   ],
+   "reason": "findings recorded without a page location (cc1-006 is the unread وسم entries). cc1-096 was listed here by mistake: it has a location (p. 730; p. 880) and was checked in reconciliation 1"
+  },
+  {
+   "source": "Maqayis",
+   "print_pages": [
+    78
+   ],
+   "review_ids": [
+    "cc1-105"
+   ],
+   "reason": "the rest of the hamza-nun chapter was not read"
+  }
+ ],
+ "scan_findings": [
+  {
+   "id": "S-01",
+   "title": "The suspected Maqayis page-order discrepancy is not an error",
+   "kind": "resolves_suspicion",
+   "items": [
+    "lrq-lemma-allah-1",
+    "lrq-lemma-malak-1"
+   ],
+   "review_ids": [
+    "cc1-001",
+    "cc1-033"
+   ],
+   "evidence": [
+    "SC-M069",
+    "SC-M071"
+   ],
+   "requires_followup": false,
+   "text": "Both locations are correct. On page 69, entry أله is followed by ألوي and ألب, and entry ألك is on page 71 after ألق. Maqayis does not arrange the three-letter entries of a chapter in simple alphabetical order, so the alphabetical test used in the audit (F-11) does not describe the book. Its 14 inversions are therefore not evidence of wrong page numbers. This closes the أله/ألك pair only; the other inversions were not each inspected.",
+   "record_action": "Recorded in the reconciliation record (HS-09); no data change."
+  },
+  {
+   "id": "S-02",
+   "title": "cc1-138 is contradicted by the page",
+   "kind": "contradicts_record",
+   "items": [
+    "lrq-lemma-sirat-1"
+   ],
+   "review_ids": [
+    "cc1-138"
+   ],
+   "evidence": [
+    "SC-M569g"
+   ],
+   "requires_followup": false,
+   "text": "cc1-138 (SOURCE_DOES_NOT_ADDRESS_IT for the gloss 'path, way') says the Maqayis entry صرط does not address the gloss. The page says what the word is (the road) in the same short entry.",
+   "record_action": "Recorded as addendum cc1-add-001 in the cross-check (reconciliation 1). The original finding is kept."
+  },
+  {
+   "id": "S-03",
+   "title": "The sin entries for الصراط are located in both books",
+   "kind": "new_location",
+   "items": [
+    "lrq-lemma-sirat-1"
+   ],
+   "review_ids": [
+    "cc1-137"
+   ],
+   "evidence": [
+    "SC-M491",
+    "SC-S407",
+    "SC-S483",
+    "SC-M569"
+   ],
+   "requires_followup": false,
+   "text": "Mufradat has an entry سرط (p. 407) that derives السراط from swallowing, and its entry صرط (p. 483) says the word is also called سراط, 'as already mentioned'. Maqayis has an entry سرط (p. 491) giving the same derivation as the view of some scholars, and its short entry صرط (p. 569) calls the sad form a substitution mentioned under the sin. So both books discuss the word under the sin heading, and Batch 1's original statement that the classical index is س ر ط is supported; erratum E-06's caveat that it was not established was written before these entries were found. This is source indexing and a stated etymology. It does not decide QURRA's root.",
+   "record_action": "Recorded as addendum cc1-add-002 and as errata addendum EA-01 in the reconciliation record. The root decision stays with the convention and the reviewer."
+  },
+  {
+   "id": "S-04",
+   "title": "Maqayis p. 137 also attributes the derivation of Iblis",
+   "kind": "contradicts_record",
+   "items": [
+    "lrq-lemma-iblis-1"
+   ],
+   "review_ids": [
+    "cc1-088"
+   ],
+   "evidence": [
+    "SC-M137",
+    "SC-S143"
+   ],
+   "requires_followup": false,
+   "text": "Both books attribute the derivation: Mufradat 'as it is said', Maqayis with 'they said'. cc1-088 omits the attribution, Batch 1 said 'without qualification', and erratum E-07 contrasted Maqayis with Mufradat's hedge. The scan does not support that contrast.",
+   "record_action": "Recorded as addendum cc1-add-003 and errata addenda EA-02 in the reconciliation record; the original and E-07 stay frozen."
+  },
+  {
+   "id": "S-05",
+   "title": "The 'waw origin' statement in Mufradat's قول entry concerns القيل",
+   "kind": "refines",
+   "items": [
+    "lrq-lemma-qaala-1"
+   ],
+   "review_ids": [
+    "cc1-092"
+   ],
+   "evidence": [
+    "SC-S689"
+   ],
+   "requires_followup": false,
+   "text": "The page states the waw origin for القيل (a noun) and its plural أقوال. It is indirect support for ق و ل. The two books still agree on the heading قول (Mufradat p. 689, Maqayis p. 839).",
+   "record_action": "Recorded as addendum cc1-add-004."
+  },
+  {
+   "id": "S-06",
+   "title": "Mufradat confirms 'lightened أنّ' as a recognised use of أنْ",
+   "kind": "confirms_category",
+   "items": [
+    "lrq-homograph-a3c88176"
+   ],
+   "review_ids": [
+    "cc1-104"
+   ],
+   "evidence": [
+    "SC-S092"
+   ],
+   "requires_followup": false,
+   "text": "This shows the category exists in the source. It is not evidence that any of the four أَلَّا tokens is that use, and it is not the engine's recorded alternative (an interrogative أَ plus لَّا).",
+   "record_action": "Recorded as addendum cc1-add-005 (a limit on how the finding may be used)."
+  },
+  {
+   "id": "S-07",
+   "title": "Maqayis p. 899 mentions لا inside the لمّ entry",
+   "kind": "refines",
+   "items": [
+    "lrq-homograph-f5cdf37a",
+    "lrq-homograph-a3c88176"
+   ],
+   "review_ids": [
+    "cc1-100"
+   ],
+   "evidence": [
+    "SC-M899"
+   ],
+   "requires_followup": false,
+   "text": "cc1-100 records no entry for لا. The page shows no entry for لا but mentions it as the supposed origin of لم. A full entry elsewhere is not excluded.",
+   "record_action": "Recorded as addendum cc1-add-006."
+  },
+  {
+   "id": "S-08",
+   "title": "Mufradat's سما locator (earlier note withdrawn)",
+   "kind": "refines",
+   "items": [
+    "lrq-lemma-ism-1"
+   ],
+   "review_ids": [
+    "cc1-004"
+   ],
+   "evidence": [
+    "SC-S428"
+   ],
+   "requires_followup": false,
+   "text": "The earlier note that the statement sits 'near the top' of the entry was wrong. The discussion of الاسم is the last part of the entry on p. 428, so the recorded locator is acceptable (SC-S428).",
+   "record_action": "None; the earlier note is withdrawn."
+  },
+  {
+   "id": "S-09",
+   "title": "Mufradat p. 776 records a derivation of the angel word from المُلك",
+   "kind": "contradicts_record",
+   "items": [
+    "lrq-lemma-malak-1"
+   ],
+   "review_ids": [
+    "cc1-031",
+    "cc1-032"
+   ],
+   "evidence": [
+    "SC-S776",
+    "SC-S082"
+   ],
+   "requires_followup": true,
+   "text": "The end of Mufradat's entry ملك (p. 776) says the grammarians derive the angel word from الملائكة with an extra mim, and that some of the verifiers say it is from المُلك. The shared assessment on cc1-030 to cc1-033, and Batch 1's 'no recorded source supports م ل ك for the angel', overlooked it. Mufradat therefore records both derivations (p. 82 and p. 776). This does not decide the root.",
+   "record_action": "Recorded as addendum cc1-add-008 and errata addendum EA-03 in the reconciliation record; Batch 1 stays frozen."
+  },
+  {
+   "id": "S-10",
+   "title": "The Maqayis scan's edition is established; the Mufradat scan's is not",
+   "kind": "refines",
+   "items": [],
+   "review_ids": [],
+   "evidence": [],
+   "requires_followup": false,
+   "text": "Maqayis: Dar Ihya' al-Turath al-'Arabi, Beirut, edited by Muhammad 'Awad Mur'ib and Fatima Muhammad Aslan, first printing 1422 AH / 2001 (title and copyright pages). Mufradat: no title page or imprint in the PDF, so the edition is not established. Page citations belong to these scans.",
+   "record_action": "Recorded in docs/classical-source-reconciliation.md."
+  }
+ ],
+ "conventions": [
+  {
+   "code": "CONV-10",
+   "title": "Dictionary indexing, etymological origin and the QURRA root",
+   "refs": [
+    "docs/morphology-conventions.md section 3, item 10",
+    "docs/root-indexing-convention-proposal.md"
+   ]
+  },
+  {
+   "code": "CONV-DIVINE",
+   "title": "Whether the divine name takes a root; the non-derived (جامد) position",
+   "refs": [
+    "docs/root-indexing-convention-proposal.md sections 4 and 6",
+    "docs/expert-review/STAGE_2A_11_EXPERT_SIGNOFF_CHECKLIST.md section 10"
+   ]
+  },
+  {
+   "code": "CONV-PROPER",
+   "title": "Proper-name handling (آدم, إبليس)",
+   "refs": [
+    "docs/root-indexing-convention-proposal.md section 4",
+    "docs/expert-review/STAGE_2A_11_EXPERT_SIGNOFF_CHECKLIST.md section 10"
+   ]
+  },
+  {
+   "code": "CONV-IBN",
+   "title": "The candidate list for ابن (ب ن و, ب ن ي, possibly ء ب ن) and hamzat al-wasl",
+   "refs": [
+    "docs/expert-review/STAGE_2A_11_EXPERT_SIGNOFF_CHECKLIST.md section 10"
+   ]
+  },
+  {
+   "code": "CONV-ISM",
+   "title": "The Basran and Kufan analyses of اسم",
+   "refs": [
+    "docs/expert-review/STAGE_2A_11_EXPERT_SIGNOFF_CHECKLIST.md section 10"
+   ]
+  },
+  {
+   "code": "CONV-LEMMA-ID",
+   "title": "Lemma identity: أحد (item 5), مَلَك (item 7), اللَّه against إِلَٰه (items 8 and 14)",
+   "refs": [
+    "docs/morphology-conventions.md section 3"
+   ]
+  },
+  {
+   "code": "CONV-KANA",
+   "title": "Whether the 'auxiliary particle' alternative for كان is a position any scholar holds",
+   "refs": [
+    "docs/morphology-conventions.md section 3, item 13"
+   ]
+  },
+  {
+   "code": "CONV-MODEL",
+   "title": "Segmentation and lemma convention for the vocative compound (يَٰٓأَيُّهَا)",
+   "refs": [
+    "no convention is recorded yet"
+   ]
+  },
+  {
+   "code": "CONV-SUPPLETION",
+   "title": "How a suppletive plural (نساء for امرأة) is recorded",
+   "refs": [
+    "no convention is recorded yet"
+   ]
+  }
+ ],
+ "global_notes": [
+  "The root protocol is not frozen. Every root assignment below remains a recommendation until it is approved, whatever the evidence.",
+  "Quadriliteral roots (زلزل, وسوس, دمدم) are a valid category and none is reduced to a triliteral. None of them is in this batch.",
+  "Dictionary headings are source indexing. They are never treated here as a QURRA root."
+ ],
+ "items": {
+  "lrq-lemma-nas-1": {
+   "types": [
+    "lexical_root"
+   ],
+   "paths": [
+    "classical_source_research",
+    "expert_review"
+   ],
+   "question": "Which of the three derivations Mufradat records for الناس (from أنس via أُناس; a transposition of نسي; from نوس) is the QURRA root, if any, and should ن س ي join the candidate list?",
+   "established": [
+    "Mufradat p. 828 records the three views and prefers none (checked).",
+    "The Maqayis entries نوس (p. 967), أنس (p. 76) and the continuation of نسي (p. 988) do not discuss الناس (checked).",
+    "The current candidates are ء ن س and ن و س; the نسي view recorded by Mufradat is missing (cc1-036, consistent with p. 828)."
+   ],
+   "not_established": [
+    "Any root for الناس.",
+    "Whether a classical source outside the two books addresses it."
+   ],
+   "next_action": "Put the three views and the pages to the expert reviewer, who decides between them or keeps the root open. Record ن س ي as a candidate only after that approval. The Maqayis reading is done.",
+   "criteria": "A reviewer decision recorded with page-cited evidence, or a documented finding that the sources do not decide; in either case the candidate list matches the recorded views.",
+   "decidable": "partly",
+   "decision_note": "Adding the missing candidate can be done from existing evidence; choosing a root cannot.",
+   "expert": true,
+   "blocked_by": [],
+   "related_audit_findings": [],
+   "audit_vs_decision": "No reporting error found. Everything open here is a linguistic decision."
+  },
+  "lrq-lemma-malak-1": {
+   "types": [
+    "lexical_root",
+    "lemma_identity"
+   ],
+   "paths": [
+    "expert_review",
+    "classical_source_research",
+    "convention_decision"
+   ],
+   "question": "Is the angel word analysed as ء ل ك (via مَأْلَك or a transposition of مَلْأَك, as Mufradat states) or as م ل ك, and which singular is the lemma of ملائكة?",
+   "established": [
+    "Mufradat p. 82 states the origin مَأْلَك or a transposition of مَلأك and the message sense (checked in this task).",
+    "Mufradat p. 776 (end of the ملك entry) says the grammarians derive the angel word from الملائكة with an extra mim, and that some of the verifiers say it is from المُلك (read in reconciliation 1). Mufradat therefore records both derivations.",
+    "Maqayis p. 71 (ألك) and p. 960 (ملك) show no statement about the angel word (checked)."
+   ],
+   "not_established": [
+    "Which derivation Mufradat prefers, or the right one for QURRA.",
+    "Whether a second source states the origin.",
+    "Lemma identity of ملائكة (conventions item 7)."
+   ],
+   "next_action": "Put both Mufradat passages (p. 82 and p. 776) and the lemma-identity question (item 7) to the expert reviewer. The reading of pp. 775-776 is done.",
+   "criteria": "A recorded reviewer decision on the root question and on the lemma of ملائكة, citing both Mufradat passages.",
+   "decidable": "no",
+   "decision_note": "Both derivations are now recorded in Mufradat; the choice is the reviewer's.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-LEMMA-ID"
+   ],
+   "related_audit_findings": [
+    "F-01"
+   ],
+   "audit_vs_decision": "Correcting the evidence record (addendum cc1-add-008: Mufradat p. 776 was overlooked) is a record correction. The root question is unchanged and open."
+  },
+  "lrq-lemma-nisa-1": {
+   "types": [
+    "lexical_root",
+    "lemma_identity"
+   ],
+   "paths": [
+    "classical_source_research",
+    "convention_decision",
+    "expert_review"
+   ],
+   "question": "Does a suppletive plural such as النساء take a root, share the root of امرأة, or take none? Neither ن س و nor ن س ء is supported by the recorded statement.",
+   "established": [
+    "Mufradat p. 804 says النساء, النسوة and النسوان are plurals of المرأة formed from another word (checked).",
+    "Maqayis pp. 987-988 have no entry on this plural (checked). Page 988 gives أنساء as the plural of النَّسا, a sinew: a different word."
+   ],
+   "not_established": [
+    "Any root for نساء.",
+    "The relationship to imraa-1, whose own root is unresolved."
+   ],
+   "next_action": "Read the Mufradat and Maqayis material on المرء / المرأة that the checklist asks about (م ر ء), and ask whether suppletive plurals follow the singular's root.",
+   "criteria": "A recorded convention for suppletive plurals and a reviewer decision for نساء, with the evidence for the singular.",
+   "decidable": "no",
+   "decision_note": "The recorded evidence supports neither candidate; the next step is a convention.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-SUPPLETION"
+   ],
+   "related_audit_findings": [],
+   "audit_vs_decision": "No reporting error found."
+  },
+  "lrq-lemma-aya-1": {
+   "types": [
+    "lexical_root",
+    "homograph_context"
+   ],
+   "paths": [
+    "expert_review",
+    "verse_context_analysis"
+   ],
+   "question": "Which radical analysis does QURRA adopt for آية (ء ي ي or ء و ي), and do the two senses in the gloss ('sign; verse') need separate records across the 382 tokens?",
+   "established": [
+    "Mufradat pp. 101-102 give derivations from أيّ and from أوى إليه and call the derivation from التأيّي sound (checked in this task).",
+    "Maqayis p. 85 reports Sibawayh that the middle letter is waw (checked in this task).",
+    "Mufradat p. 102 says the word is used for a sign and for a unit of a sura (checked in this task)."
+   ],
+   "not_established": [
+    "Which analysis is correct for QURRA.",
+    "How many of the 382 tokens carry each sense; no token-level data exists."
+   ],
+   "next_action": "Reviewer decides the radical analysis from the two pages. Separately, sample the tokens (singular and plural forms) to see whether the verse sense needs its own record, and report the sampled share.",
+   "criteria": "A recorded root decision, and either a sample showing the senses can stay in one lemma or a proposal to split them.",
+   "decidable": "no",
+   "decision_note": "Both candidates are attested; the choice is the reviewer's.",
+   "expert": true,
+   "blocked_by": [],
+   "related_audit_findings": [],
+   "audit_vs_decision": "No reporting error found."
+  },
+  "lrq-homograph-cf093c09": {
+   "family": "ma"
+  },
+  "lrq-homograph-5a13b150": {
+   "family": "ma"
+  },
+  "lrq-lemma-allah-1": {
+   "types": [
+    "lexical_root",
+    "lemma_identity",
+    "source_indexing"
+   ],
+   "paths": [
+    "convention_decision",
+    "expert_review"
+   ],
+   "question": "Does the divine name take a root at all, and if so ء ل ه or another candidate, or is the non-derived (جامد) position the right record? Is it a separate lemma from إله?",
+   "established": [
+    "Both books file الله/إله under أله and Maqayis says the derivation from وله does not belong to the root (Maqayis p. 69, checked in this task).",
+    "Mufradat pp. 82-83 report derivations from وله and from لاه as 'it is said' (checked in this task).",
+    "The project's expert checklist lists ء ل ه, و ل ه, ل ي ه and the non-derived position."
+   ],
+   "not_established": [
+    "Whether the name takes a root.",
+    "Whether the non-derived position is recognised.",
+    "Lemma identity against إله."
+   ],
+   "next_action": "Put the convention question (can a divine name take a root; is جامد a recorded position) to the expert reviewer together with the two pages, and settle lemma identity (conventions items 8 and 14) at the same time.",
+   "criteria": "A convention decision for the divine name and a lemma-identity decision, then the record that follows from them.",
+   "decidable": "no",
+   "decision_note": "This depends on unapproved conventions, not on further reading.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-DIVINE",
+    "CONV-LEMMA-ID",
+    "CONV-10"
+   ],
+   "related_audit_findings": [
+    "F-08",
+    "F-07"
+   ],
+   "audit_vs_decision": "Erratum E-05 corrected Batch 1's recommendation from select-candidate to keep-unresolved. That is a record correction. Deciding the name is a new decision and stays open."
+  },
+  "lrq-lemma-shaytan-1": {
+   "types": [
+    "lexical_root"
+   ],
+   "paths": [
+    "existing_evidence_review"
+   ],
+   "question": "Does the evidence that both books file الشيطان under شطن and treat ش ي ط as a minority view justify recording ش ط ن as the QURRA candidate?",
+   "established": [
+    "Mufradat p. 454 and Maqayis p. 503 both file the word under شطن with the idea of distance and report the view that the nun is extra (both checked in this task).",
+    "The two books agree on the heading."
+   ],
+   "not_established": [
+    "The evidence standard for moving a disputed root to a stated one (protocol N2/D1 is not approved)."
+   ],
+   "next_action": "Reviewer records an editorial decision on the existing two-page evidence, keeping ش ي ط as a documented minority view.",
+   "criteria": "A recorded decision citing both pages. No new reading is needed.",
+   "decidable": "yes",
+   "decision_note": "Can be reviewed from existing materials; production still waits for the protocol.",
+   "expert": false,
+   "blocked_by": [],
+   "related_audit_findings": [],
+   "audit_vs_decision": "No reporting error found."
+  },
+  "lrq-lemma-ahad-1": {
+   "types": [
+    "lexical_root",
+    "source_indexing",
+    "lemma_identity"
+   ],
+   "paths": [
+    "convention_decision",
+    "expert_review"
+   ],
+   "question": "Should the stated origin (waw) be the QURRA root while ء ح د is stored as the index heading, and are the two uses of أحد one lemma?",
+   "established": [
+    "Maqayis p. 47 files أحد under hamza and says the origin is the waw (checked in this task).",
+    "Mufradat pp. 66-67 give the origin of the absolute use as وَحَد (checked in this task).",
+    "wahid-1 already carries a provisional و ح د."
+   ],
+   "not_established": [
+    "That a stated origin may serve as the radical analysis (open convention).",
+    "Whether the two uses are one lemma."
+   ],
+   "next_action": "Settle convention item 10 and lemma identity (item 5), then decide the root with the index heading stored separately.",
+   "criteria": "An approved rule on indexing against origin, a lemma-identity decision, and then a recorded root decision.",
+   "decidable": "no",
+   "decision_note": "The evidence is clear that both authors say the origin is waw; what to do with that is a convention.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-10",
+    "CONV-LEMMA-ID"
+   ],
+   "related_audit_findings": [],
+   "audit_vs_decision": "No reporting error found."
+  },
+  "lrq-lemma-qaala-1": {
+   "types": [
+    "lexical_root"
+   ],
+   "paths": [
+    "existing_evidence_review"
+   ],
+   "question": "Do the two books' agreement on the heading قول justify recording ق و ل as a candidate for the verb?",
+   "established": [
+    "Maqayis p. 839: one sound root, speech (checked).",
+    "Mufradat pp. 689-690: the whole entry قول was read; the waw-origin remark concerns the noun القَيْل and its plural, which is indirect support (addendum cc1-add-004)."
+   ],
+   "not_established": [
+    "The evidence standard for a hollow verb with no candidate recorded."
+   ],
+   "next_action": "Reviewer decides whether to record ق و ل as a candidate with both pages.",
+   "criteria": "A recorded candidate decision citing p. 689 and p. 839, with the القيل nuance noted.",
+   "decidable": "yes",
+   "decision_note": "Can be reviewed from existing materials.",
+   "expert": false,
+   "blocked_by": [],
+   "related_audit_findings": [],
+   "audit_vs_decision": "No reporting error found; the nuance in the evidence is new and does not change the recommendation."
+  },
+  "lrq-lemma-banu-1": {
+   "types": [
+    "lexical_root",
+    "source_indexing",
+    "lemma_identity"
+   ],
+   "paths": [
+    "convention_decision",
+    "expert_review",
+    "classical_source_research"
+   ],
+   "question": "Is ب ن و the QURRA root for بني (and ابن), with ب ن ي belonging to the building words, and is the checklist's possible ء ب ن attested?",
+   "established": [
+    "Maqayis p. 138 keeps بني (building) and بنو (offspring) as separate entries and states the origin of بنت under the second (checked in this task).",
+    "Mufradat p. 147 discusses ابن under the heading بنى and states the origin بَنَو (checked in this task)."
+   ],
+   "not_established": [
+    "That a stated origin may serve as the root (open convention).",
+    "Whether ء ب ن is attested; no recorded finding exists.",
+    "Whether hamzat al-wasl affects the analysis."
+   ],
+   "next_action": "Look for an entry أبن in the Hamza book of Maqayis and in Mufradat, then put the candidate list and the indexing convention to the reviewer. Decide banu-1 and ibn-1 together without merging them.",
+   "criteria": "A reviewer decision on the candidate list and the indexing convention, recorded for both lemma ids, with the result of the أبن search.",
+   "decidable": "no",
+   "decision_note": "The two recorded pages agree; the open points are the convention and the unexamined ء ب ن.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-10",
+    "CONV-IBN"
+   ],
+   "related_audit_findings": [
+    "F-12"
+   ],
+   "audit_vs_decision": "No reporting error. F-12 is an omission, not a wrong statement."
+  },
+  "lrq-lemma-ibn-1": {
+   "types": [
+    "lexical_root",
+    "source_indexing",
+    "lemma_identity"
+   ],
+   "paths": [
+    "convention_decision",
+    "expert_review",
+    "classical_source_research"
+   ],
+   "question": "As banu-1: the same evidence applies to ابن, and the two lemma ids stay separate until their relationship is established.",
+   "established": [
+    "Same pages as banu-1 (Maqayis p. 138; Mufradat p. 147), both checked in this task."
+   ],
+   "not_established": [
+    "As banu-1."
+   ],
+   "next_action": "Decide together with banu-1; the أبن search covers both.",
+   "criteria": "As banu-1.",
+   "decidable": "no",
+   "decision_note": "As banu-1.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-10",
+    "CONV-IBN"
+   ],
+   "related_audit_findings": [
+    "F-12"
+   ],
+   "audit_vs_decision": "As banu-1."
+  },
+  "lrq-lemma-insan-1": {
+   "types": [
+    "lexical_root"
+   ],
+   "paths": [
+    "existing_evidence_review"
+   ],
+   "question": "Do the two books' placement of الإنسان under أنس, with نسي as a minority view recorded for الإنسان, justify recording ء ن س with ن س ي as a documented minority view?",
+   "established": [
+    "Mufradat p. 94 files الإنس and الإنسان under أنس and records the نسي derivation for الإنسان (checked in this task).",
+    "Maqayis p. 76 files أنس under visibility and الإنس opposite the jinn (checked in this task)."
+   ],
+   "not_established": [
+    "The evidence standard (protocol not approved).",
+    "Whether the minority view is stored as a candidate or a note."
+   ],
+   "next_action": "Reviewer decides insan-1 together with nas-1 and ins-1 as one family.",
+   "criteria": "One recorded decision for the family citing both pages.",
+   "decidable": "yes",
+   "decision_note": "Can be reviewed from existing materials.",
+   "expert": false,
+   "blocked_by": [],
+   "related_audit_findings": [],
+   "audit_vs_decision": "No reporting error found."
+  },
+  "lrq-lemma-ma-water-1": {
+   "types": [
+    "lexical_root"
+   ],
+   "paths": [
+    "existing_evidence_review"
+   ],
+   "question": "Do the two books' agreement on موه and the absence of support for م و ء justify recording م و ه as the candidate?",
+   "established": [
+    "Maqayis p. 934 and Mufradat p. 784 both give موه, with the plural and diminutive as evidence (both checked in this task).",
+    "The water lemma and the particle ما share no spelling in the current data, so no token-level clash exists."
+   ],
+   "not_established": [
+    "The evidence standard (protocol not approved)."
+   ],
+   "next_action": "Reviewer records an editorial decision, citing both pages.",
+   "criteria": "A recorded decision on م و ه and on removing م و ء.",
+   "decidable": "yes",
+   "decision_note": "Can be reviewed from existing materials.",
+   "expert": false,
+   "blocked_by": [],
+   "related_audit_findings": [],
+   "audit_vs_decision": "Batch 1 left the particle clash unchecked; the audit and this task checked it (none)."
+  },
+  "lrq-lemma-kaana-1": {
+   "types": [
+    "lexical_root",
+    "lemma_identity"
+   ],
+   "paths": [
+    "existing_evidence_review",
+    "expert_review"
+   ],
+   "question": "Should ك و ن be recorded as the candidate for كان, and is the 'auxiliary particle' alternative a position any scholar holds?",
+   "established": [
+    "Maqayis p. 880 and Mufradat p. 730 both treat كان under كون with the sense of occurrence in time (both checked in this task)."
+   ],
+   "not_established": [
+    "Whether the auxiliary-particle alternative is genuine (conventions item 13).",
+    "Whether the gloss should carry the time nuance."
+   ],
+   "next_action": "Reviewer decides the candidate from the two pages; a grammarian answers the alternative-position question.",
+   "criteria": "A candidate decision and a recorded answer on the alternative.",
+   "decidable": "partly",
+   "decision_note": "The candidate can be reviewed now; the alternative needs an expert.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-KANA"
+   ],
+   "related_audit_findings": [],
+   "audit_vs_decision": "No reporting error found."
+  },
+  "lrq-homograph-f688b4d3": {
+   "family": "ma"
+  },
+  "lrq-homograph-97885320": {
+   "family": "ma"
+  },
+  "lrq-lemma-ism-1": {
+   "types": [
+    "lexical_root",
+    "source_indexing"
+   ],
+   "paths": [
+    "classical_source_research",
+    "expert_review"
+   ],
+   "question": "Is س م و the QURRA root of اسم, and does the Kufan analysis و س م belong in the candidate list?",
+   "established": [
+    "Mufradat p. 428 states the origin سِمْو (checked in this task, near the top of the entry rather than the end).",
+    "Maqayis p. 469 reports 'it is said' that the origin is سمو (checked in this task).",
+    "The checklist attributes س م و to the Basran and و س م to the Kufan tradition."
+   ],
+   "not_established": [
+    "Whether either book discusses و س م for اسم: the وسم entries were not read (cc1-006)."
+   ],
+   "next_action": "Read the وسم entries in both books (Maqayis and Mufradat) for any statement about اسم; then put the school question to the reviewer.",
+   "criteria": "The two entries read and recorded with page numbers, then a reviewer decision on the candidate list.",
+   "decidable": "no",
+   "decision_note": "The blocking check is a reading task that is now possible with the scans.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-ISM"
+   ],
+   "related_audit_findings": [
+    "F-13"
+   ],
+   "audit_vs_decision": "No reporting error found."
+  },
+  "lrq-homograph-61045146": {
+   "family": "ma"
+  },
+  "lrq-homograph-c722291c": {
+   "types": [
+    "homograph_context"
+   ],
+   "paths": [
+    "verse_context_analysis",
+    "expert_review"
+   ],
+   "question": "Is the default 'lamma' reading right for all 79 tokens of فَلَمَّا, and can the alternative parses (fa + la + ma) be dropped?",
+   "established": [
+    "77 of the 79 tokens are followed by a past verb and 2 by a verb whose own analysis is unresolved (re-verified now).",
+    "The alternatives are engine parses with an optional weak prefix, not recorded readings (audit F-05)."
+   ],
+   "not_established": [
+    "That every token is the temporal 'when' use.",
+    "That the alternatives can be removed: that needs a specialist, and they are not dropped here."
+   ],
+   "next_action": "Specialist confirms the temporal reading on a stated sample and on the two tokens with unresolved neighbours (7:143:24, 7:189:12); do not extend the result to the separate spelling وَلَمَّا.",
+   "criteria": "A written confirmation covering the 79 tokens or a stated sample, and a decision on the alternative parses.",
+   "decidable": "partly",
+   "decision_note": "The structural picture is clean; confirmation is the specialist's.",
+   "expert": true,
+   "blocked_by": [],
+   "related_audit_findings": [
+    "F-05"
+   ],
+   "audit_vs_decision": "Erratum E-01 corrects how the alternatives are described. It does not change the recommendation."
+  },
+  "lrq-homograph-9f66be3a": {
+   "types": [
+    "homograph_context"
+   ],
+   "paths": [
+    "verse_context_analysis",
+    "expert_review"
+   ],
+   "question": "Is the preposition-plus-pronoun reading right for all 217 tokens of لَهُمْ, and can the alternative parse (weak prefix + pronoun as stem) be dropped?",
+   "established": [
+    "Six tokens follow inna/anna and each is followed by an indefinite noun or a preposition (re-verified now); no cue points away from the default for the other 211."
+   ],
+   "not_established": [
+    "That the alternative parse is never right; that needs a specialist, and it is not dropped here."
+   ],
+   "next_action": "Specialist confirms the default on the six inna/anna tokens and a stated sample of the rest.",
+   "criteria": "A written confirmation and a decision on the alternative parse.",
+   "decidable": "partly",
+   "decision_note": "No cue suggests a problem; confirmation is the specialist's.",
+   "expert": true,
+   "blocked_by": [],
+   "related_audit_findings": [
+    "F-05"
+   ],
+   "audit_vs_decision": "Erratum E-02 corrects the description of the alternatives; the recommendation is unchanged."
+  },
+  "lrq-homograph-8695f022": {
+   "family": "ma"
+  },
+  "lrq-lemma-sirat-1": {
+   "types": [
+    "lexical_root",
+    "source_indexing"
+   ],
+   "paths": [
+    "convention_decision",
+    "expert_review",
+    "data_integrity_check"
+   ],
+   "question": "How does QURRA record that both books discuss الصراط under the sin root سرط (to swallow) while the Qur'anic spelling is with sad: as an index note, a variant, or a candidate for the root?",
+   "established": [
+    "Mufradat has a سرط entry (p. 407) deriving السراط from swallowing, and its صرط entry (p. 483) says the word is also called سراط 'as already mentioned' (read at high zoom).",
+    "Maqayis has a سرط entry (p. 491) giving the same derivation as the view of some scholars, and its short صرط entry (p. 569) calls the sad form a substitution mentioned under the sin and says what the word is (read at high zoom)."
+   ],
+   "not_established": [
+    "QURRA's root: the spelling in the text is with sad, and a stated etymology is not a root assignment.",
+    "How substitution (ص/س) is stored."
+   ],
+   "next_action": "Expert reviewer decides how the substitution is recorded after convention item 10 is settled. The record corrections (cc1-138, the caveat in erratum E-06) are recorded as cross-check addenda cc1-add-001 and cc1-add-002 and errata addenda in the reconciliation record.",
+   "criteria": "A recorded storage decision for the sad/sin relationship.",
+   "decidable": "partly",
+   "decision_note": "The reading task is finished; the decision is a convention.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-10"
+   ],
+   "related_audit_findings": [
+    "F-09",
+    "F-07"
+   ],
+   "audit_vs_decision": "The record corrections are made (addenda). Choosing ص ر ط or س ر ط is a new linguistic decision and stays open."
+  },
+  "lrq-lemma-adam-1": {
+   "types": [
+    "proper_name",
+    "lexical_root"
+   ],
+   "paths": [
+    "convention_decision",
+    "expert_review"
+   ],
+   "question": "Do proper names take roots? If not, how is the classical association with أدم recorded?",
+   "established": [
+    "Maqayis p. 49 (entry أدم) and Mufradat p. 70 explain the name by association and fix no root; Mufradat lists several reasons (both checked in this task)."
+   ],
+   "not_established": [
+    "Any root for the name; the proper-name policy."
+   ],
+   "next_action": "Settle the proper-name policy, then decide آدم and إبليس together.",
+   "criteria": "An approved proper-name option and a recorded decision for both names.",
+   "decidable": "no",
+   "decision_note": "Needs a policy, not more reading.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-PROPER"
+   ],
+   "related_audit_findings": [],
+   "audit_vs_decision": "No reporting error found."
+  },
+  "lrq-lemma-ins-1": {
+   "types": [
+    "lexical_root",
+    "data_integrity"
+   ],
+   "paths": [
+    "existing_evidence_review",
+    "data_integrity_check"
+   ],
+   "question": "After the duplicate candidate was removed, should ins-1 stay disputed with the single candidate ء ن س?",
+   "established": [
+    "Mufradat p. 94 and Maqayis p. 76 file الإنس under أنس as the opposite of the jinn (both checked in this task).",
+    "The نسي view is recorded for الإنسان, not for الإنس (p. 94, checked in this task).",
+    "The duplicate candidate was removed in the cleanup (errata A-01)."
+   ],
+   "not_established": [
+    "Whether a single-candidate record should keep the status disputed."
+   ],
+   "next_action": "Decide with the الناس/الإنسان family. Confirm in the data that the cleanup left exactly one candidate.",
+   "criteria": "A recorded decision for the family and a data check of the single candidate.",
+   "decidable": "yes",
+   "decision_note": "Can be reviewed from existing materials.",
+   "expert": false,
+   "blocked_by": [],
+   "related_audit_findings": [
+    "F-02"
+   ],
+   "audit_vs_decision": "The duplicate candidate was a data error, now corrected (A-01). The remaining question is a status decision."
+  },
+  "lrq-homograph-08672d15": {
+   "types": [
+    "homograph_context",
+    "lemma_identity"
+   ],
+   "paths": [
+    "convention_decision"
+   ],
+   "question": "Is يَٰٓأَيُّهَا one vocative particle (ya-1) or a compound of يا and أَيّ with ها?",
+   "established": [
+    "All 142 tokens are followed by a definite noun (re-verified now); the engine records three parses, one particle and two compounds."
+   ],
+   "not_established": [
+    "Which segmentation convention applies; no cross-check finding exists for this form."
+   ],
+   "next_action": "Decide the segmentation and lemma convention; no verse-level reading is needed.",
+   "criteria": "A recorded convention, applied uniformly to the 142 tokens.",
+   "decidable": "no",
+   "decision_note": "A modelling choice, not an evidence question.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-MODEL"
+   ],
+   "related_audit_findings": [],
+   "audit_vs_decision": "No reporting error found."
+  },
+  "lrq-homograph-a3c88176": {
+   "types": [
+    "homograph_context"
+   ],
+   "paths": [
+    "verse_context_analysis",
+    "expert_review"
+   ],
+   "question": "Are the tokens 3:170:14, 20:89:3, 53:38:1 and 2:282:94 the verbal 'an' plus la, a lightened 'anna', or another reading?",
+   "established": [
+    "The engine's recorded alternative is an interrogative أَ plus لَّا (audit F-05).",
+    "Mufradat p. 92 lists the lightened أنّ as a recognised use of أنْ (checked in this task); that shows the category exists and is not evidence for any token.",
+    "39 of 44 tokens are followed by a verb with no final damma (re-verified now); 8:34:3 is a false hit of the damma cue."
+   ],
+   "not_established": [
+    "The reading of the four tokens.",
+    "That the lightened-anna reading applies to any of them."
+   ],
+   "next_action": "Specialist reads the four tokens; add token-level readings only after confirmation.",
+   "criteria": "A written reading for each of the four tokens.",
+   "decidable": "no",
+   "decision_note": "Needs a grammarian; the cue is a pointer only.",
+   "expert": true,
+   "blocked_by": [],
+   "related_audit_findings": [
+    "F-14"
+   ],
+   "audit_vs_decision": "No reporting error. F-14 says the lightened-anna suggestion is an inference; it stays labelled so.",
+   "cue_notes": [
+    "8:34:3 is a false hit of the final-damma cue: the damma belongs to an attached pronoun, not to the verb ending."
+   ]
+  },
+  "lrq-lemma-iblis-1": {
+   "types": [
+    "proper_name",
+    "lexical_root"
+   ],
+   "paths": [
+    "convention_decision",
+    "expert_review",
+    "data_integrity_check"
+   ],
+   "question": "Does a proper name with a classical etymology take a root, be marked disputed, or take none; and is 'foreign name' a recorded position?",
+   "established": [
+    "Both books derive the name from بلس (despair) and both attribute the derivation: Mufradat p. 143 'as it is said', Maqayis p. 137 'they said' (both checked in this task)."
+   ],
+   "not_established": [
+    "The proper-name policy.",
+    "Whether the name is Arabic or foreign (a position in the checklist)."
+   ],
+   "next_action": "Decide with آدم under the proper-name policy. The attribution corrections (cc1-088, Batch 1, erratum E-07) are recorded as addendum cc1-add-003 and errata addendum EA-02.",
+   "criteria": "An approved proper-name option and a recorded decision.",
+   "decidable": "no",
+   "decision_note": "Needs a policy; the record correction can be made now.",
+   "expert": true,
+   "blocked_by": [
+    "CONV-PROPER"
+   ],
+   "related_audit_findings": [
+    "F-10"
+   ],
+   "audit_vs_decision": "The attribution correction is recorded (addendum). Deciding the name is a new decision."
+  },
+  "lrq-homograph-f5cdf37a": {
+   "types": [
+    "homograph_context"
+   ],
+   "paths": [
+    "verse_context_analysis",
+    "expert_review"
+   ],
+   "question": "Is the alerting reading right for each of the 31 tokens, in particular the 15 followed by an imperfect verb that the project's English renders as questions?",
+   "established": [
+    "15 tokens are followed by an imperfect verb and the project's English renders every one as a question (re-verified now).",
+    "3 are followed by a past verb (alerting 'evil is that which they bear'); 13 are nominal frames."
+   ],
+   "not_established": [
+    "A grammatical confirmation: a translation is not an analysis."
+   ],
+   "next_action": "Reviewer reads the 15 imperfect-verb tokens in the verse and records the reading; specialist confirms; token-level entries only after that.",
+   "criteria": "A recorded reading for each of the 15 tokens and a stated check of the 16 others.",
+   "decidable": "partly",
+   "decision_note": "Strong project-English support; the grammatical decision is the specialist's.",
+   "expert": true,
+   "blocked_by": [],
+   "related_audit_findings": [],
+   "audit_vs_decision": "No reporting error found."
+  },
+  "lrq-homograph-8ecc9cae": {
+   "types": [
+    "homograph_context"
+   ],
+   "paths": [
+    "verse_context_analysis",
+    "expert_review"
+   ],
+   "question": "Is the default 'lamma' reading right for each of the 30 tokens of وَلَمَّا, in particular the five followed by an imperfect verb?",
+   "established": [
+    "The default is wa plus lamma-1 ('when'); the engine records alternatives ma-1 and ma-2 as parses with a weak prefix (re-checked now).",
+    "23 tokens are followed by a past verb, 5 by an imperfect verb (2:214:6, 3:142:6, 9:16:5, 10:39:7, 49:14:10), 2 by a verb whose own analysis is unresolved (7:154:1, 12:94:1)."
+   ],
+   "not_established": [
+    "What the five imperfect-verb tokens mean. Outside knowledge, not project evidence: لمّا before an imperfect verb can carry a negative sense ('not yet'), which would differ from 'when'. This must be confirmed by a specialist and is not assumed.",
+    "That this spelling behaves like فَلَمَّا (item 20), which has no imperfect-verb followers."
+   ],
+   "next_action": "Reviewer reads the five imperfect-verb tokens in their verses and the two unresolved-neighbour tokens, and records the reading; the 23 past-verb tokens are confirmed on a stated sample.",
+   "criteria": "A written reading for each of the five tokens and a confirmed sample of the rest; no reading is copied over from فَلَمَّا.",
+   "decidable": "no",
+   "decision_note": "The five tokens need a grammatical judgement.",
+   "expert": true,
+   "blocked_by": [],
+   "related_audit_findings": [],
+   "audit_vs_decision": "New item: no earlier review exists."
+  }
+ },
+ "ma_family": {
+  "types": [
+   "homograph_context",
+   "lemma_identity"
+  ],
+  "paths": [
+   "verse_context_analysis",
+   "expert_review"
+  ],
+  "question": "In which verses is ما a negative particle (ma-1), a relative or interrogative noun (ma-2), or another of the ten uses Mufradat lists, and does QURRA need more than two lemmas?",
+  "established": [
+   "Mufradat pp. 784-786 say ما has ten uses, five nouns (relative, indefinite, interrogative, conditional, exclamatory) and five particles (verbal-noun forming, negative, preventive, one that lets a word govern, extra emphasiser). The whole list was read in reconciliation 1.",
+   "Every token has been classed by a structural cue and the cues re-verified against the current records (0 mismatches).",
+   "Four tokens followed by the I-form verb daraa-1 (31:34:12, 31:34:18, 45:32:12, 46:9:7) read as negations; 3 are corroborated by the project's English, 45:32:12 only by its Arabic.",
+   "16 tokens followed by a related form (يُدْرِيكَ, أَدْرَىٰكَ; lemma adraa-1) are a different, interrogative frame (audit F-03, E-09).",
+   "The illa cue is a hint, not a likelihood: 5 of 18 tokens read did not fit negation-and-exception (audit F-04, E-10)."
+  ],
+  "not_established": [
+   "Any token's reading as a grammatical decision.",
+   "The reading of the great majority of the 1,707 tokens."
+  ],
+  "next_action": "Specialist reviews in this order: the 20 dara/adraa tokens; the illa group (229) with clause boundaries checked; the kana group (196); then a stated sample of the verb group (779) and of the unclassified remainder (499). Enter token-level readings only after confirmation.",
+  "criteria": "Every token in the reviewed groups has a recorded reading with a justification; a coverage statement lists what was not reviewed; a decision is taken on whether two lemmas suffice.",
+  "decidable": "no",
+  "decision_note": "Needs a grammarian and cannot be settled from the cues.",
+  "expert": true,
+  "blocked_by": [
+   "CONV-LEMMA-ID"
+  ],
+  "related_audit_findings": [
+   "F-03",
+   "F-04",
+   "F-06",
+   "F-15"
+  ],
+  "audit_vs_decision": "Errata E-03, E-09 and E-10 correct how the cues were described. They do not decide any token.",
+  "cue_notes": [
+   "Known false positives of the illa cue: 2:237:12 and 4:22:3 (relative), 3:112:5 (conditional 'wherever'), 11:88:26 and 7:188:19 (the illa belongs to another clause). Audit F-04.",
+   "Known missing cases of the dara cue: 16 tokens followed by the adraa-1 forms (audit F-03); the cue lists the daraa-1 tokens only."
+  ]
+ },
+ "errata_item_links": {
+  "E-02": [
+   20,
+   21
+  ],
+  "E-04": [
+   7,
+   24
+  ],
+  "E-03": [
+   5,
+   6,
+   16,
+   17,
+   19,
+   22
+  ]
+ },
+ "errata_item_links_note": "Errata E-02, E-03 and E-04 correct statements that name no item number, so the items they touch are listed here by their Batch 1 rank (E-04 corrects the cross-cutting note as it concerned الله and صراط).",
+ "suggested_sequence": [
+  {
+   "step": 1,
+   "title": "Review the recorded corrections (no linguistic decision)",
+   "ids": [
+    "lrq-lemma-sirat-1",
+    "lrq-lemma-iblis-1",
+    "lrq-lemma-ins-1"
+   ],
+   "why": "The scans showed record errors and they are now recorded as addenda (cc1-138; the sin entries for الصراط; the Iblis attribution). The cross-check owner should review them before anyone reasons from the records."
+  },
+  {
+   "step": 2,
+   "title": "Decide from existing evidence (no new reading)",
+   "ids": [
+    "lrq-lemma-shaytan-1",
+    "lrq-lemma-qaala-1",
+    "lrq-lemma-insan-1",
+    "lrq-lemma-ins-1",
+    "lrq-lemma-ma-water-1",
+    "lrq-lemma-kaana-1"
+   ],
+   "why": "Both books' pages are checked and agree; the reviewer records an editorial decision (decide the الناس/الإنسان family together)."
+  },
+  {
+   "step": 3,
+   "title": "Short reading tasks with the scans",
+   "ids": [
+    "lrq-lemma-nisa-1",
+    "lrq-lemma-ism-1",
+    "lrq-lemma-banu-1",
+    "lrq-lemma-ibn-1",
+    "lrq-lemma-aya-1"
+   ],
+   "why": "Each has a named entry still unread: the م ر ء material, the وسم entries, the أبن entry; آية needs a sample of its 382 tokens."
+  },
+  {
+   "step": 4,
+   "title": "Verse-by-verse review",
+   "ids": [
+    "lrq-homograph-f5cdf37a",
+    "lrq-homograph-8ecc9cae",
+    "lrq-homograph-a3c88176",
+    "lrq-homograph-c722291c",
+    "lrq-homograph-9f66be3a",
+    "lrq-homograph-cf093c09",
+    "lrq-homograph-5a13b150",
+    "lrq-homograph-f688b4d3",
+    "lrq-homograph-97885320",
+    "lrq-homograph-61045146",
+    "lrq-homograph-8695f022"
+   ],
+   "why": "Start with the small groups that the project's English already supports (أَلَا, 15 tokens), then the new وَلَمَّا (5 tokens), أَلَّا (4 tokens), the two confirmations, and last the large ما family in the order given in its plan."
+  },
+  {
+   "step": 5,
+   "title": "Decisions that need scholarly approval",
+   "ids": [
+    "lrq-lemma-nas-1",
+    "lrq-lemma-malak-1",
+    "lrq-lemma-allah-1",
+    "lrq-lemma-ahad-1",
+    "lrq-lemma-adam-1",
+    "lrq-homograph-08672d15"
+   ],
+   "why": "The reading is done for الناس and the angel word (both Mufradat passages are in hand). The others wait on the root-indexing convention, the divine-name and proper-name questions, lemma identity and the vocative modelling choice."
+  }
+ ]
+}

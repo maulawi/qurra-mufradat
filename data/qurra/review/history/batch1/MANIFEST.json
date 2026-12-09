@@ -1,0 +1,42 @@
+{
+ "schema": "qurra-history-manifest/1",
+ "note": "sha256 of each frozen batch 1 record, line endings normalised to LF. See scripts/report/history-manifest.js.",
+ "files": [
+  {
+   "path": "data/qurra/review/history/batch1/lexical-review-queue.json",
+   "sha256": "14f9c0b54c88012135b0c607b5b949ca72d1dad60b7ece25db6788f2021cc932"
+  },
+  {
+   "path": "data/qurra/review/history/batch1/lexical-review-queue.md",
+   "sha256": "230f0bd4fcf092160f24916bc972249808b63a5f105b61abb11c31d4cedb9008"
+  },
+  {
+   "path": "data/qurra/review/lexical-review-batch1.json",
+   "sha256": "b7fddb172ed1842b19b05e2670e9118ab20d4690b112dd62e74b55a50cd62f3a",
+   "pre_pointer_sha256": "025d4aedf309a62cd4401f188044f240e70f2229b95eb4219179dc8c5dd9cf2b"
+  },
+  {
+   "path": "docs/lexical-review-batch1.md",
+   "sha256": "e29e67370b8ce07a357db0010bd03ce9526fc59cd19a7fb3663d0a07df4e51c6",
+   "pre_pointer_sha256": "f270bc4b6c892ffc1ec77d23be387c35c475ac20190ff9cf5aefa21f21eb20a0"
+  },
+  {
+   "path": "data/qurra/review/lexical-review-batch1-homograph-cues.json",
+   "sha256": "1c7ef55ff99c0be7244a25d736e7d62f074b185caa8bef25234b037f78bbd9b9"
+  },
+  {
+   "path": "data/qurra/review/lexical-review-batch1-audit-input.json",
+   "sha256": "feaa5874711c2ee11ff251847bf35073f0b33aae8941f3e1a22a1dd91499b5aa"
+  },
+  {
+   "path": "data/qurra/review/lexical-review-batch1-audit.json",
+   "sha256": "6a6d65dad56049b76cc97fe49f22b49a17bef0e0b80880c7ac3b85ca95a18360",
+   "pre_pointer_sha256": "19b498f5a9d717a4da847144e937b428513947bc5d5cefa66d21a2aa1624aa45"
+  },
+  {
+   "path": "docs/lexical-review-batch1-audit.md",
+   "sha256": "198c58639e7cecabe4e673afe4b87bc0625c158d59e6a2a3bea0978880dcf82d",
+   "pre_pointer_sha256": "c6e2ddd9d5cadbd17c5220a4b813f4aca9ffb60fc5648a1d5a1283190acc0318"
+  }
+ ]
+}

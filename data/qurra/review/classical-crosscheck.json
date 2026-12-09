@@ -1,6 +1,256 @@
 {
   "schema": "qurra-classical-crosscheck/1",
   "phase": 1,
+  "applies_to_note": "Optional per-finding field. A finding lists the lemmas it was written about in lemma_id. Where the evidence concerns only some of them, applies_to names those lemmas, and the lexical review queue counts a classical flag only for them. A finding without applies_to counts for every lemma it lists. Scope is set only where it is known; none is inferred.",
+  "addenda_note": "Optional correction mechanism, added in reconciliation-1 (2026-10-10). A finding is never edited in place after review: where a later direct reading of the source corrects, qualifies or supersedes part of a finding, an entry in `addenda` (this array) records the original claim verbatim, what the source explicitly supports, what remains interpretation, what is still unknown, and the verification record in data/qurra/review/classical-source-reconciliation.json. The finding carries the ids of its addenda in its own optional `addenda` field. Consumers that ignore `addenda` see exactly the original findings.",
+  "addenda": [
+    {
+      "addendum_id": "cc1-add-001",
+      "sequence": 1,
+      "recorded_on": "2026-10-10",
+      "phase": "reconciliation-1",
+      "target_review_ids": [
+        "cc1-138"
+      ],
+      "type": "correction",
+      "original_claim": {
+        "field": "source_evidence",
+        "text": "Gloss 'path, way' is not discussed in the entry read."
+      },
+      "what_the_source_explicitly_supports": [
+        "Maqayis p. 569 (PDF 602), entry صرط, says what the word is: the road. Mufradat p. 483, entry صرط, defines it as the straight road."
+      ],
+      "interpretation": [
+        "The gloss 'path, way' is supported by both books for this word."
+      ],
+      "still_unknown": [
+        "Whether other editions word the entry differently."
+      ],
+      "restated_finding_type": "AGREES",
+      "verification": [
+        "RC-001",
+        "RC-004"
+      ],
+      "effect_on_original": "The original finding is unchanged and kept for the history. Read it together with this addendum."
+    },
+    {
+      "addendum_id": "cc1-add-002",
+      "sequence": 2,
+      "recorded_on": "2026-10-10",
+      "phase": "reconciliation-1",
+      "target_review_ids": [
+        "cc1-137"
+      ],
+      "type": "supersession_in_part",
+      "original_claim": {
+        "field": "source_evidence",
+        "text": "The entry is brief: صرط is described as a case of letter substitution and says it 'has been mentioned under the letter sin'. The sin entry was not located in this pass."
+      },
+      "what_the_source_explicitly_supports": [
+        "The sin entries are located. Maqayis p. 491 (PDF 524) has an entry سرط deriving السراط from swallowing as the view of some scholars. Mufradat p. 407 has an entry سرط deriving السراط from swallowing as the author's account, and Mufradat p. 483 says the word is also called سراط, as already mentioned."
+      ],
+      "interpretation": [
+        "Both books discuss الصراط under the sin root. This is source indexing and a stated etymology; it is not a QURRA root assignment."
+      ],
+      "still_unknown": [
+        "QURRA's root for the lemma.",
+        "How the sad/sin relationship is to be stored (open convention)."
+      ],
+      "restated_finding_type": null,
+      "verification": [
+        "RC-001",
+        "RC-002",
+        "RC-003",
+        "RC-004"
+      ],
+      "effect_on_original": "The sentence 'not located' was true when written and is kept. The finding type POSSIBLE_CORRECTION is unchanged."
+    },
+    {
+      "addendum_id": "cc1-add-003",
+      "sequence": 3,
+      "recorded_on": "2026-10-10",
+      "phase": "reconciliation-1",
+      "target_review_ids": [
+        "cc1-088"
+      ],
+      "type": "qualification",
+      "original_claim": {
+        "field": "source_evidence",
+        "text": "بلس: one basis, الياس (despair); 'from it the name إبليس was derived, as if he despaired of God's mercy'."
+      },
+      "what_the_source_explicitly_supports": [
+        "Maqayis p. 137 (PDF 170) introduces the derivation of the name with an attribution ('they said'). Mufradat p. 143 introduces it with 'as it is said'."
+      ],
+      "interpretation": [
+        "Both books present the derivation as a reported view. The quotation above leaves out the attribution."
+      ],
+      "still_unknown": [
+        "Who 'they' are.",
+        "Whether the name is Arabic or foreign."
+      ],
+      "restated_finding_type": null,
+      "verification": [
+        "RC-005",
+        "RC-006"
+      ],
+      "effect_on_original": "The original quotation is unchanged. Batch 1's 'without qualification' and erratum E-07's contrast with Mufradat are not supported (see the reconciliation record, HS-03 and HS-04)."
+    },
+    {
+      "addendum_id": "cc1-add-004",
+      "sequence": 4,
+      "recorded_on": "2026-10-10",
+      "phase": "reconciliation-1",
+      "target_review_ids": [
+        "cc1-092"
+      ],
+      "type": "qualification",
+      "original_claim": {
+        "field": "source_evidence",
+        "text": "القول is speech and what is said, with its figurative uses; in the same entry the form قيل is explained as of waw origin (plural أقوال); the related entry قيل (siesta) follows separately."
+      },
+      "what_the_source_explicitly_supports": [
+        "Mufradat pp. 689-690: the waw-origin remark concerns القَيْل, the Himyarite king-title, and its plural أقوال. The separate entry قيل (the midday rest) follows on p. 690."
+      ],
+      "interpretation": [
+        "The remark is indirect support for ق و ل; it is not a statement about the root of the verb قال."
+      ],
+      "still_unknown": [
+        "Whether the author means it to bear on the verb."
+      ],
+      "restated_finding_type": null,
+      "verification": [
+        "RC-007",
+        "RC-008"
+      ],
+      "effect_on_original": "The original text is unchanged."
+    },
+    {
+      "addendum_id": "cc1-add-005",
+      "sequence": 5,
+      "recorded_on": "2026-10-10",
+      "phase": "reconciliation-1",
+      "target_review_ids": [
+        "cc1-104"
+      ],
+      "type": "confirmation_limit",
+      "original_claim": {
+        "field": "source_evidence",
+        "text": "إنّ and أنّ take the noun in the accusative and the predicate in the nominative, with a difference in what follows. أنْ has four uses (before a verb, lightened from the heavy, confirming after لمّا, explaining). إنْ has four uses: conditional, lightened from the heavy, negative, and emphasising after ما."
+      },
+      "what_the_source_explicitly_supports": [
+        "Mufradat pp. 92-93 list both sets of four uses, including the lightened form of the heavy for each."
+      ],
+      "interpretation": [
+        "This confirms that the category exists in the source."
+      ],
+      "still_unknown": [
+        "Whether any particular token is that use. The source addresses no token, and the engine's recorded alternative for أَلَّا is a different parse."
+      ],
+      "restated_finding_type": null,
+      "verification": [
+        "RC-010",
+        "RC-011"
+      ],
+      "effect_on_original": "Confirmed. Do not cite this finding as evidence for a specific token."
+    },
+    {
+      "addendum_id": "cc1-add-006",
+      "sequence": 6,
+      "recorded_on": "2026-10-10",
+      "phase": "reconciliation-1",
+      "target_review_ids": [
+        "cc1-100"
+      ],
+      "type": "qualification",
+      "original_claim": {
+        "field": "source_evidence",
+        "text": "No entry for the particle لا was found; the entries checked cover لن, لو, لم and ليت."
+      },
+      "what_the_source_explicitly_supports": [
+        "No entry is headed لا on Maqayis pp. 899, 900 or 909. At the end of the لمّ entry (p. 899, PDF 932) the author says it is said that the origin of لم is لا, and that such particles have no regular derivation."
+      ],
+      "interpretation": [
+        "The earlier wording is right for the pages cited; it omits the passing mention of لا."
+      ],
+      "still_unknown": [
+        "Whether Maqayis treats لا in an entry elsewhere in the book."
+      ],
+      "restated_finding_type": null,
+      "verification": [
+        "RC-012",
+        "RC-013",
+        "RC-014"
+      ],
+      "effect_on_original": "The original text is unchanged."
+    },
+    {
+      "addendum_id": "cc1-add-007",
+      "sequence": 7,
+      "recorded_on": "2026-10-10",
+      "phase": "reconciliation-1",
+      "target_review_ids": [
+        "cc1-105"
+      ],
+      "type": "qualification",
+      "original_claim": {
+        "field": "source_evidence",
+        "text": "No entries for إنّ, إنْ or أنْ were found among the entries checked."
+      },
+      "what_the_source_explicitly_supports": [
+        "Maqayis pp. 84-85 (hamza-ya chapter), p. 899 (start of the Lam book) and pp. 76-77 (hamza-nun chapter) contain no entry headed أنّ, إنّ or أنْ. The cited pages are not where such entries would be filed."
+      ],
+      "interpretation": [
+        "The statement is true of the entries checked and is weak evidence that Maqayis does not treat these particles."
+      ],
+      "still_unknown": [
+        "Page 78 and the rest of the book were not read."
+      ],
+      "restated_finding_type": null,
+      "verification": [
+        "RC-012",
+        "RC-015",
+        "RC-016"
+      ],
+      "effect_on_original": "The original text is unchanged."
+    },
+    {
+      "addendum_id": "cc1-add-008",
+      "sequence": 8,
+      "recorded_on": "2026-10-10",
+      "phase": "reconciliation-1",
+      "target_review_ids": [
+        "cc1-030",
+        "cc1-031",
+        "cc1-032",
+        "cc1-033"
+      ],
+      "type": "correction",
+      "original_claim": {
+        "field": "assessment",
+        "text": "For king/owner (malik, malik, mulk) both books agree on م ل ك. For the angel, only al-Raghib states an origin (ء ل ك, via مَأْلَك) and Ibn Faris does not address it in the pages read."
+      },
+      "what_the_source_explicitly_supports": [
+        "Mufradat p. 82 (entry ألك): ملك is said to be originally مَأْلَك or a transposition of مَلأك.",
+        "Mufradat p. 776 (end of entry ملك): the grammarians derive the angel word from الملائكة with an extra mim, and some of the verifiers say it is from المُلك.",
+        "Maqayis pp. 71 and 960 contain no statement about the angel word."
+      ],
+      "interpretation": [
+        "Mufradat records both derivations. The sentence in the recommendation of these findings, 'none supports م ل ك for the angel', overlooked p. 776."
+      ],
+      "still_unknown": [
+        "Which derivation Mufradat prefers.",
+        "Whether any other source addresses it."
+      ],
+      "restated_finding_type": null,
+      "verification": [
+        "RC-023",
+        "RC-024",
+        "RC-018",
+        "RC-033"
+      ],
+      "effect_on_original": "The original findings are unchanged. Their `applies_to` metadata (cc1-032 only) is not changed by this addendum."
+    }
+  ],
   "method_note": "Two things are kept apart in every finding. QURRA root assignment = the root QURRA assigns to the lemma (qurra_value.root). Source indexing = the root/family/heading under which a classical source happens to discuss the word (source_indexing, source_entry_heading). They are not necessarily identical, and source indexing is evidence only: it never replaces the QURRA root. Quadriliteral roots (رباعي, for example ز ل ز ل) are roots in their own right and are never reduced to a related triliteral.",
   "note": "Audit only. Research notes with paraphrased evidence; no production data was changed. Not expert-reviewed. Research-only: publication/licence status of the two scanned books is not established.",
   "sources": {
@@ -1102,6 +1352,9 @@
     },
     {
       "review_id": "cc1-030",
+      "addenda": [
+        "cc1-add-008"
+      ],
       "key": "malik",
       "pass": 1,
       "priority": "P0",
@@ -1144,6 +1397,9 @@
     },
     {
       "review_id": "cc1-031",
+      "addenda": [
+        "cc1-add-008"
+      ],
       "key": "malik",
       "pass": 1,
       "priority": "P0",
@@ -1186,6 +1442,9 @@
     },
     {
       "review_id": "cc1-032",
+      "addenda": [
+        "cc1-add-008"
+      ],
       "key": "malik",
       "pass": 1,
       "priority": "P0",
@@ -1195,6 +1454,9 @@
         "malik-1",
         "malik-2",
         "mulk-1"
+      ],
+      "applies_to": [
+        "malak-1"
       ],
       "form": [
         "مَلَك",
@@ -1228,6 +1490,9 @@
     },
     {
       "review_id": "cc1-033",
+      "addenda": [
+        "cc1-add-008"
+      ],
       "key": "malik",
       "pass": 1,
       "priority": "P0",
@@ -3241,6 +3506,9 @@
     },
     {
       "review_id": "cc1-088",
+      "addenda": [
+        "cc1-add-003"
+      ],
       "key": "iblis",
       "pass": 2,
       "priority": "P0",
@@ -3367,6 +3635,9 @@
     },
     {
       "review_id": "cc1-092",
+      "addenda": [
+        "cc1-add-004"
+      ],
       "key": "qaala",
       "pass": 2,
       "priority": "P0",
@@ -3627,6 +3898,9 @@
     },
     {
       "review_id": "cc1-100",
+      "addenda": [
+        "cc1-add-006"
+      ],
       "key": "particle-la",
       "pass": 2,
       "priority": "P0",
@@ -3769,6 +4043,9 @@
     },
     {
       "review_id": "cc1-104",
+      "addenda": [
+        "cc1-add-005"
+      ],
       "key": "particle-in",
       "pass": 2,
       "priority": "P0",
@@ -3810,6 +4087,9 @@
     },
     {
       "review_id": "cc1-105",
+      "addenda": [
+        "cc1-add-007"
+      ],
       "key": "particle-in",
       "pass": 2,
       "priority": "P0",
@@ -4867,6 +5147,9 @@
     },
     {
       "review_id": "cc1-137",
+      "addenda": [
+        "cc1-add-002"
+      ],
       "key": "sirat",
       "pass": 2,
       "priority": "P0",
@@ -4907,6 +5190,9 @@
     },
     {
       "review_id": "cc1-138",
+      "addenda": [
+        "cc1-add-001"
+      ],
       "key": "sirat",
       "pass": 2,
       "priority": "P0",

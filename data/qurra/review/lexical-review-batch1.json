@@ -1,0 +1,587 @@
+{
+ "schema": "qurra-lexical-review-batch/1",
+ "errata": "Corrections after this record are in docs/lexical-review-batch1-errata.md and data/qurra/review/lexical-review-batch1-errata.json. This file is otherwise unchanged.",
+ "batch": 1,
+ "note": "Editorial recommendations for the first 30 items of data/qurra/review/lexical-review-queue.json. Recommendations only: nothing here changes a lemma, root, analysis, gloss, translation or the text, and nothing is expert_reviewed or verified. 'source evidence' and 'previous reviewer interpretation' are taken verbatim from data/qurra/review/classical-crosscheck.json by review id; 'editorial inference' and 'recommendation' are this review's own and are labelled so.",
+ "decisions_allowed": {
+  "root_items": [
+   "retain_current",
+   "select_existing_candidate",
+   "propose_candidate_for_review",
+   "keep_unresolved",
+   "needs_additional_source_review"
+  ],
+  "context_items": [
+   "keep_default_with_verse_checks",
+   "verse_reading_needed",
+   "needs_specialist_review",
+   "modelling_decision"
+  ]
+ },
+ "verification_limits": [
+  "The Mufradat and Maqayis scans are not in this environment (research/ is empty and git-ignored), so no page reference or quotation in the cross-check could be re-checked against the page images. Every source statement below is the earlier reviewer's reading, cited by review id.",
+  "Internal consistency was checked instead: every cited review id exists; each cited finding names the lemma it is attached to; locations are recorded for every finding used.",
+  "Low-confidence flag, to check against the scan: cc1-001 and cc1-111 locate Maqayis entry أله at p. 69 and cc1-033 locates entry ألك at p. 71. If Maqayis files these in Arabic-alphabet order, أله would be expected after ألك. This is not an assertion of an error: the book's own order was not available to confirm.",
+  "No classical source other than Mufradat and Maqayis was consulted, and no grammar reference was available. Everything about the readings of ما, لا, أن and their compounds beyond the recorded Mufradat statements is editorial inference and needs a specialist."
+ ],
+ "items": [
+  {
+   "rank": 1,
+   "track": "A",
+   "decision": "propose_candidate_for_review",
+   "inference": [
+    "Only Mufradat addresses الناس, and it records three derivations without preferring one: أنس (أُناس), نسي, and نوس (cc1-034). QURRA lists two of the three (ء ن س, ن و س); the نسي view recorded by Mufradat is missing (cc1-036). Maqayis, as read, does not mention الناس (cc1-035).",
+    "Because the two sources do not settle the word, adding a candidate does not choose a root. The status stays disputed."
+   ],
+   "proposal": "Add ن س ي to the candidate list of nas-1, citing cc1-036. Keep status disputed. Treat the choice among the three as an editorial decision.",
+   "unresolved": [
+    "Which of the three recorded derivations the project accepts, or whether the root stays open.",
+    "Whether nas-1 should be handled consistently with ins-1 and insan-1, which share the أنس family (items 13 and 26)."
+   ],
+   "blocking": [
+    "No Maqayis finding is recorded for the word الناس or for the نسي entry (cc1-035 covered نوس and أنس only)."
+   ],
+   "needs": "editorial decision; additional source reading (Maqayis نسي, other lexica)"
+  },
+  {
+   "rank": 2,
+   "track": "A",
+   "decision": "needs_additional_source_review",
+   "inference": [
+    "For the angel, one source states an origin: Mufradat files ملك/ملائكة under ألك (message), saying the word is originally مَأْلَك or a transposition (cc1-032). Maqayis, as read, does not link ألك to the angel (cc1-033).",
+    "No recorded source supports م ل ك for the angel. The same entries do support م ل ك for king, ownership and dominion (cc1-030, cc1-031), which concerns other lemmas."
+   ],
+   "proposal": "Keep malak-1 disputed with both candidates. Do not merge with malik-1 or malik-2. Seek further evidence before any choice.",
+   "unresolved": [
+    "Whether the angel word is to be analysed as ء ل ك with metathesis, and how QURRA would represent that.",
+    "Which singular is the lemma of ملائكة (docs/morphology-conventions.md section 3, item 7)."
+   ],
+   "blocking": [
+    "A second independent source on the origin of ملك (angel)."
+   ],
+   "needs": "additional source review; editorial decision"
+  },
+  {
+   "rank": 3,
+   "track": "A",
+   "decision": "keep_unresolved",
+   "inference": [
+    "Mufradat says النساء is a plural of امرأة formed from another word and assigns it to neither ن س و nor ن س ء (cc1-055). Maqayis has no entry for it in the pages read (cc1-056).",
+    "Neither recorded source supports either QURRA candidate, so the candidates are unsupported by the evidence in hand."
+   ],
+   "proposal": "Keep the root open. Consider recording the suppletion note and a link to imraa-1, as the cross-check suggests. A later editorial decision may downgrade the two candidates to 'not source-supported'.",
+   "unresolved": [
+    "Whether suppletive plurals get a root of their own, a link to the singular's root, or no root."
+   ],
+   "blocking": [],
+   "needs": "editorial decision"
+  },
+  {
+   "rank": 4,
+   "track": "A",
+   "decision": "keep_unresolved",
+   "inference": [
+    "Both candidates are attested. Mufradat prefers a derivation from التأيّي (ء ي ي) and records أوى as an alternative (cc1-042). Maqayis files the word under أيي but reports Sibawayh's view that the middle letter is waw (cc1-043).",
+    "Maqayis' heading (أيي) is source indexing; the radical analysis it reports is the waw view. The sources therefore differ and no choice is forced."
+   ],
+   "proposal": "Retain the disputed status with both candidates.",
+   "unresolved": [
+    "Which radical analysis QURRA adopts.",
+    "The gloss 'sign; verse' joins two senses across 382 tokens. The cross-check marks the item for context review (cc1-042, cc1-043); whether the senses need separate lemma or sense records is open."
+   ],
+   "blocking": [],
+   "needs": "editorial decision; a verse-level sense review (sign versus Qur'anic verse) for 382 tokens"
+  },
+  {
+   "rank": 7,
+   "track": "A",
+   "decision": "select_existing_candidate",
+   "inference": [
+    "Both books index الله/إله under أله with the idea 'the one worshipped' (cc1-001, cc1-002). Maqayis states that the 'bewilderment' derivation does not belong to this root; Mufradat reports it and a derivation from لاه as 'it is said'.",
+    "The single recorded QURRA candidate ء ل ه therefore has support from both sources, and the alternatives are minority views."
+   ],
+   "proposal": "Recommend editorial approval of ء ل ه as the QURRA candidate (still provisional) once the lemma-identity question is decided. Separately, revise the gloss: the evidence supports 'the one worshipped; deity' for ilah-1 and treats 'the One God' as explanation, not a lexical gloss (cc1-110).",
+   "unresolved": [
+    "Whether allah-1 and ilah-1 are separate lemmas (docs/morphology-conventions.md section 3, items 8 and 14).",
+    "Whether a divine name takes a root assignment at all under the root protocol."
+   ],
+   "blocking": [
+    "Lemma-identity decision for allah-1 against ilah-1."
+   ],
+   "needs": "editorial decision (policy for the divine name and lemma identity)"
+  },
+  {
+   "rank": 8,
+   "track": "A",
+   "decision": "select_existing_candidate",
+   "inference": [
+    "Both books index الشيطان under شطن with the idea of distance, the nun original (cc1-040, cc1-041). Maqayis sets aside the reading as a fa'lan form from شاط. Mufradat records ش ي ط only as a reported alternative."
+   ],
+   "proposal": "Recommend ش ط ن as the QURRA candidate for editorial approval, recording ش ي ط as a documented minority view.",
+   "unresolved": [],
+   "blocking": [],
+   "needs": "editorial decision"
+  },
+  {
+   "rank": 9,
+   "track": "A",
+   "decision": "select_existing_candidate",
+   "inference": [
+    "Both authors give the radical origin as waw (cc1-008, cc1-009). The ء ح د candidate reflects where the dictionaries file the word under the hamza chapter. That is source indexing, not a competing radical analysis.",
+    "The sibling lemma wahid-1 already carries a provisional root و ح د in the current data, so an و ح د choice for ahad-1 would be consistent."
+   ],
+   "proposal": "Recommend و ح د as the QURRA candidate, with ء ح د stored as the classical index heading rather than as a rival root. This needs the storage convention in docs/morphology-conventions.md section 3, item 10 first.",
+   "unresolved": [
+    "How lexicographic indexing and radical analysis are stored together (item 10).",
+    "Whether the two uses of أحد are one lemma or two (item 5)."
+   ],
+   "blocking": [
+    "Convention decision on item 10."
+   ],
+   "needs": "editorial decision on storage convention, then on the root"
+  },
+  {
+   "rank": 10,
+   "track": "A",
+   "decision": "propose_candidate_for_review",
+   "inference": [
+    "Both books agree on قول (cc1-092, cc1-093). Mufradat explains the form قيل as of waw origin, which is a radical statement and not only an index heading."
+   ],
+   "proposal": "Record ق و ل as the candidate for qaala-1 with citations to cc1-092 and cc1-093, and take the root decision editorially. The lemma record now stores no candidate.",
+   "unresolved": [
+    "Whether two-source agreement is enough to move a hollow verb from unresolved to a stated provisional root under the protocol."
+   ],
+   "blocking": [],
+   "needs": "editorial decision"
+  },
+  {
+   "rank": 11,
+   "track": "A",
+   "decision": "select_existing_candidate",
+   "inference": [
+    "Maqayis keeps بني (to build) and بنو (offspring) as separate roots and places ابن under بنو (cc1-011). Mufradat, in the entry filed under بنى, states that ابن comes from بَنْو and cites the plural أبناء and the diminutive بُنَيّ (cc1-012). This is a case where the heading (بنى) is source indexing and the stated origin (بنو) is the radical analysis.",
+    "The recorded cross-check concludes that the surface بنى in 'banu isra'il' follows ابن."
+   ],
+   "proposal": "Recommend ب ن و for banu-1, keeping ب ن ي as the root of the building words, not of this lemma. Do not merge banu-1 and ibn-1.",
+   "unresolved": [
+    "Whether banu-1 and ibn-1 stay separate lemmas for the same word family."
+   ],
+   "blocking": [],
+   "needs": "editorial decision"
+  },
+  {
+   "rank": 12,
+   "track": "A",
+   "decision": "select_existing_candidate",
+   "inference": [
+    "Same evidence as banu-1 (cc1-011, cc1-012, cc1-013)."
+   ],
+   "proposal": "Recommend ب ن و for ibn-1, decided together with banu-1.",
+   "unresolved": [],
+   "blocking": [],
+   "needs": "editorial decision"
+  },
+  {
+   "rank": 13,
+   "track": "A",
+   "decision": "select_existing_candidate",
+   "inference": [
+    "Both books place الإنسان under أنس. Mufradat also records the نسي derivation as a minority view (cc1-037, cc1-038). The two QURRA candidates are exactly these two views."
+   ],
+   "proposal": "Recommend ء ن س for insan-1, recording ن س ي as a documented minority view. Treat ins-1, insan-1 and nas-1 as one family decision.",
+   "unresolved": [
+    "Whether the minority view should be stored as a candidate or only as a note."
+   ],
+   "blocking": [],
+   "needs": "editorial decision"
+  },
+  {
+   "rank": 14,
+   "track": "A",
+   "decision": "select_existing_candidate",
+   "inference": [
+    "Both books give the origin of الماء as موه, supported by the plural أمواه/مياه and the diminutive مويه (cc1-045, cc1-046). Maqayis uses the diminutive as evidence that the hamza in الماء substitutes for a ha. The candidate م و ء has no support in the entries read."
+   ],
+   "proposal": "Recommend م و ه for ma-water-1 and removing م و ء from the candidates after the editorial decision.",
+   "unresolved": [
+    "The cross-check marks this for context review because of the separate particle ما; the water word's spellings (for example مَآء) differ from the particle, so no token-level ambiguity is expected, but that was not checked token by token."
+   ],
+   "blocking": [],
+   "needs": "editorial decision"
+  },
+  {
+   "rank": 15,
+   "track": "A",
+   "decision": "propose_candidate_for_review",
+   "inference": [
+    "Both books support ك و ن (cc1-094, cc1-095). The gloss 'to be; to exist' omits the time and occurrence nuance both books stress (cc1-096)."
+   ],
+   "proposal": "Record ك و ن as the candidate for kaana-1, citing cc1-094 and cc1-095. Handle the 1,355 tokens' auxiliary-versus-full-verb question separately.",
+   "unresolved": [
+    "Whether the 'auxiliary particle' alternative is a position any scholar holds (docs/morphology-conventions.md section 3, item 13).",
+    "Whether the gloss should be revised."
+   ],
+   "blocking": [],
+   "needs": "editorial decision; grammarian input on item 13"
+  },
+  {
+   "rank": 18,
+   "track": "A",
+   "decision": "select_existing_candidate",
+   "inference": [
+    "Mufradat states that the original of اسم is سِمْو (cc1-004). Maqayis reports it as 'it is said' under سمو (cc1-005). The alternative candidate و س م was not found asserted for اسم in the entries read, but the وسم entries themselves were not read (cc1-006)."
+   ],
+   "proposal": "Recommend س م و for ism-1 for editorial approval, conditional on reading the وسم entries in both books to rule out the alternative.",
+   "unresolved": [
+    "Whether the alternative و س م is attested for اسم anywhere in the classical sources."
+   ],
+   "blocking": [
+    "Read the وسم entries in Mufradat and Maqayis (cc1-006)."
+   ],
+   "needs": "additional source reading, then editorial decision"
+  },
+  {
+   "rank": 25,
+   "track": "A",
+   "decision": "keep_unresolved",
+   "inference": [
+    "Both books explain the name by association with أدم but neither fixes a root for the proper noun (cc1-022, cc1-023). Mufradat lists several explanations."
+   ],
+   "proposal": "Keep adam-1 unresolved and record the classical association as a note.",
+   "unresolved": [
+    "Whether proper nouns receive roots at all (shared with iblis-1, item 29)."
+   ],
+   "blocking": [
+    "A proper-name policy under the root protocol."
+   ],
+   "needs": "editorial decision (proper-name policy)"
+  },
+  {
+   "rank": 26,
+   "track": "A",
+   "decision": "select_existing_candidate",
+   "inference": [
+    "Same evidence as insan-1 (cc1-037, cc1-038, cc1-039).",
+    "The data record for ins-1 lists the candidates ء ن س and أ ن س. The second is the same letters with a non-canonical hamza letter (the validator already warns about it). The cross-check records ن س ي as the second view for this family."
+   ],
+   "proposal": "Recommend ء ن س for ins-1. Separately, correct the ins-1 candidate list in a later approved data change: replace أ ن س with ن س ي or remove it.",
+   "unresolved": [
+    "Whether the أ ن س entry is a typing error for ن س ي."
+   ],
+   "blocking": [],
+   "needs": "editorial decision; a small data correction (not made here)"
+  },
+  {
+   "rank": 29,
+   "track": "A",
+   "decision": "retain_current",
+   "inference": [
+    "Both books give a derivation from بلس (despair), Mufradat as 'it is said' (cc1-087), Maqayis without qualification (cc1-088). That is a classical etymology of a name.",
+    "The lemma is marked disputed but lists a single candidate, so the 'disputed' label rests on whether a proper noun takes a root, not on competing roots."
+   ],
+   "proposal": "Retain the current record until the proper-name policy is set, then decide it together with adam-1.",
+   "unresolved": [
+    "Proper-name policy under the root protocol."
+   ],
+   "blocking": [
+    "Proper-name policy."
+   ],
+   "needs": "editorial decision (proper-name policy)"
+  },
+  {
+   "rank": 23,
+   "track": "C",
+   "decision": "retain_current",
+   "inference": [
+    "The flag on mulk-1 is attached through a shared finding. cc1-032 (POSSIBLE_CORRECTION, Mufradat p. 82) concerns the angel word and lists mulk-1 among four lemma ids. For ownership and dominion both books agree on م ل ك (cc1-030, cc1-031).",
+    "The current record (root م ل ك, provisional) is therefore consistent with the evidence, and no correction is indicated for mulk-1."
+   ],
+   "proposal": "Retain the current record. Fix the queue so a finding counts against a lemma only where it applies to it (the generator now counts every lemma id listed on a finding).",
+   "unresolved": [
+    "Editorial approval of the provisional root م ل ك (not yet reviewed)."
+   ],
+   "blocking": [],
+   "needs": "editorial approval of the existing record; a queue-method fix"
+  },
+  {
+   "rank": 24,
+   "track": "C",
+   "decision": "needs_additional_source_review",
+   "inference": [
+    "The only recorded finding concerns Maqayis p. 569, entry صرط, which is brief: it describes a letter substitution and says the word 'has been mentioned under the letter sin'. The sin entry was not located (cc1-137). No Mufradat finding is recorded for this word.",
+    "The issue is source indexing and spelling, not lexical meaning (the gloss 'path, way' is not discussed, cc1-138). QURRA's root ص ر ط follows the Qur'anic spelling; the classical index is س ر ط. An index heading is not proof of either."
+   ],
+   "proposal": "Retain the current record (ص ر ط, provisional). Locate Maqayis' سرط entry and the Mufradat entry for the word, then decide how the sad/sin relationship is stored (an index note, not a second root).",
+   "unresolved": [
+    "Whether QURRA stores the sin form as source indexing, as a variant spelling, or as a candidate.",
+    "Editorial inference to check, not asserted by the project: variant readings of this word with sin exist in the recitation tradition, which a qira'at source could confirm."
+   ],
+   "blocking": [
+    "Maqayis سرط entry (sin chapter).",
+    "Mufradat entry for the word (no finding is recorded yet)."
+   ],
+   "needs": "additional source review; editorial decision"
+  },
+  {
+   "rank": 5,
+   "track": "B",
+   "decision": "needs_specialist_review",
+   "family": "ma",
+   "inference": [
+    "Mufradat counts ten uses of ما: five as a noun (relative, indefinite, interrogative, conditional, exclamatory) and five as a particle (verbal-noun forming, negative, preventive, one that lets a word govern, and an extra emphasiser) (cc1-097). QURRA has two lemmas: ma-2 (noun, default) and ma-1 (negative particle).",
+    "The default ma-2 therefore cannot be a blanket reading. The structural cues in this section show where it is most likely to be wrong; they do not decide any token."
+   ],
+   "focus": {
+    "followed_by_dara_verb": "A verb of knowing follows. In the verses listed (31:34, 45:32, 46:9) the sense of the verse is a negation ('no soul knows', 'we do not know', 'I do not know'), so the default noun reading is probably wrong for these tokens. A second ما in the same verse (for example the one before ٱلسَّاعَةُ in 45:32, or before يُفْعَلُ in 46:9) is a different token and is not covered by this cue. Editorial inference for a specialist to confirm.",
+    "illa_within_6_tokens": "'illa' follows within six tokens: a negation-and-exception frame is likely, so the default is doubtful. The cue does not check that illa belongs to the same clause.",
+    "followed_by_kaana": "kana follows: 'ma kana' can be negative; not decided.",
+    "followed_by_verb": "A verb follows: relative, interrogative and negative readings are all possible; not decided.",
+    "other": "No structural cue; not decided."
+   },
+   "proposal": "Review in this order: the dara-verb group, the illa group, the kana group, then sample the verb group and the rest. Record token-level readings in the lexicon `contexts` only after specialist confirmation. Consider whether the two-lemma split is enough for the ten classical uses.",
+   "unresolved": [
+    "Which of the classical uses holds in each verse.",
+    "Whether QURRA needs more than the two lemmas ma-1 and ma-2."
+   ],
+   "blocking": [],
+   "needs": "specialist grammatical review"
+  },
+  {
+   "rank": 6,
+   "track": "B",
+   "decision": "needs_specialist_review",
+   "family": "ma",
+   "inference": [
+    "Same family as item 5, with the conjunction و before ما. The illa-within-six-tokens group is large here (115 of 512)."
+   ],
+   "focus": {
+    "followed_by_dara_verb": "Two tokens in 31:34 ('no soul knows ...'): the sense of the verse is a negation; probably not the default reading.",
+    "illa_within_6_tokens": "Largest group; a negation-and-exception frame is likely.",
+    "followed_by_kaana": "kana follows; not decided.",
+    "followed_by_verb": "Not decided.",
+    "other": "Not decided."
+   },
+   "proposal": "Review with item 5; start with the 117 tokens in the dara-verb and illa groups.",
+   "unresolved": [
+    "As item 5."
+   ],
+   "blocking": [],
+   "needs": "specialist grammatical review"
+  },
+  {
+   "rank": 16,
+   "track": "B",
+   "decision": "needs_specialist_review",
+   "family": "ma",
+   "inference": [
+    "Same family; spelling with shadda (مَّا). 45:32:12 is a verb-of-knowing token whose verse is a negation ('we do not know ...')."
+   ],
+   "focus": {
+    "followed_by_dara_verb": "45:32:12: the sense of the verse is a negation; probably not the default reading.",
+    "illa_within_6_tokens": "Negation-and-exception frame likely.",
+    "followed_by_kaana": "kana follows; not decided.",
+    "followed_by_verb": "Not decided.",
+    "other": "Not decided."
+   },
+   "proposal": "Review with item 5.",
+   "unresolved": [
+    "As item 5."
+   ],
+   "blocking": [],
+   "needs": "specialist grammatical review"
+  },
+  {
+   "rank": 17,
+   "track": "B",
+   "decision": "needs_specialist_review",
+   "family": "ma",
+   "inference": [
+    "Same family; spelling وَمَآ. 46:9:7 ('I do not know what will be done with me') is a negation by the sense of the verse."
+   ],
+   "focus": {
+    "followed_by_dara_verb": "46:9:7: negation by the sense of the verse; probably not the default reading.",
+    "illa_within_6_tokens": "Negation-and-exception frame likely.",
+    "followed_by_verb": "Not decided.",
+    "other": "Not decided."
+   },
+   "proposal": "Review with item 5.",
+   "unresolved": [
+    "As item 5."
+   ],
+   "blocking": [],
+   "needs": "specialist grammatical review"
+  },
+  {
+   "rank": 19,
+   "track": "B",
+   "decision": "needs_specialist_review",
+   "family": "ma",
+   "inference": [
+    "Same family; spelling مَآ. Most tokens are followed by a verb (90 of 116)."
+   ],
+   "focus": {
+    "illa_within_6_tokens": "Negation-and-exception frame likely.",
+    "followed_by_verb": "Relative, interrogative and negative readings are possible; not decided.",
+    "other": "Not decided."
+   },
+   "proposal": "Review with item 5.",
+   "unresolved": [
+    "As item 5."
+   ],
+   "blocking": [],
+   "needs": "specialist grammatical review"
+  },
+  {
+   "rank": 22,
+   "track": "B",
+   "decision": "needs_specialist_review",
+   "family": "ma",
+   "inference": [
+    "Same family; فَمَا. The fa-plus-ma frame is often a question or a negated result; not decided here."
+   ],
+   "focus": {
+    "illa_within_6_tokens": "Negation-and-exception frame likely.",
+    "followed_by_kaana": "kana follows; not decided.",
+    "followed_by_verb": "Not decided.",
+    "other": "Not decided."
+   },
+   "proposal": "Review with item 5.",
+   "unresolved": [
+    "As item 5."
+   ],
+   "blocking": [],
+   "needs": "specialist grammatical review"
+  },
+  {
+   "rank": 20,
+   "track": "B",
+   "decision": "keep_default_with_verse_checks",
+   "inference": [
+    "The default reads the stem as لَمَّا (lamma-1, 'when') after the conjunction فَ. 77 of the 79 tokens are followed by a past verb, which fits a temporal 'when' frame. The two other followers (7:143:24 and 7:189:12) are past verbs whose own analysis is unresolved, so the cue calls them non-verbs.",
+    "The alternatives (ma-1, ma-2) come from consonant matching in the engine, not from an attested reading of this spelling. The shadda on the mim in the written form points to لَمَّا; this is an inference for a specialist to confirm."
+   ],
+   "proposal": "Keep the default. After specialist confirmation, remove the ma-1 and ma-2 alternatives from this spelling so it stops being counted as context-dependent.",
+   "unresolved": [
+    "Whether any of the 79 tokens is better read another way (none identified)."
+   ],
+   "blocking": [],
+   "needs": "short specialist confirmation",
+   "focus": {
+    "followed_by_past_verb": "A past verb follows: fits the temporal 'when' frame of the default.",
+    "followed_by_non_verb": "The following word is an unresolved verb (7:143:24, 7:189:12), so the cue calls it a non-verb; the sentence frame is the same."
+   }
+  },
+  {
+   "rank": 21,
+   "track": "B",
+   "decision": "keep_default_with_verse_checks",
+   "inference": [
+    "The default reads the preposition لِ with the pronoun هم ('for them'). The alternative (hum-1) is a reading with the emphatic lam and a separate pronoun.",
+    "Six tokens follow inna/anna (2:25:7, 4:138:4, 10:2:16, 17:9:14, 18:2:13, 37:67:3). In each the next word is an indefinite noun or a preposition ('anna lahum jannatin', 'anna lahum ajran'), the pattern of preposition-plus-pronoun, so the default fits them. The other 211 tokens have no cue pointing away from the default.",
+    "No token has been read one by one."
+   ],
+   "proposal": "Keep the default. After specialist confirmation, drop the hum-1 alternative from this spelling.",
+   "unresolved": [
+    "Whether the emphatic-lam-plus-pronoun reading is attested for the spelling لَهُمْ with sukun at all."
+   ],
+   "blocking": [],
+   "needs": "short specialist confirmation",
+   "focus": {
+    "other": "No cue pointing away from the default (preposition plus pronoun).",
+    "after_inna_or_anna": "After inna/anna the next word is an indefinite noun or a preposition ('anna lahum jannatin'), the preposition-plus-pronoun pattern: the default fits."
+   }
+  },
+  {
+   "rank": 27,
+   "track": "B",
+   "decision": "modelling_decision",
+   "inference": [
+    "All 142 tokens are the vocative يَٰٓأَيُّهَا followed by a definite noun (ٱلَّذِينَ 92, ٱلنَّاسُ 20, ٱلنَّبِىُّ 13 and others). There is no contextual ambiguity between readings; the open point is whether the form is one vocative particle (ya-1) or a compound of يا and أَيّ with ها (ayy-1).",
+    "The cross-check has no finding for this form."
+   ],
+   "proposal": "Treat as a segmentation and lemma convention decision, not a verse-level task. No token-level work is needed.",
+   "unresolved": [
+    "Segmentation and lemma convention for the vocative compound."
+   ],
+   "blocking": [],
+   "needs": "editorial convention decision",
+   "focus": {
+    "none": "No contextual cue applies: every token is the vocative followed by a definite noun."
+   }
+  },
+  {
+   "rank": 28,
+   "track": "B",
+   "decision": "needs_specialist_review",
+   "inference": [
+    "The default segments أَلَّا into أَن (an-2, 'that; to', introducing a verb) and لَا. For 39 of 44 tokens a verb follows without a final damma on the verb, which fits 'an' plus 'la' with a verb.",
+    "Four tokens deserve a specialist's look. 3:170:14 is followed by a noun (خَوْفٌ), and 20:89:3 (يَرْجِعُ) and 53:38:1 (تَزِرُ) are followed by verbs written with a final damma. These may be a lightened أنّ ('that') rather than the verbal أن; anna-1 exists as a lemma. 8:34:3 (يُعَذِّبَهُمُ) also ends in damma but only because of an attached pronoun, so it is a false hit of the cue. 2:282:94 follows an unresolved verb.",
+    "This is editorial inference; QURRA does not model mood."
+   ],
+   "proposal": "Keep the default for the other 39 tokens. Have a specialist read 3:170:14, 20:89:3 and 53:38:1, and add token-level readings only if confirmed.",
+   "unresolved": [
+    "Whether those three tokens are lightened أنّ.",
+    "Whether an-2's gloss ('introduces a verb') should be widened."
+   ],
+   "blocking": [],
+   "needs": "specialist grammatical review of four tokens",
+   "focus": {
+    "verb_other_ending": "A verb without a final damma follows: fits 'an' plus 'la' with a verb, so the default likely fits.",
+    "verb_surface_ends_in_damma": "A verb written with a final damma follows. 20:89:3 and 53:38:1 may be a lightened 'anna'; 8:34:3 is a false hit (the damma belongs to an attached pronoun).",
+    "followed_by_non_verb": "A noun follows (3:170:14, خَوْفٌ): a lightened 'anna' reading is possible.",
+    "next_word_unresolved": "The next word's own analysis is unresolved (2:282:94), so the cue cannot say."
+   }
+  },
+  {
+   "rank": 30,
+   "track": "B",
+   "decision": "verse_reading_needed",
+   "inference": [
+    "The default is the alerting particle ala-2. The alternative reads the spelling as the interrogative hamza plus negative لا ('will you not ...?').",
+    "Fifteen tokens are followed by an imperfect verb (for example 9:13:1 أَلَا تُقَٰتِلُونَ, 24:22:18 أَلَا تُحِبُّونَ, 67:14:1 أَلَا يَعْلَمُ). In frames of this kind the interrogative-plus-negation sense is likely, so the alerting default is probably wrong there. This is editorial inference for confirmation.",
+    "Three tokens are followed by a past verb (6:31:23, 16:25:12, 16:59:16, all 'ala sa'a ...'): the alerting default fits. The thirteen 'other' tokens are mostly nominal frames, for example 7:54:25 and 39:3:1, where the default also fits."
+   ],
+   "proposal": "Verse-by-verse check of the fifteen imperfect-verb tokens listed below; if confirmed, add token-level `contexts` readings for them. Keep the default for the other sixteen.",
+   "unresolved": [
+    "Whether the fifteen are all interrogative-negative, or some are alerting."
+   ],
+   "blocking": [],
+   "needs": "short verse-level reading by a reviewer; specialist confirmation",
+   "focus": {
+    "followed_by_imperfect_verb": "An imperfect verb follows: an interrogative-plus-negation sense ('will you not ...?') is likely in frames like these, so the alerting default is probably wrong. Editorial inference.",
+    "followed_by_past_verb": "A past verb follows ('ala sa'a ma ...'): the alerting default fits.",
+    "other": "Mostly nominal frames: the alerting default likely fits."
+   }
+  }
+ ],
+ "cross_cutting": [
+  {
+   "title": "One family decision for ناس, إنس and إنسان",
+   "text": "The sources file الإنس and الإنسان under أنس (cc1-037, cc1-038) and Mufradat records three views for الناس (cc1-034). The three lemmas (nas-1, ins-1, insan-1) should be decided together so that the family is treated consistently. The ins-1 candidate list also contains a spelling variant (أ ن س) of its first candidate, which looks like a typing error for ن س ي."
+  },
+  {
+   "title": "Index heading versus radical origin",
+   "text": "Four items show the same pattern: the dictionary heading differs from the origin the author states. أحد is filed under hamza, but both authors give the origin as waw (cc1-008, cc1-009). ابن is discussed in an entry headed بنى, but Mufradat states the origin بنو (cc1-012). الإله/الله are filed under أله with the minority views reported separately. صراط is filed under the sin form (cc1-137). In each case the heading is source indexing; the QURRA root assignment must rest on the stated radical analysis, and docs/morphology-conventions.md section 3, item 10 (how indexing and radical analysis are stored together) should be settled before any of these roots is changed."
+  },
+  {
+   "title": "A proper-name policy is needed",
+   "text": "adam-1 and iblis-1 are proper nouns with classical etymologies stated as 'it is said' or as explanations of the name (cc1-022, cc1-023, cc1-087, cc1-088). Neither can be settled item by item. A policy on whether proper nouns take roots would settle both and the divine name allah-1."
+  },
+  {
+   "title": "The ما and لا families are coarser than the lexicon",
+   "text": "Mufradat lists ten uses of ما (cc1-097) and several uses of لا (cc1-099); QURRA has two lemmas for ما. The default ma-2 cannot stand as a blanket reading for the six ما spellings in this batch (1,707 tokens)."
+  },
+  {
+   "title": "Some 'context-dependent' flags come from consonant matching, not from a reading",
+   "text": "The alternatives listed for فَلَمَّا (ma-1, ma-2) and لَهُمْ (hum-1) were produced by the engine's consonant matching. Neither is an attested reading of that spelling in anything the project has recorded. After specialist confirmation these two spellings can leave the context-dependent group (which removes 296 tokens from it)."
+  },
+  {
+   "title": "Queue method issue found in this review",
+   "text": "The queue counts a classical finding against every lemma id listed on it. cc1-032 (a possible correction for the angel word) also lists mulk-1, malik-1 and malik-2, so mulk-1 was ranked as a classical flag although the evidence for it agrees with the current root. The queue generator should record which lemma a finding applies to, or the finding should be split."
+  },
+  {
+   "title": "Sibling lemma consistency",
+   "text": "wahid-1 already carries a provisional root و ح د while ahad-1 is disputed. If و ح د is approved for ahad-1 the two will agree."
+  }
+ ]
+}

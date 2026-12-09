@@ -1,0 +1,2080 @@
+{
+ "schema": "qurra-lexical-review-audit/1",
+ "errata": "Corrections after this record are in docs/lexical-review-batch1-errata.md and data/qurra/review/lexical-review-batch1-errata.json. This file is otherwise unchanged.",
+ "note": "Audit of lexical review batch 1. Nothing in production data, the batch 1 report, the queue, the cross-check or the cue file was changed. The scans of Mufradat and Maqayis were unavailable, so no page reference or quotation was verified.",
+ "counts": {
+  "items_by_classification": {
+   "confirmed": 17,
+   "needs_correction": 12,
+   "needs_evidence": 1,
+   "unresolved": 0
+  },
+  "findings_by_classification": {
+   "confirmed": 3,
+   "needs_correction": 9,
+   "needs_evidence": 5,
+   "unresolved": 2
+  }
+ },
+ "traceability": {
+  "automatic_checks": [
+   {
+    "check": "batch report items equal the queue's first 30 by rank and id",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "each queue id appears exactly once in the batch report",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "every review id cited in the batch report exists in the cross-check",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "every finding quoted in the batch report is quoted verbatim",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "every cited lemma-level finding names the item's lemma",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "current QURRA data lines match the lemma records (root status and candidates)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "the report states that the scans were unavailable and that nothing was re-checked against them",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "the report claims no expert review and applies nothing",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "every one of the 30 items has an audit classification",
+    "pass": true,
+    "detail": ""
+   }
+  ],
+  "per_item": [
+   {
+    "rank": 1,
+    "id": "lrq-lemma-nas-1",
+    "form": "نَاس",
+    "batch_decision": "propose_candidate_for_review",
+    "classification": "confirmed",
+    "note": "Recommendation matches cc1-034 and cc1-036 (candidate list lacks the نسي view Mufradat records). Adding a candidate is a proposal and the status stays disputed."
+   },
+   {
+    "rank": 2,
+    "id": "lrq-lemma-malak-1",
+    "form": "مَلَك",
+    "batch_decision": "needs_additional_source_review",
+    "classification": "confirmed",
+    "note": "Matches cc1-032 and cc1-033: one source states the angel origin (ء ل ك), none supports م ل ك for the angel."
+   },
+   {
+    "rank": 3,
+    "id": "lrq-lemma-nisa-1",
+    "form": "نِسَآء",
+    "batch_decision": "keep_unresolved",
+    "classification": "confirmed",
+    "note": "Matches cc1-055 and cc1-056: neither candidate is supported by the recorded statement."
+   },
+   {
+    "rank": 4,
+    "id": "lrq-lemma-aya-1",
+    "form": "ءَايَة",
+    "batch_decision": "keep_unresolved",
+    "classification": "confirmed",
+    "note": "Matches cc1-042 and cc1-043: both candidates are attested; the Maqayis heading is indexing, the Sibawayh report is the radical view."
+   },
+   {
+    "rank": 5,
+    "id": "lrq-homograph-cf093c09",
+    "form": "مَا",
+    "batch_decision": "needs_specialist_review",
+    "classification": "needs_correction",
+    "note": "The report's cue wording over-reaches: see F-03 (dara cue incomplete and mixed), F-04 (illa cue examples include relative and conditional ما)."
+   },
+   {
+    "rank": 6,
+    "id": "lrq-homograph-5a13b150",
+    "form": "وَمَا",
+    "batch_decision": "needs_specialist_review",
+    "classification": "needs_correction",
+    "note": "As item 5 (115 of 512 tokens sit in the illa group)."
+   },
+   {
+    "rank": 7,
+    "id": "lrq-lemma-allah-1",
+    "form": "اللَّه",
+    "batch_decision": "select_existing_candidate",
+    "classification": "needs_correction",
+    "note": "select_existing_candidate for ء ل ه is stronger than the project's own checklist allows: it lists و ل ه, ل ي ه and the non-derived (جامد) position, and asks whether a root applies at all. See F-08."
+   },
+   {
+    "rank": 8,
+    "id": "lrq-lemma-shaytan-1",
+    "form": "شَيْطَٰن",
+    "batch_decision": "select_existing_candidate",
+    "classification": "confirmed",
+    "note": "Matches cc1-040 and cc1-041."
+   },
+   {
+    "rank": 9,
+    "id": "lrq-lemma-ahad-1",
+    "form": "أَحَد",
+    "batch_decision": "select_existing_candidate",
+    "classification": "confirmed",
+    "note": "Matches cc1-008 and cc1-009 (both give the origin as waw). wahid-1 does carry provisional و ح د in the data. Depends on convention item 10, as the report says."
+   },
+   {
+    "rank": 10,
+    "id": "lrq-lemma-qaala-1",
+    "form": "قَالَ",
+    "batch_decision": "propose_candidate_for_review",
+    "classification": "confirmed",
+    "note": "Matches cc1-092 and cc1-093."
+   },
+   {
+    "rank": 11,
+    "id": "lrq-lemma-banu-1",
+    "form": "بَنِى",
+    "batch_decision": "select_existing_candidate",
+    "classification": "confirmed",
+    "note": "Matches cc1-011 to cc1-013. The checklist's possible ء ب ن candidate is not examined by the cross-check: see F-12."
+   },
+   {
+    "rank": 12,
+    "id": "lrq-lemma-ibn-1",
+    "form": "ٱبْن",
+    "batch_decision": "select_existing_candidate",
+    "classification": "confirmed",
+    "note": "As item 11."
+   },
+   {
+    "rank": 13,
+    "id": "lrq-lemma-insan-1",
+    "form": "إِنسَٰن",
+    "batch_decision": "select_existing_candidate",
+    "classification": "confirmed",
+    "note": "Matches cc1-037 and cc1-038. Note that the نسي view is recorded for الإنسان only."
+   },
+   {
+    "rank": 14,
+    "id": "lrq-lemma-ma-water-1",
+    "form": "مَآء",
+    "batch_decision": "select_existing_candidate",
+    "classification": "confirmed",
+    "note": "Matches cc1-045 and cc1-046. The batch report said token-level ambiguity with the particle had not been checked; it has now: the water lemma and ma-1/ma-2 share no spelling."
+   },
+   {
+    "rank": 15,
+    "id": "lrq-lemma-kaana-1",
+    "form": "كَانَ",
+    "batch_decision": "propose_candidate_for_review",
+    "classification": "confirmed",
+    "note": "Matches cc1-094 to cc1-096."
+   },
+   {
+    "rank": 16,
+    "id": "lrq-homograph-f688b4d3",
+    "form": "مَّا",
+    "batch_decision": "needs_specialist_review",
+    "classification": "needs_correction",
+    "note": "As item 5. 45:32:12 cannot be corroborated from the project's English text (45:32 is one of the eight ayahs Pickthall leaves out): F-15."
+   },
+   {
+    "rank": 17,
+    "id": "lrq-homograph-97885320",
+    "form": "وَمَآ",
+    "batch_decision": "needs_specialist_review",
+    "classification": "needs_correction",
+    "note": "As item 5."
+   },
+   {
+    "rank": 18,
+    "id": "lrq-lemma-ism-1",
+    "form": "اسْم",
+    "batch_decision": "select_existing_candidate",
+    "classification": "confirmed",
+    "note": "Matches cc1-004 to cc1-006. The checklist attributes س م و to the Basran and و س م to the Kufan tradition, which supports the report's blocking check (read the وسم entries): F-13."
+   },
+   {
+    "rank": 19,
+    "id": "lrq-homograph-61045146",
+    "form": "مَآ",
+    "batch_decision": "needs_specialist_review",
+    "classification": "needs_correction",
+    "note": "As item 5."
+   },
+   {
+    "rank": 20,
+    "id": "lrq-homograph-c722291c",
+    "form": "فَلَمَّا",
+    "batch_decision": "keep_default_with_verse_checks",
+    "classification": "needs_correction",
+    "note": "The recommendation (keep the default) stands. The explanation of where the alternatives come from is wrong: F-05."
+   },
+   {
+    "rank": 21,
+    "id": "lrq-homograph-9f66be3a",
+    "form": "لَهُمْ",
+    "batch_decision": "keep_default_with_verse_checks",
+    "classification": "needs_correction",
+    "note": "The recommendation stands. Same mechanism error as item 20: F-05."
+   },
+   {
+    "rank": 22,
+    "id": "lrq-homograph-8695f022",
+    "form": "فَمَا",
+    "batch_decision": "needs_specialist_review",
+    "classification": "needs_correction",
+    "note": "As item 5."
+   },
+   {
+    "rank": 23,
+    "id": "lrq-lemma-mulk-1",
+    "form": "مُلْك",
+    "batch_decision": "retain_current",
+    "classification": "confirmed",
+    "note": "The report's statement is accurate. The attribution error is in the queue logic: F-01."
+   },
+   {
+    "rank": 24,
+    "id": "lrq-lemma-sirat-1",
+    "form": "صِرَاط",
+    "batch_decision": "needs_additional_source_review",
+    "classification": "needs_correction",
+    "note": "The report says 'the classical index is س ر ط'. The recorded evidence is only that the Maqayis entry صرط refers the reader to the sin letter, where the entry was not located: F-09."
+   },
+   {
+    "rank": 25,
+    "id": "lrq-lemma-adam-1",
+    "form": "ءَادَم",
+    "batch_decision": "keep_unresolved",
+    "classification": "confirmed",
+    "note": "Matches cc1-022 and cc1-023."
+   },
+   {
+    "rank": 26,
+    "id": "lrq-lemma-ins-1",
+    "form": "إِنس",
+    "batch_decision": "select_existing_candidate",
+    "classification": "needs_correction",
+    "note": "The report offers 'replace أ ن س with ن س ي' as one option. The recorded نسي view concerns الإنسان, not الإنس, so that option is unsupported: F-02."
+   },
+   {
+    "rank": 27,
+    "id": "lrq-homograph-08672d15",
+    "form": "يَٰٓأَيُّهَا",
+    "batch_decision": "modelling_decision",
+    "classification": "confirmed",
+    "note": "No cross-check finding exists for this form. The parse list (يَٰٓأَيُّهَا as one particle, or يَٰٓ + أَيُّ + هَا) matches the report's modelling description."
+   },
+   {
+    "rank": 28,
+    "id": "lrq-homograph-a3c88176",
+    "form": "أَلَّا",
+    "batch_decision": "needs_specialist_review",
+    "classification": "needs_evidence",
+    "note": "The report's 'lightened أنّ' reading is editorial inference. The recorded alternative parse is an interrogative أَ plus لَّا, not anna-1. See F-14."
+   },
+   {
+    "rank": 29,
+    "id": "lrq-lemma-iblis-1",
+    "form": "إِبْلِيس",
+    "batch_decision": "retain_current",
+    "classification": "needs_correction",
+    "note": "Two small points: 'Maqayis without qualification' overstates cc1-088, which says 'as if he despaired'; and the checklist's 'foreign name' position is not mentioned: F-10."
+   },
+   {
+    "rank": 30,
+    "id": "lrq-homograph-f5cdf37a",
+    "form": "أَلَا",
+    "batch_decision": "verse_reading_needed",
+    "classification": "confirmed",
+    "note": "The inference that the fifteen imperfect-verb tokens are questions is corroborated by the project's English text for all fifteen (see the cue audit). The three past-verb tokens are rendered 'evil is that which they bear'."
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "F-01",
+   "area": "queue_attribution",
+   "title": "mulk-1 (and malik-1, malik-2) flagged through a finding about the angel word",
+   "classification": "confirmed",
+   "severity": "medium",
+   "claim": "mulk-1 is a 'classical flag' item and part of batch 1 because cc1-032 (POSSIBLE_CORRECTION) lists it among four lemma ids.",
+   "evidence": "cc1-032's source evidence concerns the angel word ملك/ملائكة filed under ألك. cc1-030 and cc1-031 (AGREES) concern ownership and dominion. cc1-032 is the only flagged finding in the cross-check that lists more than one lemma. The queue generator counts a flagged finding against every lemma id the finding lists, and gives it the same weight.",
+   "recommended_correction": "In the review data, add an optional `applies_to` array to findings (cc1-032: [\"malak-1\"]). In scripts/report/lexical-review-queue.js count a flagged finding for a lemma only if `applies_to` (or, when absent, a single-lemma `lemma_id`) names it. Do not remove cc1-032 or change the cross-check text. Freeze batch 1 as reviewed and mark reviewed items in the queue so a regeneration does not reshuffle the record.",
+   "scholarly_review_required": false,
+   "correction_applied": false
+  },
+  {
+   "id": "F-02",
+   "area": "ins1_candidate",
+   "title": "ins-1 second candidate أ ن س",
+   "classification": "confirmed",
+   "severity": "low",
+   "claim": "أ ن س is not a distinct alternative.",
+   "evidence": "It is written with the hamza carrier أ; the project's canonical form for roots uses ء only (the validator warns about the letter). Canonicalised it equals the first candidate ء ن س. It comes from data/lexicon/07-nouns-c.json (`root_alt`), added with the rule-based lexicon in commit deded97; no document explains it, and the sibling entries nas-1, insan-1 and nisa-1 use canonical letters. cc1-037 records the نسي view for الإنسان, not for الإنس.",
+   "recommended_correction": "Smallest safe correction, to be approved first: remove the duplicate `root_alt` from the ins-1 lexicon entry so the lemma keeps one candidate (ء ن س) and the validator warning disappears. Do not replace it with ن س ي: the recorded evidence does not support that for الإنس. Whether the lemma's `disputed` status should remain is the reviewer's call. Not applied.",
+   "scholarly_review_required": false,
+   "unresolved_part": "Whether the entry was meant to be ن س ي (a typing slip) cannot be decided from the project's records.",
+   "correction_applied": false
+  },
+  {
+   "id": "F-03",
+   "area": "cue_audit",
+   "title": "The dara-verb cue is incomplete and mixes two senses",
+   "classification": "needs_correction",
+   "severity": "medium",
+   "claim": "The cue followed_by_dara_verb marks four tokens that the report reads as negation.",
+   "evidence": "Those four (31:34:12, 31:34:18, 45:32:12, 46:9:7) are followed by an I-form verb of the lemma daraa-1, and the Arabic and the project's Pickthall text support a negative sense for three of them. But 16 other ما tokens are followed by the related forms يُدْرِيكَ and أَدْرَىٰكَ (for example 33:63:10 and 69:3:1), which the cue does not catch because their lemma differs, and Pickthall renders those as questions ('What can convey unto thee?', 'what will convey unto thee').",
+   "recommended_correction": "Document in the report that the cue covers the I-form only and that the ما أدراك / ما يدريك idiom is a separate interrogative frame (16 tokens, listed in the audit JSON). Rename or split the cue. The four tokens' reading remains editorial inference.",
+   "scholarly_review_required": true,
+   "correction_applied": false
+  },
+  {
+   "id": "F-04",
+   "area": "cue_audit",
+   "title": "The illa cue overstates negation, and its displayed examples include relative and conditional ما",
+   "classification": "needs_correction",
+   "severity": "high",
+   "claim": "The report says an 'illa' within six tokens means a negation-and-exception frame is likely and the default is doubtful.",
+   "evidence": "Three of the five example tokens the report displays are not negation-and-exception: 2:237:12 (relative: 'half of that which ye appointed ... unless'), 4:22:3 (relative: 'except what hath already happened'), 3:112:5 (conditional أَيْنَ مَا, 'wheresoever'). In an evenly spaced sample of 14 tokens from the 229-token group, 12 are negation-and-exception in one clause and 2 are not: 11:88:26 (relative or temporal ما, 'as far as I can'; the illa belongs to a later clause) and 7:188:19 (negative ما, but the illa belongs to the next clause). Across the 18 distinct tokens read, 5 do not fit the frame the cue describes. That is not a rate for the group (the first five are the report's own examples, in text order), but it shows the window crosses clause boundaries.",
+   "recommended_correction": "State that the cue is a review-priority hint, not a likelihood, and replace the sentence 'a negation-and-exception frame is likely, so the default is doubtful' with 'a negation-and-exception frame is common here but not exclusive; relative and conditional ما also occur (examples)'. The review order stays reasonable as a work order.",
+   "scholarly_review_required": true,
+   "correction_applied": false
+  },
+  {
+   "id": "F-05",
+   "area": "report_wording",
+   "title": "How the فَلَمَّا and لَهُمْ alternatives arise",
+   "classification": "needs_correction",
+   "severity": "low",
+   "claim": "The report says these alternatives come from the engine's 'consonant matching'.",
+   "evidence": "Running the engine's own parser on the exact spellings gives the alternatives as alternative parses with an optional weak proclitic: فَلَمَّا = فَ + لَ + مَّا (ma-1 or ma-2); لَهُمْ = لَ + هُمْ (hum-1); أَلَّا = أَ (interrogative) + لَّا; أَلَا = أَ (interrogative) + لَا; يَٰٓأَيُّهَا = يَٰٓ + أَيُّ + هَا. They are rule-generated parses of the whole spelling, not consonant matches and not attested readings. The report's conclusion (keep the defaults, confirm with a specialist) is unaffected.",
+   "recommended_correction": "Replace 'produced by the engine's consonant matching' with 'produced as alternative parses with an optional weak prefix' in items 20, 21 and the cross-cutting note. Keep the statement that no recorded source attests them as readings.",
+   "scholarly_review_required": false,
+   "correction_applied": false
+  },
+  {
+   "id": "F-06",
+   "area": "report_wording",
+   "title": "'Judged probably negative' can be read as a resolved reading",
+   "classification": "needs_correction",
+   "severity": "low",
+   "claim": "The coverage line for the ما family says the dara-verb group was 'judged probably negative'.",
+   "evidence": "It is editorial inference, corroborated for three of the four tokens by the project's English text, and not corroborated for 45:32:12.",
+   "recommended_correction": "Reword to 'read against the verse text; the sense of the verse is a negation, as an editorial inference awaiting specialist confirmation'.",
+   "scholarly_review_required": true,
+   "correction_applied": false
+  },
+  {
+   "id": "F-07",
+   "area": "report_wording",
+   "title": "Cross-cutting note 'Index heading versus radical origin' counts الله as an example",
+   "classification": "needs_correction",
+   "severity": "low",
+   "claim": "The note lists four items showing a heading that differs from the stated origin: أحد, ابن, الله and صراط.",
+   "evidence": "For الله both books file it under أله, which is the candidate ء ل ه, so heading and candidate agree; the record shows a dispute about alternatives, not an indexing difference. For صراط the evidence is only a cross-reference (F-09).",
+   "recommended_correction": "Limit the pattern to أحد and ابن (confirmed) and treat صراط as unresolved.",
+   "scholarly_review_required": false,
+   "correction_applied": false
+  },
+  {
+   "id": "F-08",
+   "area": "recommendation",
+   "title": "Item 7: select ء ل ه omits positions the project itself records",
+   "classification": "needs_correction",
+   "severity": "medium",
+   "claim": "The report recommends ء ل ه for allah-1 with support from both books.",
+   "evidence": "cc1-001 and cc1-002 support ء ل ه as the classical index and report other derivations (وله, لاه) as minority views. But the project's expert checklist lists و ل ه, ل ي ه and 'non-derived (جامد)' as candidate positions and asks whether a divine name takes a root. The decision is not a lexicographic one alone.",
+   "recommended_correction": "Change the recommendation to 'keep unresolved pending scholarly decision; ء ل ه is the candidate with two-source index support' and drop 'select_existing_candidate'.",
+   "scholarly_review_required": true,
+   "correction_applied": false
+  },
+  {
+   "id": "F-09",
+   "area": "recommendation",
+   "title": "Item 24: 'the classical index is س ر ط' is not established",
+   "classification": "needs_correction",
+   "severity": "medium",
+   "claim": "The report states that the classical index of صراط is س ر ط.",
+   "evidence": "cc1-137 records that the Maqayis entry صرط is brief, calls the form a letter substitution and says the word 'has been mentioned under the letter sin'. The sin entry was not located. The earlier reviewer's assessment ('indexes the word under the sin form') goes beyond the recorded evidence, and the batch report repeated it. No Mufradat finding is recorded for the word.",
+   "recommended_correction": "Reword to 'Maqayis refers the reader to the sin letter; the sin entry has not been located'. Keep the recommendation (retain current; needs additional source review).",
+   "scholarly_review_required": false,
+   "correction_applied": false
+  },
+  {
+   "id": "F-10",
+   "area": "report_wording",
+   "title": "Item 29: wording and an omitted position",
+   "classification": "needs_correction",
+   "severity": "low",
+   "claim": "The report says Maqayis states the derivation of إبليس 'without qualification'.",
+   "evidence": "cc1-088 says the name was derived from it 'as if he despaired of God's mercy'. The checklist's 'foreign name' position is not mentioned.",
+   "recommended_correction": "Replace with 'without the Mufradat hedge but with an explanatory comparison' and add the 'foreign name' position to the unresolved questions.",
+   "scholarly_review_required": true,
+   "correction_applied": false
+  },
+  {
+   "id": "F-11",
+   "area": "source_verification",
+   "title": "Suspected Maqayis page-order discrepancy is part of a wider pattern",
+   "classification": "needs_evidence",
+   "severity": "medium",
+   "claim": "Entry أله (p. 69) is cited before ألك (p. 71).",
+   "evidence": "A simple alphabetical test over the single-page three-letter Maqayis locations in the cross-check finds 14 pairs out of order, of which أله/ألك is one (the list is in the audit JSON). For Mufradat 3 pairs are out of order, and the pattern suggests Mufradat files كفؤ/كان and مرأ/ملك/ماء by root (كان as كون, ماء as موه), which would explain them. The Maqayis inversions are not explained by that pattern. Either the test's assumption about Maqayis' internal order is wrong, or some page numbers are wrong. The report presented the pair as a single oddity.",
+   "recommended_correction": "In the batch report, add that the order test finds 14 Maqayis inversions and register all of them for a scan check. Do not treat the أله/ألك pair as an isolated error.",
+   "scholarly_review_required": false,
+   "needs": "the Maqayis scan",
+   "correction_applied": false
+  },
+  {
+   "id": "F-12",
+   "area": "recommendation",
+   "title": "Items 11-12: the checklist's possible ء ب ن candidate for ابن is not examined",
+   "classification": "needs_evidence",
+   "severity": "low",
+   "claim": "The report recommends ب ن و for banu-1 and ibn-1.",
+   "evidence": "The checklist lists ب ن و, ب ن ي and 'possibly ء ب ن' for ابن and asks about hamzat al-wasl. The cross-check records no finding on ء ب ن.",
+   "recommended_correction": "Add to the unresolved questions: whether ء ب ن is attested and whether hamzat al-wasl matters. Keep ب ن و as the recommendation supported by the two recorded findings.",
+   "scholarly_review_required": true,
+   "correction_applied": false
+  },
+  {
+   "id": "F-13",
+   "area": "recommendation",
+   "title": "Item 18: the alternative و س م is a recorded school position, not just an unread entry",
+   "classification": "unresolved",
+   "severity": "low",
+   "claim": "The report says the alternative و س م 'was not found asserted' and blocks on reading the وسم entries.",
+   "evidence": "cc1-006 confirms the entries were not read. The checklist attributes و س م to the Kufan tradition and س م و to the Basran. The blocking check is right and the recommendation is conditional as stated.",
+   "recommended_correction": "Add the school attribution to the unresolved questions.",
+   "scholarly_review_required": true,
+   "correction_applied": false
+  },
+  {
+   "id": "F-14",
+   "area": "recommendation",
+   "title": "Item 28: the 'lightened أنّ' reading is not a recorded alternative",
+   "classification": "needs_evidence",
+   "severity": "low",
+   "claim": "The report suggests 3:170:14, 20:89:3 and 53:38:1 may be a lightened أنّ.",
+   "evidence": "The engine's recorded alternative for أَلَّا is an interrogative أَ plus لَّا. Anna-1 is not listed. The suggestion is the reviewer's own and rests on the following word being a noun or an indicative-looking verb; QURRA does not model mood, so the cue is visual only. Pickthall renders 3:170 'That there shall no fear come upon them' and 53:38 'That no laden one shall bear another's load', consistent with a that-clause either way.",
+   "recommended_correction": "Label the three tokens 'for a specialist to read', not as a likely alternative.",
+   "scholarly_review_required": true,
+   "correction_applied": false
+  },
+  {
+   "id": "F-15",
+   "area": "cue_audit",
+   "title": "45:32:12 has no English corroboration in the project",
+   "classification": "unresolved",
+   "severity": "low",
+   "claim": "The four cited ما examples are read as negations.",
+   "evidence": "Pickthall corroborates 31:34 ('No soul knoweth ...') and 46:9 ('nor know I ...'). Verse 45:32 is not in the project's Pickthall data (one of the eight held-back ayahs), so for 45:32:12 only the Arabic context is available.",
+   "recommended_correction": "State the limitation next to the example.",
+   "scholarly_review_required": true,
+   "correction_applied": false
+  },
+  {
+   "id": "F-16",
+   "area": "source_verification",
+   "title": "No page reference or quotation could be verified",
+   "classification": "needs_evidence",
+   "severity": "medium",
+   "claim": "All source statements are the earlier reviewer's readings.",
+   "evidence": "The scans are not in this environment. The batch report states this. The audit JSON lists every cited location (source, page, heading, items citing it) as unverified, and lists the findings with no recorded location (cc1-013, cc1-039, cc1-096 and similar) that cannot be checked at all.",
+   "recommended_correction": "Check the listed locations against the scans before any record is changed. The Maqayis offset (PDF page = printed page + 33) and the Mufradat statement (printed page = PDF page) are also untested.",
+   "scholarly_review_required": false,
+   "needs": "both scans",
+   "correction_applied": false
+  },
+  {
+   "id": "F-17",
+   "area": "cue_audit",
+   "title": "Cues depend on the analysis of neighbouring words",
+   "classification": "confirmed",
+   "severity": "low",
+   "claim": "Cues use the current provisional analysis of the next word.",
+   "evidence": "Counted in the audit JSON: for a minority of tokens the next word is itself unresolved, so the cue falls into 'other' or 'followed_by_non_verb' (for example 7:143:24 and 2:282:94). The report already says the cues rest on provisional analysis.",
+   "recommended_correction": "None beyond keeping the caveat.",
+   "scholarly_review_required": false,
+   "correction_applied": false
+  },
+  {
+   "id": "F-18",
+   "area": "queue_method",
+   "title": "Evidence credit is given through family findings without a per-lemma applicability record",
+   "classification": "needs_evidence",
+   "severity": "low",
+   "claim": "evidence_in_hand (+6 points) is given to any lemma listed on a finding.",
+   "evidence": "18 queue items have only multi-lemma findings (for example waswas-1, zalzala-1, hayy-1, akhadha-1). For most the family finding does apply, but the cross-check does not record that per lemma.",
+   "recommended_correction": "Use the same `applies_to` field proposed in F-01 for the evidence credit, with a default of 'applies to all listed' for findings that do not set it.",
+   "scholarly_review_required": false,
+   "correction_applied": false
+  },
+  {
+   "id": "F-19",
+   "area": "report_wording",
+   "title": "The report's 'Gaps' paragraph repeats two points now corrected",
+   "classification": "needs_correction",
+   "severity": "low",
+   "claim": "The gaps list says the mulk-1 queue issue and the ins-1 typo were 'identified but not fixed'.",
+   "evidence": "Both are now investigated (F-01, F-02); the ins-1 entry is not a 'typo for ن س ي' on the recorded evidence.",
+   "recommended_correction": "Replace by pointers to F-01 and F-02.",
+   "scholarly_review_required": false,
+   "correction_applied": false
+  }
+ ],
+ "mulk_investigation": {
+  "lemma": {
+   "lemma_id": "mulk-1",
+   "pos": "noun",
+   "root_status": "provisional",
+   "root_id": "root-m-l-k",
+   "tokens": 48
+  },
+  "findings_listing_mulk_1": [
+   {
+    "review_id": "cc1-030",
+    "source": "SRC-CLASSICAL-MAQAYIS",
+    "location": "p. 960 (print), entry ملك",
+    "finding_type": "AGREES",
+    "lemmas_listed": [
+     "malak-1",
+     "malik-1",
+     "malik-2",
+     "mulk-1"
+    ],
+    "concerns": "ownership and dominion (king, owner, kingdom)"
+   },
+   {
+    "review_id": "cc1-031",
+    "source": "SRC-CLASSICAL-MUFRADAT",
+    "location": "pp. 774-776 (print), entry ملك",
+    "finding_type": "AGREES",
+    "lemmas_listed": [
+     "malak-1",
+     "malik-1",
+     "malik-2",
+     "mulk-1"
+    ],
+    "concerns": "ownership and dominion (king, owner, kingdom)"
+   },
+   {
+    "review_id": "cc1-032",
+    "source": "SRC-CLASSICAL-MUFRADAT",
+    "location": "p. 82 (print), entry ألك",
+    "finding_type": "POSSIBLE_CORRECTION",
+    "lemmas_listed": [
+     "malak-1",
+     "malik-1",
+     "malik-2",
+     "mulk-1"
+    ],
+    "concerns": "the angel word"
+   },
+   {
+    "review_id": "cc1-033",
+    "source": "SRC-CLASSICAL-MAQAYIS",
+    "location": "p. 71 (print), entry ألك",
+    "finding_type": "SOURCE_DOES_NOT_ADDRESS_IT",
+    "lemmas_listed": [
+     "malak-1",
+     "malik-1",
+     "malik-2",
+     "mulk-1"
+    ],
+    "concerns": "the angel word"
+   }
+  ],
+  "flagged_multi_lemma_findings_in_cross_check": [
+   {
+    "review_id": "cc1-032",
+    "lemmas_listed": [
+     "malak-1",
+     "malik-1",
+     "malik-2",
+     "mulk-1"
+    ]
+   }
+  ],
+  "queue_items_with_a_classical_flag": [
+   {
+    "rank": 1,
+    "id": "lrq-lemma-nas-1",
+    "kind": "lemma_root_open",
+    "score": 75,
+    "flagged_findings": [
+     {
+      "review_id": "cc1-034",
+      "lemmas_listed": [
+       "nas-1"
+      ]
+     },
+     {
+      "review_id": "cc1-036",
+      "lemmas_listed": [
+       "nas-1"
+      ]
+     }
+    ],
+    "only_via_multi_lemma_finding": false,
+    "applies_under_proposal": true
+   },
+   {
+    "rank": 2,
+    "id": "lrq-lemma-malak-1",
+    "kind": "lemma_root_open",
+    "score": 69,
+    "flagged_findings": [
+     {
+      "review_id": "cc1-032",
+      "lemmas_listed": [
+       "malak-1",
+       "malik-1",
+       "malik-2",
+       "mulk-1"
+      ]
+     }
+    ],
+    "only_via_multi_lemma_finding": true,
+    "applies_under_proposal": true
+   },
+   {
+    "rank": 3,
+    "id": "lrq-lemma-nisa-1",
+    "kind": "lemma_root_open",
+    "score": 67,
+    "flagged_findings": [
+     {
+      "review_id": "cc1-055",
+      "lemmas_listed": [
+       "nisa-1"
+      ]
+     }
+    ],
+    "only_via_multi_lemma_finding": false,
+    "applies_under_proposal": true
+   },
+   {
+    "rank": 23,
+    "id": "lrq-lemma-mulk-1",
+    "kind": "lemma_classical_flag",
+    "score": 46,
+    "flagged_findings": [
+     {
+      "review_id": "cc1-032",
+      "lemmas_listed": [
+       "malak-1",
+       "malik-1",
+       "malik-2",
+       "mulk-1"
+      ]
+     }
+    ],
+    "only_via_multi_lemma_finding": true,
+    "applies_under_proposal": false
+   },
+   {
+    "rank": 24,
+    "id": "lrq-lemma-sirat-1",
+    "kind": "lemma_classical_flag",
+    "score": 46,
+    "flagged_findings": [
+     {
+      "review_id": "cc1-137",
+      "lemmas_listed": [
+       "sirat-1"
+      ]
+     }
+    ],
+    "only_via_multi_lemma_finding": false,
+    "applies_under_proposal": true
+   },
+   {
+    "rank": 25,
+    "id": "lrq-lemma-adam-1",
+    "kind": "lemma_root_open",
+    "score": 46,
+    "flagged_findings": [
+     {
+      "review_id": "cc1-023",
+      "lemmas_listed": [
+       "adam-1"
+      ]
+     }
+    ],
+    "only_via_multi_lemma_finding": false,
+    "applies_under_proposal": true
+   },
+   {
+    "rank": 38,
+    "id": "lrq-lemma-malik-2",
+    "kind": "lemma_classical_flag",
+    "score": 40,
+    "flagged_findings": [
+     {
+      "review_id": "cc1-032",
+      "lemmas_listed": [
+       "malak-1",
+       "malik-1",
+       "malik-2",
+       "mulk-1"
+      ]
+     }
+    ],
+    "only_via_multi_lemma_finding": true,
+    "applies_under_proposal": false
+   },
+   {
+    "rank": 61,
+    "id": "lrq-lemma-malik-1",
+    "kind": "lemma_classical_flag",
+    "score": 34,
+    "flagged_findings": [
+     {
+      "review_id": "cc1-032",
+      "lemmas_listed": [
+       "malak-1",
+       "malik-1",
+       "malik-2",
+       "mulk-1"
+      ]
+     }
+    ],
+    "only_via_multi_lemma_finding": true,
+    "applies_under_proposal": false
+   }
+  ],
+  "items_whose_flag_would_not_apply_under_the_proposal": [
+   "lrq-lemma-mulk-1",
+   "lrq-lemma-malik-2",
+   "lrq-lemma-malik-1"
+  ],
+  "dry_run_with_proposed_rule": {
+   "leaves_first_30": [
+    "lrq-lemma-mulk-1"
+   ],
+   "enters_first_30": [
+    {
+     "id": "lrq-homograph-8ecc9cae",
+     "form": "وَلَمَّا",
+     "tokens": 30,
+     "score": 42,
+     "kind": "context_dependent_spelling"
+    }
+   ],
+   "new_ranks": [
+    {
+     "id": "lrq-lemma-mulk-1",
+     "old_rank": 23,
+     "new_rank": 102
+    },
+    {
+     "id": "lrq-lemma-malik-2",
+     "old_rank": 38,
+     "new_rank": 206
+    },
+    {
+     "id": "lrq-lemma-malik-1",
+     "old_rank": 61,
+     "new_rank": 267
+    }
+   ]
+  },
+  "conclusion": "Confirmed. cc1-032 is a family-level finding about the angel word and is itself correct. The queue generator counts it against mulk-1, malik-1 and malik-2, which it does not concern. The batch 1 statement about mulk-1 (retain current) is accurate.",
+  "affected_records": [
+   "data/qurra/review/lexical-review-queue.json items lrq-lemma-mulk-1, lrq-lemma-malik-1, lrq-lemma-malik-2 (kind and score)",
+   "docs/lexical-review-queue.md (same items; the 'classical flag' count 4 would become 1)",
+   "scripts/report/lexical-review-queue.js (counting rule)",
+   "docs/lexical-review-batch1.md and data/qurra/review/lexical-review-batch1.json (item 23 is in batch 1 because of the score)",
+   "scripts/tests/test-review-queue.js and test-review-batch1.js (assertions on the flagged cases)"
+  ],
+  "production_records_affected": "none"
+ },
+ "ins_investigation": {
+  "lexicon_source": "data/lexicon/07-nouns-c.json",
+  "lexicon_entry": {
+   "lemma_id": "ins-1",
+   "root": "ء ن س",
+   "rs": "disputed",
+   "root_alt": [
+    "أ ن س"
+   ]
+  },
+  "candidates_in_generated_lemma": [
+   "ء ن س",
+   "أ ن س"
+  ],
+  "noncanonical_letters_in_candidates": [
+   "أ"
+  ],
+  "candidates_after_canonicalising_hamza": [
+   "ء ن س",
+   "ء ن س"
+  ],
+  "duplicate_after_canonicalising": true,
+  "siblings": [
+   {
+    "lemma_id": "nas-1",
+    "root": "ء ن س",
+    "root_alt": [
+     "ن و س"
+    ]
+   },
+   {
+    "lemma_id": "insan-1",
+    "root": "ء ن س",
+    "root_alt": [
+     "ن س ي"
+    ]
+   }
+  ],
+  "introduced_in_commit": "deded97 (2026-10-08, the commit that added the rule-based lexicon); no document explains the entry",
+  "cross_check": [
+   {
+    "review_id": "cc1-037",
+    "lemmas_listed": [
+     "insan-1",
+     "ins-1"
+    ],
+    "source_evidence": "الإنس = the opposite of the jinn (and of wildness). الإنسان is explained as 'named because he is created with no independence without sociability (أُنس) with others', or because he is familiar with what he knows. Also records the alternative that it is إفعلان from إنسيان (to forget), so from نسي."
+   },
+   {
+    "review_id": "cc1-038",
+    "lemmas_listed": [
+     "insan-1",
+     "ins-1"
+    ],
+    "source_evidence": "أنس = visibility/appearance; الإنس are so called because they are visible, opposite the jinn; gives إنسان with plurals إنسان/أناسيّ and إنسان العين."
+   },
+   {
+    "review_id": "cc1-039",
+    "lemmas_listed": [
+     "insan-1",
+     "ins-1"
+    ],
+    "source_evidence": "Lexical sense: human being / mankind as opposed to jinn; ins also 'sociability, familiarity'."
+   }
+  ],
+  "classification": "A noncanonical spelling of another candidate (a duplicate of ء ن س); not a genuine alternative. Whether it was meant as ن س ي is unresolved: the recorded نسي view is stated for الإنسان, not الإنس.",
+  "smallest_safe_correction": "After approval, remove `root_alt` from the ins-1 lexicon entry. This leaves one candidate (ء ن س), clears the validator warning and changes no root assignment. Not applied."
+ },
+ "cue_audit": {
+  "spellings": [
+   {
+    "rank": 5,
+    "spelling": "مَا",
+    "tokens": 712,
+    "queue_tokens": 712,
+    "listed_all": true,
+    "bad_token": 0,
+    "bad_neighbour": 0,
+    "bad_next_lemma": 0,
+    "bad_cue": 0,
+    "next_unresolved": 17,
+    "text_occurrences": 714,
+    "excluded_pilot_or_context": 2,
+    "occurrences_accounted_for": true
+   },
+   {
+    "rank": 6,
+    "spelling": "وَمَا",
+    "tokens": 512,
+    "queue_tokens": 512,
+    "listed_all": true,
+    "bad_token": 0,
+    "bad_neighbour": 0,
+    "bad_next_lemma": 0,
+    "bad_cue": 0,
+    "next_unresolved": 8,
+    "text_occurrences": 512,
+    "excluded_pilot_or_context": 0,
+    "occurrences_accounted_for": true
+   },
+   {
+    "rank": 16,
+    "spelling": "مَّا",
+    "tokens": 162,
+    "queue_tokens": 162,
+    "listed_all": true,
+    "bad_token": 0,
+    "bad_neighbour": 0,
+    "bad_next_lemma": 0,
+    "bad_cue": 0,
+    "next_unresolved": 3,
+    "text_occurrences": 162,
+    "excluded_pilot_or_context": 0,
+    "occurrences_accounted_for": true
+   },
+   {
+    "rank": 17,
+    "spelling": "وَمَآ",
+    "tokens": 134,
+    "queue_tokens": 134,
+    "listed_all": true,
+    "bad_token": 0,
+    "bad_neighbour": 0,
+    "bad_next_lemma": 0,
+    "bad_cue": 0,
+    "next_unresolved": 3,
+    "text_occurrences": 134,
+    "excluded_pilot_or_context": 0,
+    "occurrences_accounted_for": true
+   },
+   {
+    "rank": 19,
+    "spelling": "مَآ",
+    "tokens": 116,
+    "queue_tokens": 116,
+    "listed_all": true,
+    "bad_token": 0,
+    "bad_neighbour": 0,
+    "bad_next_lemma": 0,
+    "bad_cue": 0,
+    "next_unresolved": 3,
+    "text_occurrences": 117,
+    "excluded_pilot_or_context": 1,
+    "occurrences_accounted_for": true
+   },
+   {
+    "rank": 20,
+    "spelling": "فَلَمَّا",
+    "tokens": 79,
+    "queue_tokens": 79,
+    "listed_all": true,
+    "bad_token": 0,
+    "bad_neighbour": 0,
+    "bad_next_lemma": 0,
+    "bad_cue": 0,
+    "next_unresolved": 2,
+    "text_occurrences": 79,
+    "excluded_pilot_or_context": 0,
+    "occurrences_accounted_for": true
+   },
+   {
+    "rank": 21,
+    "spelling": "لَهُمْ",
+    "tokens": 217,
+    "queue_tokens": 217,
+    "listed_all": true,
+    "bad_token": 0,
+    "bad_neighbour": 0,
+    "bad_next_lemma": 0,
+    "bad_cue": 0,
+    "next_unresolved": 2,
+    "text_occurrences": 217,
+    "excluded_pilot_or_context": 0,
+    "occurrences_accounted_for": true
+   },
+   {
+    "rank": 22,
+    "spelling": "فَمَا",
+    "tokens": 71,
+    "queue_tokens": 71,
+    "listed_all": true,
+    "bad_token": 0,
+    "bad_neighbour": 0,
+    "bad_next_lemma": 0,
+    "bad_cue": 0,
+    "next_unresolved": 4,
+    "text_occurrences": 71,
+    "excluded_pilot_or_context": 0,
+    "occurrences_accounted_for": true
+   },
+   {
+    "rank": 27,
+    "spelling": "يَٰٓأَيُّهَا",
+    "tokens": 142,
+    "queue_tokens": 142,
+    "listed_all": true,
+    "bad_token": 0,
+    "bad_neighbour": 0,
+    "bad_next_lemma": 0,
+    "bad_cue": 0,
+    "next_unresolved": 2,
+    "text_occurrences": 142,
+    "excluded_pilot_or_context": 0,
+    "occurrences_accounted_for": true
+   },
+   {
+    "rank": 28,
+    "spelling": "أَلَّا",
+    "tokens": 44,
+    "queue_tokens": 44,
+    "listed_all": true,
+    "bad_token": 0,
+    "bad_neighbour": 0,
+    "bad_next_lemma": 0,
+    "bad_cue": 0,
+    "next_unresolved": 1,
+    "text_occurrences": 44,
+    "excluded_pilot_or_context": 0,
+    "occurrences_accounted_for": true
+   },
+   {
+    "rank": 30,
+    "spelling": "أَلَا",
+    "tokens": 31,
+    "queue_tokens": 31,
+    "listed_all": true,
+    "bad_token": 0,
+    "bad_neighbour": 0,
+    "bad_next_lemma": 0,
+    "bad_cue": 0,
+    "next_unresolved": 0,
+    "text_occurrences": 31,
+    "excluded_pilot_or_context": 0,
+    "occurrences_accounted_for": true
+   }
+  ],
+  "dara_missed_tokens": [
+   {
+    "token": "33:63:10",
+    "next": "يُدْرِيكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Men ask thee of the Hour. Say: The knowledge of it is with Allah only. What can convey (the knowledge) unto thee? It may"
+   },
+   {
+    "token": "42:17:7",
+    "next": "يُدْرِيكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Allah it is Who hath revealed the Scripture with truth, and the Balance. How canst thou know? It may be that the Hour is"
+   },
+   {
+    "token": "80:3:1",
+    "next": "يُدْرِيكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "What could inform thee but that he might grow (in grace)"
+   },
+   {
+    "token": "69:3:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Ah, what will convey unto thee what the reality is!"
+   },
+   {
+    "token": "74:27:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "- Ah, what will convey unto thee what that burning is! -"
+   },
+   {
+    "token": "77:14:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "And what will convey unto thee what the Day of Decision is! -"
+   },
+   {
+    "token": "82:17:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Ah, what will convey unto thee what the Day of Judgment is!"
+   },
+   {
+    "token": "83:8:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Ah! what will convey unto thee what Sijjin is! -"
+   },
+   {
+    "token": "83:19:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Ah, what will convey unto thee what 'Illiyin is! -"
+   },
+   {
+    "token": "86:2:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "- Ah, what will tell thee what the Morning Star is!"
+   },
+   {
+    "token": "90:12:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Ah, what will convey unto thee what the Ascent is! -"
+   },
+   {
+    "token": "97:2:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Ah, what will convey unto thee what the Night of Power is!"
+   },
+   {
+    "token": "101:3:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Ah, what will convey unto thee what the Calamity is!"
+   },
+   {
+    "token": "101:10:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Ah, what will convey unto thee what she is! -"
+   },
+   {
+    "token": "104:5:1",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Ah, what will convey unto thee what the Consuming One is!"
+   },
+   {
+    "token": "82:18:2",
+    "next": "أَدْرَىٰكَ",
+    "next_lemma": "adraa-1",
+    "cue": "followed_by_verb",
+    "pickthall": "Again, what will convey unto thee what the Day of Judgment is!"
+   }
+  ],
+  "dara_cue_tokens": [
+   {
+    "token": "31:34:12",
+    "next": "تَدْرِى",
+    "next_lemma": "daraa-1",
+    "cue": "followed_by_dara_verb",
+    "pickthall": "Lo! Allah! With Him is knowledge of the Hour. He sendeth down the rain, and knoweth that which is in the wombs. No soul "
+   },
+   {
+    "token": "31:34:18",
+    "next": "تَدْرِى",
+    "next_lemma": "daraa-1",
+    "cue": "followed_by_dara_verb",
+    "pickthall": "Lo! Allah! With Him is knowledge of the Hour. He sendeth down the rain, and knoweth that which is in the wombs. No soul "
+   },
+   {
+    "token": "45:32:12",
+    "next": "نَدْرِى",
+    "next_lemma": "daraa-1",
+    "cue": "followed_by_dara_verb",
+    "pickthall": "(not in the project's Pickthall data)"
+   },
+   {
+    "token": "46:9:7",
+    "next": "أَدْرِى",
+    "next_lemma": "daraa-1",
+    "cue": "followed_by_dara_verb",
+    "pickthall": "Say: I am no new thing among the messengers (of Allah), nor know I what will be done with me or with you. I do but follo"
+   }
+  ],
+  "total_tokens": 2220,
+  "total_mismatches": 0,
+  "illa_cue": {
+   "group_size": 229,
+   "readings": {
+    "note": "Editorial readings of the Arabic with the project's Pickthall text beside them. They are not analyses and are not entered anywhere.",
+    "report_examples": [
+     {
+      "token": "2:114:15",
+      "frame": "negation and exception",
+      "pickthall": "it was never meant that they should enter them except in fear"
+     },
+     {
+      "token": "2:174:14",
+      "frame": "negation and exception",
+      "pickthall": "they eat into their bellies nothing else than fire"
+     },
+     {
+      "token": "2:237:12",
+      "frame": "relative ما; exception belongs to the next clause",
+      "pickthall": "(pay the) half of that which ye appointed, unless they ... agree to forgo it"
+     },
+     {
+      "token": "3:112:5",
+      "frame": "conditional أَيْنَ مَا ('wheresoever'); exception follows",
+      "pickthall": "wheresoever they are found save (where they grasp) a rope from Allah"
+     },
+     {
+      "token": "4:22:3",
+      "frame": "relative ما; second ما after إلا",
+      "pickthall": "those women whom your fathers married, except what hath already happened"
+     }
+    ],
+    "even_sample": [
+     {
+      "token": "2:114:15",
+      "frame": "negation and exception"
+     },
+     {
+      "token": "11:88:26",
+      "frame": "relative or temporal ما; illa belongs to a later clause"
+     },
+     {
+      "token": "34:43:19",
+      "frame": "negation and exception"
+     },
+     {
+      "token": "58:7:12",
+      "frame": "negation and exception"
+     },
+     {
+      "token": "3:126:10",
+      "frame": "negation and exception"
+     },
+     {
+      "token": "7:188:19",
+      "frame": "negative ما; illa belongs to the next clause"
+     },
+     {
+      "token": "12:106:1",
+      "frame": "negation and exception"
+     },
+     {
+      "token": "17:64:15",
+      "frame": "negation and exception"
+     },
+     {
+      "token": "33:14:10",
+      "frame": "negation and exception"
+     },
+     {
+      "token": "41:35:6",
+      "frame": "negation and exception"
+     },
+     {
+      "token": "76:30:1",
+      "frame": "negation and exception"
+     },
+     {
+      "token": "35:42:16",
+      "frame": "negation and exception"
+     },
+     {
+      "token": "16:77:5",
+      "frame": "negation and exception"
+     },
+     {
+      "token": "54:50:1",
+      "frame": "negation and exception"
+     }
+    ]
+   },
+   "tokens_in_readings_not_fitting_the_frame": [
+    "2:237:12",
+    "3:112:5",
+    "4:22:3",
+    "11:88:26",
+    "7:188:19"
+   ]
+  },
+  "four_ma_examples": [
+   {
+    "token": "31:34:12",
+    "arabic": "فِى ٱلْأَرْحَامِ وَمَا تَدْرِى نَفْسٌ مَّاذَا",
+    "analysis_of_ma": {
+     "lemma": "ma-2",
+     "resolution": "context_dependent"
+    },
+    "next": "تَدْرِى",
+    "next_lemma": "daraa-1",
+    "pickthall": "Lo! Allah! With Him is knowledge of the Hour. He sendeth down the rain, and knoweth that which is in the wombs. No soul knoweth what it will earn to-morrow, and no soul knoweth in what land it will die. Lo! Allah is Knower, Aware.",
+    "corroborated_by_project_english": true
+   },
+   {
+    "token": "31:34:18",
+    "arabic": "تَكْسِبُ غَدًا وَمَا تَدْرِى نَفْسٌۢ بِأَىِّ",
+    "analysis_of_ma": {
+     "lemma": "ma-2",
+     "resolution": "context_dependent"
+    },
+    "next": "تَدْرِى",
+    "next_lemma": "daraa-1",
+    "pickthall": "Lo! Allah! With Him is knowledge of the Hour. He sendeth down the rain, and knoweth that which is in the wombs. No soul knoweth what it will earn to-morrow, and no soul knoweth in what land it will die. Lo! Allah is Knower, Aware.",
+    "corroborated_by_project_english": true
+   },
+   {
+    "token": "45:32:12",
+    "arabic": "فِيهَا قُلْتُم مَّا نَدْرِى مَا ٱلسَّاعَةُ",
+    "analysis_of_ma": {
+     "lemma": "ma-2",
+     "resolution": "context_dependent"
+    },
+    "next": "نَدْرِى",
+    "next_lemma": "daraa-1",
+    "pickthall": null,
+    "corroborated_by_project_english": false
+   },
+   {
+    "token": "46:9:7",
+    "arabic": "مِّنَ ٱلرُّسُلِ وَمَآ أَدْرِى مَا يُفْعَلُ",
+    "analysis_of_ma": {
+     "lemma": "ma-2",
+     "resolution": "context_dependent"
+    },
+    "next": "أَدْرِى",
+    "next_lemma": "daraa-1",
+    "pickthall": "Say: I am no new thing among the messengers (of Allah), nor know I what will be done with me or with you. I do but follow that which is inspired in me, and I am but a plain warner.",
+    "corroborated_by_project_english": true
+   }
+  ],
+  "ma_water_overlap": {
+   "water_spellings": 13,
+   "particle_spellings": 36,
+   "shared": []
+  },
+  "ala_imperfect_group": [
+   {
+    "token": "9:13:1",
+    "next": "تُقَٰتِلُونَ",
+    "pickthall": "Will ye not fight a folk who broke their solemn pledges, and purposed to drive out the messenger and"
+   },
+   {
+    "token": "12:59:10",
+    "next": "تَرَوْنَ",
+    "pickthall": "And when he provided them with their provision he said: Bring unto me a brother of yours from your f"
+   },
+   {
+    "token": "24:22:18",
+    "next": "تُحِبُّونَ",
+    "pickthall": "And let not those who possess dignity and ease among you swear not to give to the near of kin and to"
+   },
+   {
+    "token": "26:11:3",
+    "next": "يَتَّقُونَ",
+    "pickthall": "The folk of Pharaoh. Will they not ward off (evil)?"
+   },
+   {
+    "token": "26:25:4",
+    "next": "تَسْتَمِعُونَ",
+    "pickthall": "(Pharaoh) said unto those around him: Hear ye not?"
+   },
+   {
+    "token": "26:106:6",
+    "next": "تَتَّقُونَ",
+    "pickthall": "When their brother Noah said unto them: Will ye not ward off (evil)?"
+   },
+   {
+    "token": "26:124:6",
+    "next": "تَتَّقُونَ",
+    "pickthall": "When their brother Hud said unto them: Will ye not ward off (evil)?"
+   },
+   {
+    "token": "26:142:6",
+    "next": "تَتَّقُونَ",
+    "pickthall": "When their brother Salih said unto them: Will ye not ward off (evil)?"
+   },
+   {
+    "token": "26:161:6",
+    "next": "تَتَّقُونَ",
+    "pickthall": "When their brother Lot said unto them: Will ye not ward off (evil)?"
+   },
+   {
+    "token": "26:177:5",
+    "next": "تَتَّقُونَ",
+    "pickthall": "When Shu'eyb said unto them: Will ye not ward off (evil)?"
+   },
+   {
+    "token": "37:91:5",
+    "next": "تَأْكُلُونَ",
+    "pickthall": "Then turned he to their gods and said: Will ye not eat?"
+   },
+   {
+    "token": "37:124:4",
+    "next": "تَتَّقُونَ",
+    "pickthall": "When he said unto his folk: Will ye not ward off (evil)?"
+   },
+   {
+    "token": "51:27:4",
+    "next": "تَأْكُلُونَ",
+    "pickthall": "And he set it before them, saying: Will ye not eat?"
+   },
+   {
+    "token": "67:14:1",
+    "next": "يَعْلَمُ",
+    "pickthall": "Should He not know what He created? And He is the Subtile, the Aware."
+   },
+   {
+    "token": "83:4:1",
+    "next": "يَظُنُّ",
+    "pickthall": "Do such (men) not consider that they will be raised again"
+   }
+  ],
+  "false_positive_confirmed": [
+   "8:34:3 (verb_surface_ends_in_damma: the damma belongs to an attached pronoun, as the report says)"
+  ],
+  "interpretation_limits": [
+   "A cue is derived from the neighbouring word's current provisional analysis.",
+   "No token-level reading was assigned by this audit.",
+   "Where a verse could not be corroborated from the project's records (45:32), that is stated."
+  ]
+ },
+ "source_verification": {
+  "note": "Nothing below has been verified against a scan; the scans are unavailable. 'Status' is always unverified.",
+  "citation_offsets_untested": [
+   "Maqayis: PDF page = printed page + 33 (as stated in the cross-check)",
+   "Mufradat: printed page = PDF page (as stated in the cross-check)"
+  ],
+  "suspected_maqayis_page_order": {
+   "reported_in_batch_report": "entry أله (p. 69, cc1-001, cc1-111) cited before entry ألك (p. 71, cc1-033)",
+   "heuristic": "alphabetical order of the three letters, single-page three-letter headings only (an assumption about the book's internal order, not a finding)",
+   "maqayis": {
+    "entries_tested": 44,
+    "inversions": [
+     "أله (p. 69) is cited before ألك (p. 71)",
+     "رمي (p. 400) is cited before رحم (p. 425)",
+     "ريب (p. 411) is cited before رحم (p. 425)",
+     "صمد (p. 553) is cited before صحب (p. 563)",
+     "صمد (p. 553) is cited before صرط (p. 569)",
+     "علم (p. 663) is cited before عبد (p. 701)",
+     "عوذ (p. 693) is cited before عبد (p. 701)",
+     "غير (p. 779) is cited before غضب (p. 788)",
+     "قوم (p. 839) is cited before قري (p. 852)",
+     "قول (p. 839) is cited before قري (p. 852)",
+     "كون (p. 880) is cited before كتب (p. 885)",
+     "كون (p. 880) is cited before كفأ (p. 896)",
+     "موه (p. 934) is cited before ملك (p. 960)",
+     "نوس (p. 967) is cited before نعم (p. 997)"
+    ]
+   },
+   "mufradat": {
+    "entries_tested": 26,
+    "inversions": [
+     "كفؤ (p. 718) is cited before كان (p. 730)",
+     "مرأ (p. 766) is cited before ماء (p. 784)",
+     "ملك (p. 774) is cited before ماء (p. 784)"
+    ]
+   },
+   "reading": "The pair is one of many, so it does not by itself point to an error. Either the heuristic does not describe Maqayis' arrangement, or several page numbers need checking. Mufradat's three inversions are consistent with its filing كان under كون and ماء under موه (an inference from page order, unverified)."
+  },
+  "findings_without_a_recorded_location": [
+   "cc1-013",
+   "cc1-039",
+   "cc1-006"
+  ],
+  "locations_cited_in_batch_report": [
+   {
+    "source": "MAQAYIS",
+    "location": "p. 69 (print), entry أله",
+    "heading": "أله",
+    "review_ids": [
+     "cc1-001",
+     "cc1-111"
+    ],
+    "items": [
+     7
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 71 (print), entry ألك",
+    "heading": "ألك",
+    "review_ids": [
+     "cc1-033"
+    ],
+    "items": [
+     2,
+     23
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 828",
+    "heading": null,
+    "review_ids": [
+     "cc1-036"
+    ],
+    "items": [
+     1
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 689-690 (print), entry قول",
+    "heading": "قول",
+    "review_ids": [
+     "cc1-092"
+    ],
+    "items": [
+     10
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 839 (print), entry قول",
+    "heading": "قول",
+    "review_ids": [
+     "cc1-093"
+    ],
+    "items": [
+     10
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 880 (print), entry كون",
+    "heading": "كون",
+    "review_ids": [
+     "cc1-094"
+    ],
+    "items": [
+     15
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 730-731 (print), entry كان",
+    "heading": "كان",
+    "review_ids": [
+     "cc1-095"
+    ],
+    "items": [
+     15
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 94 (print), entry أنس",
+    "heading": "أنس",
+    "review_ids": [
+     "cc1-037"
+    ],
+    "items": [
+     13,
+     26
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 76 (print), entry أنس",
+    "heading": "أنس",
+    "review_ids": [
+     "cc1-038"
+    ],
+    "items": [
+     13,
+     26
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 828 (print), entry نوس, section ناس",
+    "heading": "نوس",
+    "review_ids": [
+     "cc1-034"
+    ],
+    "items": [
+     1
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 47 (print), entry أحد",
+    "heading": "أحد",
+    "review_ids": [
+     "cc1-008"
+    ],
+    "items": [
+     9
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 66-67 (print), entry أحد",
+    "heading": "أحد",
+    "review_ids": [
+     "cc1-009"
+    ],
+    "items": [
+     9
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 147 (print), entry بنى",
+    "heading": "بنى",
+    "review_ids": [
+     "cc1-012"
+    ],
+    "items": [
+     11,
+     12
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 569 (print), entry صرط",
+    "heading": "صرط",
+    "review_ids": [
+     "cc1-137"
+    ],
+    "items": [
+     24
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 49 (print), entry أدم",
+    "heading": "أدم",
+    "review_ids": [
+     "cc1-022"
+    ],
+    "items": [
+     25
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 70 (print), entry آدم",
+    "heading": "آدم",
+    "review_ids": [
+     "cc1-023"
+    ],
+    "items": [
+     25
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 143 (print), entry بلس",
+    "heading": "بلس",
+    "review_ids": [
+     "cc1-087"
+    ],
+    "items": [
+     29
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 137 (print), entry بلس",
+    "heading": "بلس",
+    "review_ids": [
+     "cc1-088"
+    ],
+    "items": [
+     29
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 784-786 (print), entry ما",
+    "heading": "ما",
+    "review_ids": [
+     "cc1-097"
+    ],
+    "items": [
+     5,
+     6,
+     16,
+     17,
+     19,
+     20,
+     22
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 753-754 (print), entry لا",
+    "heading": "لا",
+    "review_ids": [
+     "cc1-099"
+    ],
+    "items": [
+     28,
+     30
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 82 (print), entry ألك",
+    "heading": "ألك",
+    "review_ids": [
+     "cc1-032"
+    ],
+    "items": [
+     2,
+     23
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 967 (print), entry نوس; p. 76, entry أنس",
+    "heading": "نوس; p. 76",
+    "review_ids": [
+     "cc1-035"
+    ],
+    "items": [
+     1
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 960 (print), entry ملك",
+    "heading": "ملك",
+    "review_ids": [
+     "cc1-030"
+    ],
+    "items": [
+     2,
+     23
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 774-776 (print), entry ملك",
+    "heading": "ملك",
+    "review_ids": [
+     "cc1-031"
+    ],
+    "items": [
+     2,
+     23
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 804 (print), in the sequence of entries before the heading نسأ",
+    "heading": "نسي / نسا (entries preceding نسأ)",
+    "review_ids": [
+     "cc1-055"
+    ],
+    "items": [
+     3
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "pp. 987-988 (print), entries نسأ, نسي, نسب, نسج, نسخ, نسل, نسم",
+    "heading": "نسأ, نسي",
+    "review_ids": [
+     "cc1-056"
+    ],
+    "items": [
+     3
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 101-102 (print), entry آية",
+    "heading": "آية",
+    "review_ids": [
+     "cc1-042"
+    ],
+    "items": [
+     4
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 85 (print), entry أيي (last entry of the Hamza book)",
+    "heading": "أيي",
+    "review_ids": [
+     "cc1-043"
+    ],
+    "items": [
+     4
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 101-102",
+    "heading": null,
+    "review_ids": [
+     "cc1-044"
+    ],
+    "items": [
+     4
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 82-83 (print), entry أله",
+    "heading": "أله",
+    "review_ids": [
+     "cc1-002",
+     "cc1-110"
+    ],
+    "items": [
+     7
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 82-83",
+    "heading": null,
+    "review_ids": [
+     "cc1-003"
+    ],
+    "items": [
+     7
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 454 (print), entry شطن",
+    "heading": "شطن",
+    "review_ids": [
+     "cc1-040"
+    ],
+    "items": [
+     8
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 503 (print), entry شطن",
+    "heading": "شطن",
+    "review_ids": [
+     "cc1-041"
+    ],
+    "items": [
+     8
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 66-67",
+    "heading": null,
+    "review_ids": [
+     "cc1-010"
+    ],
+    "items": [
+     9
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 138 (print), entries بني and بنو",
+    "heading": null,
+    "review_ids": [
+     "cc1-011"
+    ],
+    "items": [
+     11,
+     12
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT+MAQAYIS",
+    "location": "-",
+    "heading": null,
+    "review_ids": [
+     "cc1-013",
+     "cc1-039",
+     "cc1-006"
+    ],
+    "items": [
+     11,
+     12,
+     13,
+     18,
+     26
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 934 (print), entry موه",
+    "heading": "موه",
+    "review_ids": [
+     "cc1-045"
+    ],
+    "items": [
+     14
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 784 (print), entry ماء",
+    "heading": "ماء",
+    "review_ids": [
+     "cc1-046"
+    ],
+    "items": [
+     14
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT+MAQAYIS",
+    "location": "p. 730; p. 880",
+    "heading": "كان / كون",
+    "review_ids": [
+     "cc1-096"
+    ],
+    "items": [
+     15
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 428 (print), end of entry سمو/سما",
+    "heading": "سمو/سما",
+    "review_ids": [
+     "cc1-004"
+    ],
+    "items": [
+     18
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 469 (print), entry سمو",
+    "heading": "سمو",
+    "review_ids": [
+     "cc1-005"
+    ],
+    "items": [
+     18
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "p. 428",
+    "heading": null,
+    "review_ids": [
+     "cc1-007"
+    ],
+    "items": [
+     18
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 934 (print)",
+    "heading": "ماء",
+    "review_ids": [
+     "cc1-098"
+    ],
+    "items": [
+     5,
+     6,
+     16,
+     17,
+     19,
+     20,
+     22
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MUFRADAT",
+    "location": "pp. 92-93 (print), entries أنْ - إنْ and إنّ",
+    "heading": "أنْ - إنْ / إنّ",
+    "review_ids": [
+     "cc1-104"
+    ],
+    "items": [
+     28
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "pp. 84-85, 899 (print)",
+    "heading": "not found",
+    "review_ids": [
+     "cc1-105"
+    ],
+    "items": [
+     28
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "pp. 899, 909 (print)",
+    "heading": "لأ / لا (not found)",
+    "review_ids": [
+     "cc1-100"
+    ],
+    "items": [
+     28,
+     30
+    ],
+    "status": "unverified: scan unavailable"
+   },
+   {
+    "source": "MAQAYIS",
+    "location": "p. 569",
+    "heading": "صرط",
+    "review_ids": [
+     "cc1-138"
+    ],
+    "items": [
+     24
+    ],
+    "status": "unverified: scan unavailable"
+   }
+  ]
+ },
+ "scholarly_decisions_needed": [
+  "Whether a divine name takes a root, and the position of 'non-derived (جامد)' for الله (items 7).",
+  "Proper-name policy for آدم and إبليس, including the 'foreign name' position (items 25, 29).",
+  "Whether a source's stated origin can serve as the radical analysis when the heading differs (items 9, 11, 12, 24).",
+  "The Basran/Kufan question for اسم (item 18) and the ء ب ن question for ابن (items 11, 12).",
+  "The reading of the ما family tokens, the fifteen أَلَا tokens, and the four أَلَّا tokens (items 5, 6, 16, 17, 19, 22, 28, 30).",
+  "Whether the فَلَمَّا and لَهُمْ alternative parses can be dropped (items 20, 21)."
+ ],
+ "convention_proposal": "docs/root-indexing-convention-proposal.md"
+}
